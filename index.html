@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, ial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QualityPick — เปรียบเทียบราคาและคุณภาพสินค้า Lazada, Shopee, Alibaba, Amazon</title>
   <meta name="description" content="เว็บเปรียบเทียบราคา คะแนนคุณภาพ วัสดุ อุปกรณ์ในกล่อง และอายุการใช้งานสินค้าจาก Lazada, Shopee, Alibaba และ Amazon พร้อมระบบจับคู่สินค้าอัตโนมัติ" />
   <meta name="keywords" content="เปรียบเทียบราคา, เปรียบเทียบคุณภาพสินค้า, Lazada, Shopee, Alibaba, Amazon, รีวิวสินค้า, Quality Score" />
@@ -479,6 +479,7 @@
       line-height: 1.4;
       display: -webkit-box;
       -webkit-line-clamp: 2;
+      line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
@@ -869,8 +870,12 @@
       <div>
         <div class="formula-title">จับคู่สินค้าที่ชื่อคล้ายกันอัตโนมัติ (Auto-Match ข้ามแพลตฟอร์ม)</div>
         <div class="formula-sub" id="autoMatchSub">ตรวจจับสเปกและคีย์เวิร์ดที่ตรงกันระหว่าง Shopee, Lazada, Alibaba และ Amazon เพื่อกดเทียบในคลิกเดียว</div>
+        <div class="formula-sub" id="syncStatusText" style="margin-top:4px; color:#1d4ed8;">กำลังตรวจสอบและซิงค์ฟีดสินค้าอัตโนมัติ...</div>
       </div>
-      <button type="button" class="btn" id="toggleAutoMatchBtn">ซ่อนรายการจับคู่</button>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-alibaba" id="syncFeedsNowBtn">ซิงค์ฟีดล่าสุดทันที</button>
+        <button type="button" class="btn" id="toggleAutoMatchBtn">ซ่อนรายการจับคู่</button>
+      </div>
     </div>
     <div class="automatch-list" id="autoMatchList"></div>
   </section>
@@ -915,17 +920,31 @@
 <div class="modal-backdrop" id="amazonModal">
   <div class="modal">
     <div class="modal-head">
-      <h3>เพิ่มสินค้า Amazon จากลิงก์ SiteStripe</h3>
+      <h3>เพิ่มสินค้าจากลิงก์ (Amazon SiteStripe / Shopee / Lazada / Alibaba)</h3>
       <button type="button" class="btn" id="closeAmazonBtn">ปิด</button>
     </div>
     <div class="config-grid">
       <div class="field">
-        <label for="amzUrl">ลิงก์ Affiliate จาก SiteStripe (เช่น https://amzn.to/xxxx หรือลิงก์ Amazon)</label>
-        <input type="text" id="amzUrl" placeholder="https://amzn.to/..." />
+        <label for="amzUrl">วางลิงก์ Affiliate (เช่น https://amzn.to/xxxx, ลิงก์ Amazon, Shopee, Lazada หรือ Alibaba)</label>
+        <div class="inline-row">
+          <input type="text" id="amzUrl" style="flex:1;" placeholder="https://amzn.to/... หรือ https://www.amazon.com/..." />
+          <button type="button" class="btn btn-primary" id="extractLinkBtn">ดึงข้อมูลจากลิงก์</button>
+        </div>
       </div>
-      <div class="field">
-        <label for="amzTitle">ชื่อสินค้า (ใส่รุ่นหรือสเปกเพื่อให้ Auto-Match จับคู่กับ Shopee/Lazada/Alibaba ได้)</label>
-        <input type="text" id="amzTitle" placeholder="เช่น Soundcore ANC Bluetooth 5.3 Earbuds หรือ 65W GaN Fast Charger" />
+      <div class="inline-row">
+        <div class="field" style="flex:2; min-width:220px;">
+          <label for="amzTitle">ชื่อสินค้า (ระบบจะช่วยดึงจากลิงก์ให้ หรือแก้ให้ตรงรุ่นเพื่อ Auto-Match)</label>
+          <input type="text" id="amzTitle" placeholder="เช่น Soundcore ANC Bluetooth 5.3 Earbuds หรือ 65W GaN Fast Charger" />
+        </div>
+        <div class="field" style="flex:1; min-width:130px;">
+          <label for="amzPlatform">แพลตฟอร์ม</label>
+          <select id="amzPlatform">
+            <option value="amazon">Amazon</option>
+            <option value="shopee">Shopee</option>
+            <option value="lazada">Lazada</option>
+            <option value="alibaba">Alibaba</option>
+          </select>
+        </div>
       </div>
       <div class="inline-row">
         <div class="field" style="flex:1; min-width:130px;">
@@ -1332,7 +1351,10 @@
       amazonTag: "qualitypick-20",
       affSubId: "qualitypick_th",
       feedProxy: "/api/feed",
-      usdToThb: 34.5
+      usdToThb: 34.5,
+      alibabaFeedUrl: "https://ads.alibaba.com/affcps/download_hot_products.do?name=EU%20Local%20Stock%20Products%20-%20Ready%20to%20Ship&affId=777969768&language=EN&currency=USD",
+      shopeeFeedUrl: "https://affiliate.shopee.co.th/api/v1/datafeed/download?id=YWJjZGVmZ2hpamtsbW5vcHBN5NpCWc_cJAzlYyIJ5ucFaO3p-Cmchoc8YmumCd5T",
+      lastSyncAt: 0
     }
   };
 
@@ -1901,14 +1923,14 @@
     var material = document.getElementById("amzMaterial").value.trim() || "ตามรายละเอียดผู้ผลิต";
     var accessories = document.getElementById("amzAccessories").value.trim() || "ตามชุดมาตรฐานในกล่อง";
     var lifespan = document.getElementById("amzLifespan").value.trim() || "2–4 ปี";
-    var extraSpecs = document.getElementById("amzExtra").value.trim() || "มาตรฐาน Amazon Global";
+    var extraSpecs = document.getElementById("amzExtra").value.trim();
     var rating = clamp(parseFloat(document.getElementById("amzRating").value) || 4.7, 1, 5);
     var reviews = Math.max(1, Math.round(parseFloat(document.getElementById("amzReviews").value) || 100));
     var sellerType = document.getElementById("amzSellerType").value;
 
     var statusEl = document.getElementById("amazonStatus");
     if (!url || !title || !rawPrice || rawPrice <= 0) {
-      statusEl.textContent = "กรุณากรอกลิงก์ SiteStripe ชื่อสินค้า และราคาให้ครบครับ";
+      statusEl.textContent = "กรุณากรอกลิงก์สินค้า ชื่อสินค้า และราคาให้ครบครับ";
       statusEl.className = "status-msg err";
       return;
     }
@@ -1922,21 +1944,52 @@
     };
     var trustInfo = trustMap[sellerType] || trustMap.official;
 
+    var selectedPlat = (document.getElementById("amzPlatform") && document.getElementById("amzPlatform").value) || "amazon";
+    if (selectedPlat === "shopee") {
+      trustInfo = sellerType === "official"
+        ? { raw: 96, badge: "Shopee Mall", seller: "Shopee Official Store" }
+        : sellerType === "brand"
+          ? { raw: 90, badge: "Brand Store", seller: "Official Brand on Shopee" }
+          : { raw: 82, badge: "Shopee Seller", seller: "Shopee Seller" };
+    } else if (selectedPlat === "lazada") {
+      trustInfo = sellerType === "official"
+        ? { raw: 96, badge: "LazMall", seller: "LazMall Official Store" }
+        : sellerType === "brand"
+          ? { raw: 90, badge: "Brand Store", seller: "Official Brand on Lazada" }
+          : { raw: 82, badge: "Lazada Seller", seller: "Lazada Seller" };
+    } else if (selectedPlat === "alibaba") {
+      trustInfo = sellerType === "official"
+        ? { raw: 94, badge: "Verified Supplier", seller: "Alibaba Verified Supplier" }
+        : sellerType === "brand"
+          ? { raw: 90, badge: "Brand Supplier", seller: "Alibaba Brand Supplier" }
+          : { raw: 80, badge: "Alibaba Supplier", seller: "Alibaba Supplier" };
+    }
+    var platformName = {
+      amazon: "Amazon",
+      shopee: "Shopee",
+      lazada: "Lazada",
+      alibaba: "Alibaba"
+    }[selectedPlat] || "แพลตฟอร์ม";
+    if (!extraSpecs) extraSpecs = "มาตรฐาน / ข้อมูลผู้ผลิตจาก " + platformName;
+    var shippingNote = currency === "USD"
+      ? ("~" + rawPrice + " USD • Global")
+      : ("จัดส่งตามเงื่อนไข " + platformName);
+    var warrantyText = "นโยบายคืนสินค้าตาม " + platformName;
     var newProduct = {
-      id: "amz-" + Date.now(),
-      platform: "amazon",
+      id: selectedPlat.slice(0, 3) + "-" + Date.now(),
+      platform: selectedPlat,
       category: category,
       title: title,
       priceThb: priceThb,
       moq: "1 ชิ้น",
-      shippingNote: currency === "USD" ? ("~" + rawPrice + " USD • Global") : "จัดส่งตามเงื่อนไข Amazon",
+      shippingNote: shippingNote,
       sellerName: trustInfo.seller,
       trustBadge: trustInfo.badge,
       rating: rating,
       reviewCount: reviews,
       trustRaw: trustInfo.raw,
       warrantyRaw: 94,
-      warrantyText: "คืนสินค้าได้ภายใน 30 วัน (Amazon)",
+      warrantyText: warrantyText,
       material: material,
       accessories: accessories,
       lifespan: lifespan,
@@ -2304,6 +2357,8 @@
       state.config.amazonTag = document.getElementById("amazonTagInput").value.trim() || "qualitypick-20";
       state.config.affSubId = document.getElementById("affSubId").value.trim() || "qualitypick_th";
       state.config.feedProxy = document.getElementById("feedProxyInput").value.trim() || "/api/feed";
+      state.config.alibabaFeedUrl = document.getElementById("alibabaFeedUrl").value.trim();
+      state.config.shopeeFeedUrl = document.getElementById("shopeeFeedUrl").value.trim();
       saveToStorage();
       applyGoogleIntegrations();
       document.getElementById("configModal").classList.remove("open");
@@ -2317,6 +2372,9 @@
       state.products = SAMPLE_PRODUCTS.slice();
       state.weights = { rating: 40, trust: 30, volume: 20, warranty: 10 };
       state.selectedIds = [];
+      state.config.lastSyncAt = 0;
+      state.config.alibabaFeedUrl = "https://ads.alibaba.com/affcps/download_hot_products.do?name=EU%20Local%20Stock%20Products%20-%20Ready%20to%20Ship&affId=777969768&language=EN&currency=USD";
+      state.config.shopeeFeedUrl = "https://affiliate.shopee.co.th/api/v1/datafeed/download?id=YWJjZGVmZ2hpamtsbW5vcHBN5NpCWc_cJAzlYyIJ5ucFaO3p-Cmchoc8YmumCd5T";
       syncInputsFromState();
       updateFormulaText();
       document.getElementById("configModal").classList.remove("open");
@@ -2361,6 +2419,10 @@
     document.getElementById("amazonTagInput").value = state.config.amazonTag || "qualitypick-20";
     document.getElementById("affSubId").value = state.config.affSubId || "qualitypick_th";
     document.getElementById("feedProxyInput").value = state.config.feedProxy || "/api/feed";
+    document.getElementById("alibabaFeedUrl").value = state.config.alibabaFeedUrl || "https://ads.alibaba.com/affcps/download_hot_products.do?name=EU%20Local%20Stock%20Products%20-%20Ready%20to%20Ship&affId=777969768&language=EN&currency=USD";
+    document.getElementById("shopeeFeedUrl").value = state.config.shopeeFeedUrl || "https://affiliate.shopee.co.th/api/v1/datafeed/download?id=YWJjZGVmZ2hpamtsbW5vcHBN5NpCWc_cJAzlYyIJ5ucFaO3p-Cmchoc8YmumCd5T";
+    document.getElementById("downloadAlibabaLink").href = document.getElementById("alibabaFeedUrl").value;
+    document.getElementById("downloadShopeeLink").href = document.getElementById("shopeeFeedUrl").value;
     document.getElementById("wRating").value = state.weights.rating;
     document.getElementById("wTrust").value = state.weights.trust;
     document.getElementById("wVolume").value = state.weights.volume;
@@ -2416,12 +2478,208 @@
     document.getElementById("infoModal").classList.add("open");
   }
 
+  function extractSlugFallback(urlStr) {
+    try {
+      var u = new URL(urlStr);
+      var parts = u.pathname.split("/").filter(Boolean);
+      for (var i = 0; i < parts.length; i++) {
+        var seg = parts[i];
+        if (seg === "dp" || seg === "gp" || seg === "product" || seg === "products" || seg === "item") continue;
+        if (/^B0[A-Z0-9]{8}$/i.test(seg) || /^\d+(\.html)?$/.test(seg)) continue;
+        var cleaned = decodeURIComponent(seg)
+          .replace(/\.html?$/i, "")
+          .replace(/-i\.\d+\.\d+$/i, "")
+          .replace(/[-_]+/g, " ")
+          .trim();
+        if (cleaned.length >= 6 && /[a-zA-Z\u0E00-\u0E7F]/.test(cleaned)) {
+          return cleaned.slice(0, 120);
+        }
+      }
+    } catch (e) {}
+    return "";
+  }
+
+  function detectPlatformFromUrlStr(urlStr) {
+    var lower = (urlStr || "").toLowerCase();
+    if (lower.indexOf("amazon") >= 0 || lower.indexOf("amzn.to") >= 0) return "amazon";
+    if (lower.indexOf("shopee") >= 0) return "shopee";
+    if (lower.indexOf("lazada") >= 0) return "lazada";
+    if (lower.indexOf("alibaba") >= 0) return "alibaba";
+    return "";
+  }
+
+  function extractMetadataFromLink() {
+    var url = document.getElementById("amzUrl").value.trim();
+    var statusEl = document.getElementById("amazonStatus");
+    if (!url) {
+      statusEl.textContent = "กรุณาวางลิงก์สินค้าก่อนกดดึงข้อมูลครับ";
+      statusEl.className = "status-msg err";
+      return;
+    }
+
+    var guessedPlat = detectPlatformFromUrlStr(url);
+    if (guessedPlat && document.getElementById("amzPlatform")) {
+      document.getElementById("amzPlatform").value = guessedPlat;
+    }
+
+    var proxyBase = state.config.feedProxy || "/api/feed";
+    var metaEndpoint = proxyBase + "?mode=meta&url=" + encodeURIComponent(url);
+    statusEl.textContent = "กำลังดึงชื่อและข้อมูลสินค้าจากลิงก์...";
+    statusEl.className = "status-msg ok";
+
+    fetch(metaEndpoint)
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (data.platform && document.getElementById("amzPlatform")) {
+          document.getElementById("amzPlatform").value = data.platform;
+        }
+        if (data.title) {
+          document.getElementById("amzTitle").value = data.title;
+        } else {
+          var fallback = extractSlugFallback(url);
+          if (fallback) document.getElementById("amzTitle").value = fallback;
+        }
+        if (data.price && data.price > 0) {
+          document.getElementById("amzPrice").value = data.price;
+          if (data.platform === "shopee" || data.platform === "lazada") {
+            document.getElementById("amzCurrency").value = "THB";
+          }
+        }
+        if (data.blocked && !data.title) {
+          statusEl.textContent = "ลิงก์สั้นหรือเว็บปลายทางป้องกันบอท — แนะนำวางลิงก์เต็มหรือพิมพ์ชื่อรุ่นสั้นๆ เพื่อให้ Auto-Match จับคู่ให้ครับ";
+          statusEl.className = "status-msg err";
+        } else if (data.title) {
+          statusEl.textContent = "ดึงชื่อสินค้าจากลิงก์สำเร็จ! ตรวจสอบราคา/วัสดุเพิ่มเติมแล้วกดเพิ่มได้เลย";
+          statusEl.className = "status-msg ok";
+        } else {
+          statusEl.textContent = "ตรวจไม่พบชื่อสินค้าในลิงก์ กรุณาพิมพ์ชื่อรุ่นสินค้าเพื่อให้ Auto-Match จับคู่ได้ครับ";
+          statusEl.className = "status-msg err";
+        }
+      })
+      .catch(function () {
+        var fallback = extractSlugFallback(url);
+        if (fallback) {
+          document.getElementById("amzTitle").value = fallback;
+          statusEl.textContent = "แกะชื่อสินค้าจากลิงก์เรียบร้อย! เติมราคาและวัสดุแล้วกดเพิ่มได้เลย";
+          statusEl.className = "status-msg ok";
+        } else {
+          statusEl.textContent = "ไม่สามารถอ่านชื่อจากลิงก์สั้นได้อัตโนมัติ กรุณาพิมพ์ชื่อรุ่นสินค้าครับ";
+          statusEl.className = "status-msg err";
+        }
+      });
+  }
+
+  function parseRowsFromArrayBuffer(buf) {
+    if (typeof XLSX !== "undefined") {
+      var wb = XLSX.read(buf, { type: "array" });
+      if (wb.SheetNames && wb.SheetNames.length > 0) {
+        return XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: "" });
+      }
+    }
+    var decoder = new TextDecoder("utf-8");
+    return parseCsvFallback(decoder.decode(buf));
+  }
+
+  function fetchFeedSilently(url, platform, usdRate) {
+    if (!url) return Promise.resolve({ platform: platform, items: [], ok: false });
+    var proxyBase = state.config.feedProxy || "/api/feed";
+    var proxyUrl = proxyBase + "?url=" + encodeURIComponent(url);
+    return fetch(proxyUrl)
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.arrayBuffer();
+      })
+      .then(function (buf) {
+        var rows = parseRowsFromArrayBuffer(buf);
+        var items = normalizeImportedRows(rows, platform, usdRate);
+        return { platform: platform, items: items, ok: items.length > 0 };
+      })
+      .catch(function () {
+        return { platform: platform, items: [], ok: false };
+      });
+  }
+
+  function autoSyncFeeds(force) {
+    var statusEl = document.getElementById("syncStatusText");
+    var now = Date.now();
+    var sixHours = 6 * 60 * 60 * 1000;
+
+    if (!force && state.config.lastSyncAt && (now - state.config.lastSyncAt) < sixHours && state.products.length > SAMPLE_PRODUCTS.length) {
+      var d = new Date(state.config.lastSyncAt);
+      if (statusEl) {
+        statusEl.textContent = "ซิงค์ฟีดอัตโนมัติล่าสุดเมื่อ " + d.toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" }) + " (พร้อมจับคู่ Auto-Match แล้ว)";
+      }
+      return;
+    }
+
+    if (statusEl) {
+      statusEl.textContent = "กำลังซิงค์ฟีด Alibaba และ Shopee ผ่านระบบอัตโนมัติ...";
+    }
+
+    var usdRate = state.config.usdToThb || 34.5;
+    var alibabaUrl = (document.getElementById("alibabaFeedUrl") && document.getElementById("alibabaFeedUrl").value.trim()) || state.config.alibabaFeedUrl;
+    var shopeeUrl = (document.getElementById("shopeeFeedUrl") && document.getElementById("shopeeFeedUrl").value.trim()) || state.config.shopeeFeedUrl;
+
+    Promise.all([
+      fetchFeedSilently(alibabaUrl, "alibaba", usdRate),
+      fetchFeedSilently(shopeeUrl, "shopee", usdRate)
+    ]).then(function (results) {
+      var addedTotal = 0;
+      var summaryParts = [];
+      var syncedPlatforms = {};
+
+      results.forEach(function (r) {
+        if (r.ok && r.items.length > 0) {
+          syncedPlatforms[r.platform] = true;
+          addedTotal += r.items.length;
+          summaryParts.push(r.platform.toUpperCase() + " " + r.items.length + " รายการ");
+        }
+      });
+
+      if (addedTotal > 0) {
+        var kept = state.products.filter(function (p) {
+          return !(syncedPlatforms[p.platform] && String(p.id).indexOf("imp-") === 0);
+        });
+        var freshItems = [];
+        results.forEach(function (r) {
+          if (r.ok) freshItems = freshItems.concat(r.items);
+        });
+        state.products = freshItems.concat(kept);
+        state.config.lastSyncAt = Date.now();
+        saveToStorage();
+        render();
+        if (statusEl) {
+          statusEl.textContent = "ซิงค์และจับคู่ Auto-Match อัตโนมัติแล้ว: " + summaryParts.join(" • ");
+        }
+      } else {
+        if (statusEl) {
+          statusEl.textContent = "ฟีดปลายทางต้องดาวน์โหลดผ่านเบราว์เซอร์ที่ล็อกอินไว้ — กด 'นำเข้าฟีด CSV' เพื่อวางไฟล์ หรือเพิ่มลิงก์สินค้าได้เลย";
+        }
+      }
+    });
+  }
+
   loadFromStorage();
   syncInputsFromState();
   applyGoogleIntegrations();
   bindEvents();
+  document.getElementById("extractLinkBtn").addEventListener("click", extractMetadataFromLink);
+  document.getElementById("amzUrl").addEventListener("paste", function () {
+    setTimeout(function () {
+      if (!document.getElementById("amzTitle").value.trim()) {
+        extractMetadataFromLink();
+      }
+    }, 80);
+  });
+  document.getElementById("syncFeedsNowBtn").addEventListener("click", function () {
+    autoSyncFeeds(true);
+  });
   updateFormulaText();
   render();
+  autoSyncFeeds(false);
 </script>
 </body>
 </html>
