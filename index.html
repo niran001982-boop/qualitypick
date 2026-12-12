@@ -1,0 +1,2427 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, ial-scale=1.0" />
+  <title>QualityPick — เปรียบเทียบราคาและคุณภาพสินค้า Lazada, Shopee, Alibaba, Amazon</title>
+  <meta name="description" content="เว็บเปรียบเทียบราคา คะแนนคุณภาพ วัสดุ อุปกรณ์ในกล่อง และอายุการใช้งานสินค้าจาก Lazada, Shopee, Alibaba และ Amazon พร้อมระบบจับคู่สินค้าอัตโนมัติ" />
+  <meta name="keywords" content="เปรียบเทียบราคา, เปรียบเทียบคุณภาพสินค้า, Lazada, Shopee, Alibaba, Amazon, รีวิวสินค้า, Quality Score" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://qualitypick.vercel.app/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="th_TH" />
+  <meta property="og:title" content="QualityPick — เปรียบเทียบราคาและคุณภาพสินค้า Lazada, Shopee, Alibaba, Amazon" />
+  <meta property="og:description" content="เทียบราคา วัสดุ อุปกรณ์ในกล่อง อายุการใช้งาน และคะแนนรีวิวจาก 4 แพลตฟอร์มดังในคลิกเดียว" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="QualityPick — เปรียบเทียบสินค้าและคุณภาพ" />
+  <meta name="twitter:description" content="เทียบราคา วัสดุ และคุณภาพสินค้าจาก Lazada, Shopee, Alibaba และ Amazon" />
+
+  <!-- Google AdSense Auto Ads -->
+  <meta name="google-adsense-account" id="adsenseMeta" content="ca-pub-1060479089398946" />
+  <script id="adsenseScript" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1060479089398946" crossorigin="anonymous"></script>
+
+  <!-- Dynamic JSON-LD Schema สำหรับ Google Rich Results -->
+  <script type="application/ld+json" id="seoJsonLd">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "QualityPick Affiliate",
+      "description": "เว็บเปรียบเทียบราคาและคุณภาพสินค้า Lazada, Shopee, Alibaba และ Amazon"
+    }
+  </script>
+
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --lazada: #0f146d;
+      --lazada-bg: #eef2ff;
+      --shopee: #ee4d2d;
+      --shopee-bg: #fff1ee;
+      --alibaba: #ff6a00;
+      --alibaba-bg: #fff3eb;
+      --amazon: #92400e;
+      --amazon-bg: #fef3c7;
+      --amazon-btn: #ff9900;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --good: #16a34a;
+      --good-bg: #dcfce7;
+      --mid: #d97706;
+      --mid-bg: #fef3c7;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 88px;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #ee4d2d, #ff9900);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 17px;
+    }
+
+    .brand h1 {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .brand p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-soft);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-alibaba {
+      background: var(--alibaba);
+      color: #fff;
+      border-color: var(--alibaba);
+    }
+
+    .btn-shopee {
+      background: var(--shopee);
+      color: #fff;
+      border-color: var(--shopee);
+    }
+
+    .btn-amazon {
+      background: var(--amazon-btn);
+      color: #111827;
+      border-color: var(--amazon-btn);
+    }
+
+    .btn-match {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
+
+    .btn-match:hover {
+      background: #1e293b;
+    }
+
+    .btn-alibaba:hover,
+    .btn-shopee:hover,
+    .btn-amazon:hover {
+      opacity: 0.92;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .ad-slot-box {
+      background: var(--surface-soft);
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 820px) {
+      .controls-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .controls-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+
+    .formula-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .formula-title {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .formula-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .preset-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .sliders-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 820px) {
+      .sliders-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .sliders-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .slider-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .slider-box input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+    }
+
+    .automatch-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .match-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+
+    .match-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      flex: 1;
+    }
+
+    .match-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 980px) {
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card.selected {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .platform-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .platform-lazada {
+      background: var(--lazada-bg);
+      color: var(--lazada);
+    }
+
+    .platform-shopee {
+      background: var(--shopee-bg);
+      color: var(--shopee);
+    }
+
+    .platform-alibaba {
+      background: var(--alibaba-bg);
+      color: var(--alibaba);
+    }
+
+    .platform-amazon {
+      background: var(--amazon-bg);
+      color: var(--amazon);
+    }
+
+    .score-pill {
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 14px;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .score-high {
+      background: var(--good-bg);
+      color: var(--good);
+    }
+
+    .score-mid {
+      background: var(--mid-bg);
+      color: var(--mid);
+    }
+
+    .product-title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .seller-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .trust-tag {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .price-main {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .price-note {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .specs-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 12px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .spec-line {
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .spec-label {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .breakdown {
+      display: grid;
+      gap: 6px;
+      background: var(--surface-soft);
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 12px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 92px 1fr 34px;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bar-track {
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .card-actions-full {
+      grid-column: 1 / -1;
+    }
+
+    .compare-dock {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.28);
+      display: none;
+      align-items: center;
+      gap: 14px;
+      z-index: 40;
+      max-width: 92vw;
+    }
+
+    .compare-dock.visible {
+      display: flex;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 16px;
+      max-width: 980px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    table.compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    table.compare-table th,
+    table.compare-table td {
+      border: 1px solid var(--border);
+      padding: 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.compare-table th {
+      background: var(--surface-soft);
+      width: 20%;
+      color: var(--muted);
+    }
+
+    .config-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .code-note {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .dropzone {
+      border: 2px dashed #94a3b8;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      background: var(--surface-soft);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .dropzone.dragover {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .status-msg {
+      font-size: 13px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      display: none;
+    }
+
+    .status-msg.ok {
+      display: block;
+      background: var(--good-bg);
+      color: var(--good);
+    }
+
+    .status-msg.err {
+      display: block;
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .inline-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: flex-end;
+    }
+
+    footer {
+      max-width: 1180px;
+      margin: 22px auto 0;
+      padding: 16px 18px 28px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .disclosure-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 12px;
+      color: #475569;
+      line-height: 1.5;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-link-btn {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 4px;
+      text-decoration: underline;
+    }
+
+    .legal-content {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .legal-content h4 {
+      font-size: 14px;
+      margin-top: 6px;
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-logo">QP</div>
+      <div>
+        <h1>QualityPick Affiliate</h1>
+        <p>เปรียบเทียบราคา คุณภาพ วัสดุ และอายุใช้งาน (Lazada • Shopee • Alibaba • Amazon)</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn btn-amazon" id="openAmazonBtn">เพิ่มลิงก์ Amazon (SiteStripe)</button>
+      <button type="button" class="btn btn-alibaba" id="openImportBtn">นำเข้าฟีด CSV</button>
+      <button type="button" class="btn" id="openConfigBtn">ตั้งค่า Google &amp; Affiliate</button>
+      <button type="button" class="btn btn-primary" id="openCompareTopBtn">เทียบรายการที่เลือก (<span id="compareCountTop">0</span>)</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="ad-slot-box" id="googleAdTopSlot">
+    พื้นที่โฆษณา Google AdSense (Auto Ads) — ใส่รหัส ca-pub-XXXXXXXXXXXX ในปุ่ม "ตั้งค่า Google &amp; Affiliate" เพื่อให้แสดงโฆษณาอัตโนมัติ
+  </div>
+
+  <section class="panel">
+    <div class="controls-grid">
+      <div class="field">
+        <label for="searchInput">ค้นหาสินค้า / วัสดุ / สเปก</label>
+        <input type="text" id="searchInput" placeholder="เช่น หูฟังไร้สาย, สแตนเลส 304, GaN 65W" />
+      </div>
+      <div class="field">
+        <label for="categorySelect">หมวดหมู่</label>
+        <select id="categorySelect">
+          <option value="all">ทุกหมวดหมู่</option>
+          <option value="electronics">อิเล็กทรอนิกส์</option>
+          <option value="home">เครื่องใช้ในบ้าน</option>
+          <option value="accessories">อุปกรณ์เสริม</option>
+          <option value="imported">สินค้านำเข้า / เพิ่มเอง</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="platformSelect">แพลตฟอร์ม</label>
+        <select id="platformSelect">
+          <option value="all">ทั้งหมด (Lazada + Shopee + Alibaba + Amazon)</option>
+          <option value="lazada">เฉพาะ Lazada</option>
+          <option value="shopee">เฉพาะ Shopee</option>
+          <option value="alibaba">เฉพาะ Alibaba</option>
+          <option value="amazon">เฉพาะ Amazon</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="sortSelect">เรียงลำดับ</label>
+        <select id="sortSelect">
+          <option value="quality">Quality Score สูงสุด</option>
+          <option value="value">คุ้มค่าที่สุด (คุณภาพ/ราคา)</option>
+          <option value="price_asc">ราคาต่ำไปสูง</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="formula-header">
+      <div>
+        <div class="formula-title">สูตรคำนวณ Quality Score (ปรับน้ำหนักได้)</div>
+        <div class="formula-sub" id="formulaText">คะแนน = (รีวิว × 40%) + (ความน่าเชื่อถือร้าน × 30%) + (ยอดขาย/รีวิว × 20%) + (ประกัน/คืนสินค้า × 10%)</div>
+      </div>
+      <div class="preset-group">
+        <button type="button" class="chip active" data-preset="balanced">สมดุล (40/30/20/10)</button>
+        <button type="button" class="chip" data-preset="trust">เน้นร้านน่าเชื่อถือ (25/45/15/15)</button>
+        <button type="button" class="chip" data-preset="reviews">เน้นรีวิวจริง (50/20/25/5)</button>
+      </div>
+    </div>
+
+    <div class="sliders-grid">
+      <div class="slider-box">
+        <div class="slider-top"><span>คะแนนรีวิว (Rating)</span><span id="wRatingVal">40%</span></div>
+        <input type="range" id="wRating" min="0" max="100" value="40" />
+      </div>
+      <div class="slider-box">
+        <div class="slider-top"><span>ความน่าเชื่อถือร้าน</span><span id="wTrustVal">30%</span></div>
+        <input type="range" id="wTrust" min="0" max="100" value="30" />
+      </div>
+      <div class="slider-box">
+        <div class="slider-top"><span>ยอดขายและจำนวนรีวิว</span><span id="wVolumeVal">20%</span></div>
+        <input type="range" id="wVolume" min="0" max="100" value="20" />
+      </div>
+      <div class="slider-box">
+        <div class="slider-top"><span>ประกันและคืนสินค้า</span><span id="wWarrantyVal">10%</span></div>
+        <input type="range" id="wWarranty" min="0" max="100" value="10" />
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="autoMatchPanel">
+    <div class="formula-header" style="margin-bottom:6px;">
+      <div>
+        <div class="formula-title">จับคู่สินค้าที่ชื่อคล้ายกันอัตโนมัติ (Auto-Match ข้ามแพลตฟอร์ม)</div>
+        <div class="formula-sub" id="autoMatchSub">ตรวจจับสเปกและคีย์เวิร์ดที่ตรงกันระหว่าง Shopee, Lazada, Alibaba และ Amazon เพื่อกดเทียบในคลิกเดียว</div>
+      </div>
+      <button type="button" class="btn" id="toggleAutoMatchBtn">ซ่อนรายการจับคู่</button>
+    </div>
+    <div class="automatch-list" id="autoMatchList"></div>
+  </section>
+
+  <div class="summary-bar">
+    <span id="resultSummary">กำลังแสดงสินค้า 9 รายการ</span>
+    <span>คลิก "เทียบคู่คล้ายใน 1 คลิก" เพื่อเทียบวัสดุ อุปกรณ์ในกล่อง และอายุใช้งาน</span>
+  </div>
+
+  <section class="products-grid" id="productsGrid"></section>
+</main>
+
+<footer>
+  <div class="disclosure-box">
+    <strong>คำชี้แจง Affiliate (Affiliate Disclosure):</strong> QualityPick Affiliate เข้าร่วมโปรแกรม Affiliate ของ Lazada, Shopee, Alibaba และ Amazon Associates ในฐานะ Amazon Associate เว็บไซต์อาจได้รับค่าคอมมิชชันจากการสั่งซื้อผ่านลิงก์ที่เข้าเงื่อนไข โดยไม่มีค่าใช้จ่ายเพิ่มเติมสำหรับผู้ซื้อ
+  </div>
+  <div class="footer-links">
+    <button type="button" class="footer-link-btn" id="openAboutBtn">เกี่ยวกับเรา (About)</button>
+    <button type="button" class="footer-link-btn" id="openPrivacyBtn">นโยบายความเป็นส่วนตัว (Privacy Policy)</button>
+    <button type="button" class="footer-link-btn" id="openDisclosureBtn">ข้อตกลง &amp; Affiliate Disclosure</button>
+    <button type="button" class="footer-link-btn" id="openContactBtn">ติดต่อเรา (Contact)</button>
+  </div>
+  <p>QualityPick Affiliate — เว็บเปรียบเทียบราคาและคุณภาพสินค้า (รองรับ Google Search Rich Results และ Google AdSense Auto Ads)</p>
+</footer>
+
+<div class="compare-dock" id="compareDock">
+  <span id="dockText">เลือกไว้ 0/4 รายการ</span>
+  <button type="button" class="btn btn-primary" id="openCompareDockBtn">เปรียบเทียบเลย</button>
+  <button type="button" class="btn" id="clearCompareBtn">ล้าง</button>
+</div>
+
+<div class="modal-backdrop" id="compareModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>ตารางเปรียบเทียบคุณภาพ วัสดุ อุปกรณ์ และอายุการใช้งาน</h3>
+      <button type="button" class="btn" id="closeCompareBtn">ปิด</button>
+    </div>
+    <div id="compareModalBody"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="amazonModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>เพิ่มสินค้า Amazon จากลิงก์ SiteStripe</h3>
+      <button type="button" class="btn" id="closeAmazonBtn">ปิด</button>
+    </div>
+    <div class="config-grid">
+      <div class="field">
+        <label for="amzUrl">ลิงก์ Affiliate จาก SiteStripe (เช่น https://amzn.to/xxxx หรือลิงก์ Amazon)</label>
+        <input type="text" id="amzUrl" placeholder="https://amzn.to/..." />
+      </div>
+      <div class="field">
+        <label for="amzTitle">ชื่อสินค้า (ใส่รุ่นหรือสเปกเพื่อให้ Auto-Match จับคู่กับ Shopee/Lazada/Alibaba ได้)</label>
+        <input type="text" id="amzTitle" placeholder="เช่น Soundcore ANC Bluetooth 5.3 Earbuds หรือ 65W GaN Fast Charger" />
+      </div>
+      <div class="inline-row">
+        <div class="field" style="flex:1; min-width:130px;">
+          <label for="amzPrice">ราคา</label>
+          <input type="number" id="amzPrice" step="0.01" placeholder="29.99" />
+        </div>
+        <div class="field" style="flex:1; min-width:130px;">
+          <label for="amzCurrency">สกุลเงิน</label>
+          <select id="amzCurrency">
+            <option value="USD">USD (แปลงเป็นบาทอัตโนมัติ)</option>
+            <option value="THB">บาท (THB)</option>
+          </select>
+        </div>
+        <div class="field" style="flex:1; min-width:140px;">
+          <label for="amzCategory">หมวดหมู่</label>
+          <select id="amzCategory">
+            <option value="electronics">อิเล็กทรอนิกส์</option>
+            <option value="home">เครื่องใช้ในบ้าน</option>
+            <option value="accessories">อุปกรณ์เสริม</option>
+            <option value="imported">สินค้านำเข้า / เพิ่มเอง</option>
+          </select>
+        </div>
+      </div>
+      <div class="inline-row">
+        <div class="field" style="flex:1; min-width:160px;">
+          <label for="amzMaterial">วัสดุหลัก</label>
+          <input type="text" id="amzMaterial" placeholder="เช่น อะลูมิเนียม + ABS เกรดพรีเมียม" />
+        </div>
+        <div class="field" style="flex:1; min-width:160px;">
+          <label for="amzAccessories">อุปกรณ์ในกล่อง</label>
+          <input type="text" id="amzAccessories" placeholder="เช่น สาย USB-C + คู่มือ + เคส" />
+        </div>
+      </div>
+      <div class="inline-row">
+        <div class="field" style="flex:1; min-width:160px;">
+          <label for="amzLifespan">อายุการใช้งานโดยประมาณ</label>
+          <input type="text" id="amzLifespan" placeholder="เช่น 3–5 ปี" />
+        </div>
+        <div class="field" style="flex:1; min-width:160px;">
+          <label for="amzExtra">มาตรฐาน / จุดเด่นอื่น ๆ</label>
+          <input type="text" id="amzExtra" placeholder="เช่น กันน้ำ IPX5, มาตรฐาน UL/CE" />
+        </div>
+      </div>
+      <div class="inline-row">
+        <div class="field" style="flex:1; min-width:120px;">
+          <label for="amzRating">คะแนนดาว (1 - 5)</label>
+          <input type="number" id="amzRating" step="0.1" min="1" max="5" value="4.7" />
+        </div>
+        <div class="field" style="flex:1; min-width:140px;">
+          <label for="amzReviews">จำนวนรีวิว</label>
+          <input type="number" id="amzReviews" value="1200" />
+        </div>
+        <div class="field" style="flex:1; min-width:170px;">
+          <label for="amzSellerType">ประเภทผู้ขาย</label>
+          <select id="amzSellerType">
+            <option value="official">Amazon Official / Prime (Trust 96)</option>
+            <option value="brand">Brand Storefront (Trust 90)</option>
+            <option value="third">Third-party Seller (Trust 80)</option>
+          </select>
+        </div>
+      </div>
+      <div id="amazonStatus" class="status-msg"></div>
+      <div class="code-note">
+        <strong>วิธีใช้ SiteStripe:</strong> เปิดหน้าสินค้าบน Amazon.com แล้วคลิก <strong>Get Link: Text</strong> ที่แถบด้านบนสุด ก๊อปปี้ลิงก์ <code>amzn.to/...</code> มาวางช่องแรกได้เลยครับ
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" class="btn btn-amazon" id="addAmazonBtn">เพิ่มเข้าตารางเปรียบเทียบ</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="importModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>นำเข้าฟีดสินค้า CSV / Excel (Alibaba • Shopee • Lazada)</h3>
+      <button type="button" class="btn" id="closeImportBtn">ปิด</button>
+    </div>
+    <div class="config-grid">
+      <div class="field">
+        <label for="alibabaFeedUrl">ลิงก์ดาวน์โหลด CSV ของ Alibaba (affId: 777969768)</label>
+        <div class="inline-row">
+          <input type="text" id="alibabaFeedUrl" style="flex:1;" value="https://ads.alibaba.com/affcps/download_hot_products.do?name=EU%20Local%20Stock%20Products%20-%20Ready%20to%20Ship&affId=777969768&language=EN&currency=USD" />
+          <button type="button" class="btn btn-alibaba" id="fetchAlibabaUrlBtn">ดึงจากลิงก์</button>
+          <a class="btn" id="downloadAlibabaLink" href="https://ads.alibaba.com/affcps/download_hot_products.do?name=EU%20Local%20Stock%20Products%20-%20Ready%20to%20Ship&affId=777969768&language=EN&currency=USD" target="_blank" rel="noopener noreferrer">ดาวน์โหลด</a>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="shopeeFeedUrl">ลิงก์ Datafeed CSV ของ Shopee (Affiliate ID: 15302660059)</label>
+        <div class="inline-row">
+          <input type="text" id="shopeeFeedUrl" style="flex:1;" value="https://affiliate.shopee.co.th/api/v1/datafeed/download?id=YWJjZGVmZ2hpamtsbW5vcHBN5NpCWc_cJAzlYyIJ5ucFaO3p-Cmchoc8YmumCd5T" />
+          <button type="button" class="btn btn-shopee" id="fetchShopeeUrlBtn">ดึงจากลิงก์</button>
+          <a class="btn" id="downloadShopeeLink" href="https://affiliate.shopee.co.th/api/v1/datafeed/download?id=YWJjZGVmZ2hpamtsbW5vcHBN5NpCWc_cJAzlYyIJ5ucFaO3p-Cmchoc8YmumCd5T" target="_blank" rel="noopener noreferrer">ดาวน์โหลด</a>
+        </div>
+      </div>
+
+      <div class="inline-row">
+        <div class="field" style="flex:1; min-width:150px;">
+          <label for="usdRateInput">อัตรา USD → บาท (THB)</label>
+          <input type="number" id="usdRateInput" step="0.1" value="34.5" />
+        </div>
+        <div class="field" style="flex:1; min-width:170px;">
+          <label for="importPlatformSelect">แพลตฟอร์มของไฟล์ที่จะนำเข้า</label>
+          <select id="importPlatformSelect">
+            <option value="alibaba">Alibaba (Hot Products)</option>
+            <option value="shopee">Shopee (Datafeed CSV)</option>
+            <option value="lazada">Lazada (Product Feed)</option>
+          </select>
+        </div>
+        <div class="field" style="flex:1; min-width:160px;">
+          <label for="importModeSelect">วิธีจัดการข้อมูลเดิม</label>
+          <select id="importModeSelect">
+            <option value="merge">เพิ่มต่อจากรายการเดิม</option>
+            <option value="replace">แทนที่รายการทั้งหมด</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="dropzone" id="dropzone">
+        <strong>คลิกเลือกไฟล์ หรือลากไฟล์ .CSV / .XLSX / .XLS มาวางที่นี่</strong>
+        <p style="font-size:12px; color:var(--muted); margin-top:4px;">รองรับทั้งไฟล์ CSV จาก Shopee Datafeed, Alibaba Hot Products และ Lazada</p>
+        <input type="file" id="fileInput" accept=".csv,.tsv,.xlsx,.xls" style="display:none;" />
+      </div>
+
+      <div id="importStatus" class="status-msg"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="configModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>ตั้งค่า Google Search / Google Ads &amp; Affiliate</h3>
+      <button type="button" class="btn" id="closeConfigBtn">ปิด</button>
+    </div>
+    <div class="config-grid">
+      <div class="field">
+        <label for="adsensePubInput">Google AdSense Publisher ID (Auto Ads)</label>
+        <input type="text" id="adsensePubInput" value="ca-pub-1060479089398946" placeholder="ca-pub-xxxxxxxxxxxxxxxx" />
+      </div>
+      <div class="field">
+        <label for="gtagIdInput">Google Analytics / Google Ads Tag ID (วัดผลคลิก Affiliate)</label>
+        <input type="text" id="gtagIdInput" placeholder="G-XXXXXXXXXX หรือ AW-XXXXXXXXXX" />
+      </div>
+      <div class="inline-row">
+        <div class="field" style="flex:1; min-width:160px;">
+          <label for="shopeeAffIdInput">Shopee Affiliate ID</label>
+          <input type="text" id="shopeeAffIdInput" value="15302660059" />
+        </div>
+        <div class="field" style="flex:1; min-width:160px;">
+          <label for="alibabaAffIdInput">Alibaba Affiliate ID (affId)</label>
+          <input type="text" id="alibabaAffIdInput" value="777969768" />
+        </div>
+      </div>
+      <div class="inline-row">
+        <div class="field" style="flex:1; min-width:160px;">
+          <label for="amazonTagInput">Amazon Associate Tag</label>
+          <input type="text" id="amazonTagInput" value="qualitypick-20" />
+        </div>
+        <div class="field" style="flex:1; min-width:160px;">
+          <label for="affSubId">Lazada / Sub-ID Tracking</label>
+          <input type="text" id="affSubId" value="qualitypick_th" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="feedProxyInput">Feed Proxy Endpoint (สำหรับดึง CSV อัตโนมัติบน Vercel)</label>
+        <input type="text" id="feedProxyInput" value="/api/feed" />
+      </div>
+      <div class="code-note">
+        <strong>SEO &amp; Google Ads:</strong> หน้านี้สร้าง <strong>JSON-LD Schema (Product + AggregateRating)</strong> อัตโนมัติให้ Google Search อ่านข้อมูลสินค้าและดาวรีวิวได้ทันที และเมื่อใส่รหัส <code>ca-pub-...</code> ระบบจะโหลดสคริปต์ Google AdSense Auto Ads ให้อัตโนมัติครับ
+      </div>
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+        <button type="button" class="btn" id="resetDataBtn">รีเซ็ตข้อมูลเริ่มต้น</button>
+        <button type="button" class="btn btn-primary" id="saveConfigBtn">บันทึกการตั้งค่า</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="infoModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="infoModalTitle">ข้อมูลเว็บไซต์</h3>
+      <button type="button" class="btn" id="closeInfoBtn">ปิด</button>
+    </div>
+    <div id="infoModalBody" class="legal-content"></div>
+  </div>
+</div>
+
+<script>
+  var SAMPLE_PRODUCTS = [
+    {
+      id: "laz-001",
+      platform: "lazada",
+      category: "electronics",
+      title: "หูฟังไร้สาย ANC Bluetooth 5.3 รุ่น Pro (รับประกันศูนย์ไทย 1 ปี)",
+      priceThb: 890,
+      moq: "1 ชิ้น",
+      shippingNote: "ส่งฟรีในไทย 1-2 วัน",
+      sellerName: "SoundCore Official Store",
+      trustBadge: "LazMall",
+      rating: 4.9,
+      reviewCount: 1840,
+      trustRaw: 96,
+      warrantyRaw: 92,
+      warrantyText: "คืนสินค้า 15 วัน + ประกัน 1 ปี",
+      material: "ABS เกรดพรีเมียม + จุกซิลิโคนนุ่ม",
+      accessories: "สายชาร์จ USB-C + จุกหูฟัง 3 ขนาด + คู่มือ",
+      lifespan: "3–4 ปี (แบตเตอรี่ ~500 รอบชาร์จ)",
+      extraSpecs: "กันน้ำ IPX5 • แบตอึด 40 ชม.",
+      affiliateUrl: "https://www.lazada.co.th/?aff_sub=qualitypick_th"
+    },
+    {
+      id: "shp-001",
+      platform: "shopee",
+      category: "electronics",
+      title: "Soundcore หูฟังบลูทูธ ANC Bluetooth 5.3 ตัดเสียงรบกวน (ส่งจากไทย)",
+      priceThb: 859,
+      moq: "1 ชิ้น",
+      shippingNote: "ส่งด่วน Shopee 1-2 วัน",
+      sellerName: "Anker Soundcore Mall",
+      trustBadge: "Shopee Mall",
+      rating: 4.9,
+      reviewCount: 2450,
+      trustRaw: 97,
+      warrantyRaw: 92,
+      warrantyText: "การันตีของแท้ + คืนเงิน 15 วัน",
+      material: "พลาสติกด้านกันรอย + ซิลิโคนเกรดการแพทย์",
+      accessories: "สายชาร์จ USB-C + จุกหูฟัง 4 ขนาด",
+      lifespan: "3–5 ปี (รองรับชาร์จเร็ว)",
+      extraSpecs: "ตัดเสียง 42dB • แอปปรับ EQ",
+      affiliateUrl: "https://shopee.co.th/?aff_id=15302660059"
+    },
+    {
+      id: "amz-001",
+      platform: "amazon",
+      category: "electronics",
+      title: "Soundcore ANC Bluetooth 5.3 Wireless Earbuds (Amazon Prime)",
+      priceThb: 1190,
+      moq: "1 ชิ้น",
+      shippingNote: "~34.5 USD • ส่งจาก US/Global",
+      sellerName: "AnkerDirect (Amazon)",
+      trustBadge: "Amazon Official / Prime",
+      rating: 4.6,
+      reviewCount: 5420,
+      trustRaw: 96,
+      warrantyRaw: 94,
+      warrantyText: "คืนสินค้าได้ภายใน 30 วัน",
+      material: "โพลีคาร์บอเนต + ซิลิโคนเคลือบด้าน",
+      accessories: "เคสชาร์จไร้สาย + สาย USB-C + จุก 5 ขนาด",
+      lifespan: "4–5 ปี (มาตรฐาน FCC/CE)",
+      extraSpecs: "รองรับ LDAC Hi-Res • Wireless Charge",
+      affiliateUrl: "https://www.amazon.com/?tag=qualitypick-20"
+    },
+    {
+      id: "ali-001",
+      platform: "alibaba",
+      category: "electronics",
+      title: "TWS ANC Bluetooth 5.3 Earbuds OEM Factory Direct (IPX5)",
+      priceThb: 420,
+      moq: "ขั้นต่ำ 5 ชิ้น",
+      shippingNote: "นำเข้า 7-12 วัน (ไม่รวมภาษี)",
+      sellerName: "Shenzhen Audio Tech Co.",
+      trustBadge: "Verified + Trade Assurance",
+      rating: 4.7,
+      reviewCount: 410,
+      trustRaw: 88,
+      warrantyRaw: 75,
+      warrantyText: "Trade Assurance คุ้มครองคำสั่งซื้อ",
+      material: "พลาสติก ABS มาตรฐานโรงงาน",
+      accessories: "สายชาร์จสั้น + จุก 2 คู่ (สั่งสกรีนโลโก้ได้)",
+      lifespan: "1.5–2.5 ปี",
+      extraSpecs: "OEM ราคาส่ง • กันน้ำ IPX5",
+      affiliateUrl: "https://www.alibaba.com/?affId=777969768"
+    },
+    {
+      id: "laz-002",
+      platform: "lazada",
+      category: "home",
+      title: "เครื่องชงกาแฟเอสเพรสโซ่ Espresso 20 Bar พร้อมหัวสตีมนม",
+      priceThb: 2590,
+      moq: "1 เครื่อง",
+      shippingNote: "ส่งในไทย 2-3 วัน",
+      sellerName: "HomeBrew Thailand",
+      trustBadge: "ร้านแนะนำ",
+      rating: 4.6,
+      reviewCount: 520,
+      trustRaw: 82,
+      warrantyRaw: 85,
+      warrantyText: "คืนสินค้า 7 วัน + ประกัน 6 เดือน",
+      material: "ตัวเครื่องสแตนเลส 304 + หม้อต้มอลูมิเนียม",
+      accessories: "ก้านชง 51mm + ถ้วยกรอง 1/2 ช็อต + ช้อนตวงกด",
+      lifespan: "3–5 ปี (มีอะไหล่ซีลยางขายในไทย)",
+      extraSpecs: "ปลั๊กไทย 220V • ปั๊มแรงดัน 20 Bar",
+      affiliateUrl: "https://www.lazada.co.th/?aff_sub=qualitypick_th"
+    },
+    {
+      id: "ali-002",
+      platform: "alibaba",
+      category: "home",
+      title: "20 Bar Semi-Automatic Espresso Coffee Machine Stainless Steel",
+      priceThb: 1650,
+      moq: "ขั้นต่ำ 2 เครื่อง",
+      shippingNote: "นำเข้า 10-15 วัน",
+      sellerName: "Ningbo Kitchen Appliances",
+      trustBadge: "Verified Supplier",
+      rating: 4.8,
+      reviewCount: 690,
+      trustRaw: 90,
+      warrantyRaw: 70,
+      warrantyText: "อะไหล่สำรอง + Trade Assurance",
+      material: "สแตนเลส 304 เกรดอาหารทั้งตัว",
+      accessories: "ก้านชง + ฟิลเตอร์สแตนเลส + แปรงทำความสะอาด",
+      lifespan: "4–6 ปี (ปั๊ม ULKA อิตาลี)",
+      extraSpecs: "เลือกหัวปลั๊ก EU/UK/TH ได้",
+      affiliateUrl: "https://www.alibaba.com/?affId=777969768"
+    },
+    {
+      id: "shp-002",
+      platform: "shopee",
+      category: "accessories",
+      title: "UGREEN หัวชาร์จเร็ว GaN 65W 3 พอร์ต USB-C PD/QC (มอก. แท้)",
+      priceThb: 529,
+      moq: "1 ชิ้น",
+      shippingNote: "ส่งฟรีในไทย 1-2 วัน",
+      sellerName: "UGREEN Official Shop",
+      trustBadge: "Shopee Mall",
+      rating: 4.9,
+      reviewCount: 4120,
+      trustRaw: 98,
+      warrantyRaw: 95,
+      warrantyText: "คืนสินค้า 15 วัน + ประกัน 2 ปี",
+      material: "โพลีคาร์บอเนตทนไฟสูง + ชิป GaN",
+      accessories: "ตัวหัวชาร์จ (ไม่รวมสายชาร์จ)",
+      lifespan: "5–7 ปี (ระบบตัดไฟเกิน/ความร้อน)",
+      extraSpecs: "ผ่านมาตรฐาน มอก. ไทย • ขาพับได้",
+      affiliateUrl: "https://shopee.co.th/?aff_id=15302660059"
+    },
+    {
+      id: "laz-003",
+      platform: "lazada",
+      category: "accessories",
+      title: "หัวชาร์จเร็ว GaN 65W 3 พอร์ต USB-C PD/QC (มอก. แท้)",
+      priceThb: 549,
+      moq: "1 ชิ้น",
+      shippingNote: "ส่งด่วน 1-2 วัน",
+      sellerName: "UGREEN Official",
+      trustBadge: "LazMall",
+      rating: 4.9,
+      reviewCount: 3250,
+      trustRaw: 98,
+      warrantyRaw: 95,
+      warrantyText: "คืนสินค้า 15 วัน + ประกัน 2 ปี",
+      material: "โพลีคาร์บอเนตทนไฟ + ชิป GaN Gen2",
+      accessories: "ตัวหัวชาร์จ + คู่มือ",
+      lifespan: "5–7 ปี",
+      extraSpecs: "ผ่านมาตรฐาน มอก. ไทย • PD 3.0 / PPS",
+      affiliateUrl: "https://www.lazada.co.th/?aff_sub=qualitypick_th"
+    },
+    {
+      id: "ali-003",
+      platform: "alibaba",
+      category: "accessories",
+      title: "65W GaN Fast Charger 3-Port USB-C PD Travel Adapter",
+      priceThb: 295,
+      moq: "ขั้นต่ำ 10 ชิ้น",
+      shippingNote: "นำเข้า 7-10 วัน",
+      sellerName: "Dongguan Power Electronics",
+      trustBadge: "Trade Assurance",
+      rating: 4.5,
+      reviewCount: 280,
+      trustRaw: 78,
+      warrantyRaw: 68,
+      warrantyText: "ประกันเปลี่ยนเคลมล็อตถัดไป",
+      material: "ABS ทนความร้อน + ชิป GaN",
+      accessories: "ตัวหัวชาร์จ (หัวปลั๊ก US/EU)",
+      lifespan: "2–3 ปี",
+      extraSpecs: "CE / RoHS (ไม่มี มอก. ไทย)",
+      affiliateUrl: "https://www.alibaba.com/?affId=777969768"
+    }
+  ];
+
+  var STOP_WORDS = {
+    "the": true, "and": true, "for": true, "with": true, "pro": true,
+    "new": true, "ready": true, "ship": true, "รุ่น": true, "แท้": true,
+    "พร้อม": true, "จาก": true, "ไทย": true, "ส่งฟรี": true, "รับประกัน": true
+  };
+
+  var state = {
+    products: SAMPLE_PRODUCTS.slice(),
+    search: "",
+    category: "all",
+    platform: "all",
+    sort: "quality",
+    weights: { rating: 40, trust: 30, volume: 20, warranty: 10 },
+    selectedIds: [],
+    showAutoMatch: true,
+    config: {
+      adsensePubId: "ca-pub-1060479089398946",
+      gtagId: "",
+      shopeeAffId: "15302660059",
+      alibabaAffId: "777969768",
+      amazonTag: "qualitypick-20",
+      affSubId: "qualitypick_th",
+      feedProxy: "/api/feed",
+      usdToThb: 34.5
+    }
+  };
+
+  function updateSeoSchema(products) {
+    var itemList = products.slice(0, 12).map(function (p, index) {
+      return {
+        "@type": "ListItem",
+        "position": index + 1,
+        "item": {
+          "@type": "Product",
+          "name": p.title,
+          "brand": { "@type": "Brand", "name": p.sellerName },
+          "material": p.material || "",
+          "offers": {
+            "@type": "Offer",
+            "priceCurrency": "THB",
+            "price": p.priceThb,
+            "availability": "https://schema.org/InStock",
+            "url": buildAffiliateLink(p)
+          },
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": p.rating,
+            "reviewCount": Math.max(1, p.reviewCount || 1)
+          }
+        }
+      };
+    });
+
+    var schemaObj = {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "name": "เปรียบเทียบราคาและคุณภาพสินค้า Lazada, Shopee, Alibaba, Amazon",
+      "itemListElement": itemList
+    };
+
+    var el = document.getElementById("seoJsonLd");
+    if (el) {
+      el.textContent = JSON.stringify(schemaObj);
+    }
+  }
+
+  function applyGoogleIntegrations() {
+    var pubId = state.config.adsensePubId;
+    var adSlot = document.getElementById("googleAdTopSlot");
+    var metaAd = document.getElementById("adsenseMeta");
+
+    if (pubId && pubId.indexOf("ca-pub-") === 0) {
+      if (metaAd) metaAd.setAttribute("content", pubId);
+      if (!document.getElementById("adsenseScript")) {
+        var s = document.createElement("script");
+        s.id = "adsenseScript";
+        s.async = true;
+        s.crossOrigin = "anonymous";
+        s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(pubId);
+        document.head.appendChild(s);
+      }
+      if (adSlot) {
+        adSlot.innerHTML = "";
+        var ins = document.createElement("ins");
+        ins.className = "adsbygoogle";
+        ins.style.display = "block";
+        ins.setAttribute("data-ad-client", pubId);
+        ins.setAttribute("data-ad-format", "auto");
+        ins.setAttribute("data-full-width-responsive", "true");
+        adSlot.appendChild(ins);
+        try {
+          (window.adsbygoogle = window.adsbygoogle || []).push({});
+        } catch (e) {}
+      }
+    }
+
+    var gtagId = state.config.gtagId;
+    if (gtagId && !document.getElementById("gtagScript")) {
+      var gs = document.createElement("script");
+      gs.id = "gtagScript";
+      gs.async = true;
+      gs.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(gtagId);
+      document.head.appendChild(gs);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag("js", new Date());
+      window.gtag("config", gtagId);
+    }
+  }
+
+  function trackAffiliateClick(item) {
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "affiliate_click", {
+        platform: item.platform,
+        item_name: item.title,
+        value: item.priceThb,
+        currency: "THB"
+      });
+    }
+  }
+
+  function clamp(num, min, max) {
+    return Math.max(min, Math.min(max, num));
+  }
+
+  function tokenizeTitle(title) {
+    var clean = String(title || "").toLowerCase().replace(/[^\u0E00-\u0E7Fa-z0-9.\s]/g, " ");
+    var rawParts = clean.split(/\s+/).filter(function (w) { return w.length >= 2 && !STOP_WORDS[w]; });
+    var tokens = {};
+    rawParts.forEach(function (part) {
+      tokens[part] = true;
+      var hasThai = /[\u0E00-\u0E7F]/.test(part);
+      if (hasThai && part.length >= 4) {
+        for (var i = 0; i <= part.length - 3; i++) {
+          tokens[part.slice(i, i + 3)] = true;
+        }
+      }
+    });
+    return Object.keys(tokens);
+  }
+
+  function computeTitleSimilarity(titleA, titleB) {
+    var tokA = tokenizeTitle(titleA);
+    var tokB = tokenizeTitle(titleB);
+    if (tokA.length === 0 || tokB.length === 0) return 0;
+
+    var setB = {};
+    tokB.forEach(function (t) { setB[t] = true; });
+
+    var shared = 0;
+    var specBonus = 0;
+    tokA.forEach(function (t) {
+      if (setB[t]) {
+        shared++;
+        if (/\d/.test(t) || /^[a-z0-9.]{3,}$/.test(t)) {
+          specBonus += 0.06;
+        }
+      }
+    });
+
+    if (shared === 0) return 0;
+    var base = (2 * shared) / (tokA.length + tokB.length);
+    return Math.min(0.99, base + specBonus);
+  }
+
+  function findMatchesForProduct(target, allProducts) {
+    var bestByPlatform = {};
+    allProducts.forEach(function (other) {
+      if (other.id === target.id || other.platform === target.platform) return;
+      var sim = computeTitleSimilarity(target.title, other.title);
+      if (sim >= 0.22) {
+        var existing = bestByPlatform[other.platform];
+        if (!existing || sim > existing.similarity) {
+          bestByPlatform[other.platform] = { item: other, similarity: sim };
+        }
+      }
+    });
+
+    return Object.keys(bestByPlatform).map(function (k) {
+      return bestByPlatform[k];
+    }).sort(function (a, b) {
+      return b.similarity - a.similarity;
+    });
+  }
+
+  function buildAutoMatchGroups(allProducts) {
+    var groups = [];
+    var usedKeys = {};
+
+    allProducts.forEach(function (item) {
+      var matches = findMatchesForProduct(item, allProducts);
+      if (matches.length === 0) return;
+
+      var groupItems = [item].concat(matches.map(function (m) { return m.item; }));
+      var idsSorted = groupItems.map(function (x) { return x.id; }).sort().join("|");
+      if (usedKeys[idsSorted]) return;
+      usedKeys[idsSorted] = true;
+
+      var avgSim = matches.reduce(function (acc, m) { return acc + m.similarity; }, 0) / matches.length;
+      groups.push({
+        items: groupItems,
+        similarityPct: Math.round(avgSim * 100)
+      });
+    });
+
+    groups.sort(function (a, b) {
+      if (b.items.length !== a.items.length) return b.items.length - a.items.length;
+      return b.similarityPct - a.similarityPct;
+    });
+
+    return groups.slice(0, 6);
+  }
+
+  function calculateQualityBreakdown(item) {
+    var ratingScore = clamp((item.rating / 5) * 100, 0, 100);
+    var trustScore = clamp(item.trustRaw, 0, 100);
+    var volumeLog = Math.log10((item.reviewCount || 1) + 1) / Math.log10(4000);
+    var volumeScore = clamp(volumeLog * 100, 0, 100);
+    var warrantyScore = clamp(item.warrantyRaw, 0, 100);
+
+    var w = state.weights;
+    var totalWeight = w.rating + w.trust + w.volume + w.warranty;
+    if (totalWeight <= 0) totalWeight = 1;
+
+    var finalScore = (
+      (ratingScore * w.rating) +
+      (trustScore * w.trust) +
+      (volumeScore * w.volume) +
+      (warrantyScore * w.warranty)
+    ) / totalWeight;
+
+    return {
+      total: Math.round(finalScore),
+      rating: Math.round(ratingScore),
+      trust: Math.round(trustScore),
+      volume: Math.round(volumeScore),
+      warranty: Math.round(warrantyScore)
+    };
+  }
+
+  function buildAffiliateLink(item) {
+    var url = item.affiliateUrl || "";
+    if (!url) return "#";
+    if (item.platform === "amazon") {
+      if (url.indexOf("amzn.to") !== -1 || url.indexOf("tag=") !== -1) return url;
+      var sepAmz = url.indexOf("?") === -1 ? "?" : "&";
+      return url + sepAmz + "tag=" + encodeURIComponent(state.config.amazonTag);
+    }
+    if (item.platform === "alibaba") {
+      if (url.indexOf("affId=") !== -1 || url.indexOf("tracelog=") !== -1) return url;
+      var sepA = url.indexOf("?") === -1 ? "?" : "&";
+      return url + sepA + "affId=" + encodeURIComponent(state.config.alibabaAffId);
+    }
+    if (item.platform === "shopee") {
+      if (url.indexOf("aff_id=") !== -1 || url.indexOf("s.shopee") !== -1) {
+        return url;
+      }
+      var sepS = url.indexOf("?") === -1 ? "?" : "&";
+      return url + sepS + "aff_id=" + encodeURIComponent(state.config.shopeeAffId);
+    }
+    var sepL = url.indexOf("?") === -1 ? "?" : "&";
+    if (url.indexOf("aff_sub=") !== -1) return url;
+    return url + sepL + "aff_sub=" + encodeURIComponent(state.config.affSubId);
+  }
+
+  function getFilteredProducts() {
+    var q = state.search.trim().toLowerCase();
+    var list = state.products.map(function (item) {
+      var qData = calculateQualityBreakdown(item);
+      return Object.assign({}, item, {
+        quality: qData,
+        valueRatio: qData.total / Math.max(item.priceThb, 1)
+      });
+    }).filter(function (item) {
+      if (state.category !== "all" && item.category !== state.category) return false;
+      if (state.platform !== "all" && item.platform !== state.platform) return false;
+      if (q) {
+        var hay = (item.title + " " + item.sellerName + " " + (item.material || "") + " " + (item.extraSpecs || "")).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+
+    list.sort(function (a, b) {
+      if (state.sort === "price_asc") return a.priceThb - b.priceThb;
+      if (state.sort === "value") return b.valueRatio - a.valueRatio;
+      return b.quality.total - a.quality.total;
+    });
+
+    return list;
+  }
+
+  function createEl(tag, className, text) {
+    var el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+
+  function makeBarRow(label, value) {
+    var row = createEl("div", "bar-row");
+    row.appendChild(createEl("span", "", label));
+    var track = createEl("div", "bar-track");
+    var fill = createEl("div", "bar-fill");
+    fill.style.width = value + "%";
+    track.appendChild(fill);
+    row.appendChild(track);
+    row.appendChild(createEl("span", "", value + ""));
+    return row;
+  }
+
+  function makeSpecLine(label, value) {
+    var div = createEl("div", "spec-line");
+    div.appendChild(createEl("span", "spec-label", label + ": "));
+    div.appendChild(createEl("span", "", value || "ไม่ระบุ"));
+    return div;
+  }
+
+  function toggleSelect(id) {
+    var idx = state.selectedIds.indexOf(id);
+    if (idx !== -1) {
+      state.selectedIds.splice(idx, 1);
+    } else {
+      if (state.selectedIds.length >= 4) {
+        state.selectedIds.shift();
+      }
+      state.selectedIds.push(id);
+    }
+    render();
+  }
+
+  function renderCompareDock() {
+    var count = state.selectedIds.length;
+    document.getElementById("compareCountTop").textContent = String(count);
+    var dock = document.getElementById("compareDock");
+    var dockText = document.getElementById("dockText");
+    if (count > 0) {
+      dock.classList.add("visible");
+      dockText.textContent = "เลือกไว้ " + count + "/4 รายการ";
+    } else {
+      dock.classList.remove("visible");
+    }
+  }
+
+  function getPlatformBadgeClass(platform) {
+    if (platform === "lazada") return "platform-lazada";
+    if (platform === "shopee") return "platform-shopee";
+    if (platform === "amazon") return "platform-amazon";
+    return "platform-alibaba";
+  }
+
+  function renderAutoMatchPanel() {
+    var listEl = document.getElementById("autoMatchList");
+    listEl.style.display = state.showAutoMatch ? "grid" : "none";
+    document.getElementById("toggleAutoMatchBtn").textContent = state.showAutoMatch ? "ซ่อนรายการจับคู่" : "แสดงรายการจับคู่";
+    if (!state.showAutoMatch) return;
+
+    listEl.innerHTML = "";
+    var groups = buildAutoMatchGroups(state.products);
+    document.getElementById("autoMatchSub").textContent =
+      "พบกลุ่มสินค้าชื่อคล้ายกันข้ามแพลตฟอร์ม " + groups.length + " กลุ่ม — กดเทียบได้ทันทีในคลิกเดียว";
+
+    if (groups.length === 0) {
+      listEl.appendChild(createEl("p", "formula-sub", "ยังไม่มีสินค้าชื่อคล้ายกันข้ามแพลตฟอร์ม ลองนำเข้าฟีดหรือเพิ่มลิงก์ Amazon ครับ"));
+      return;
+    }
+
+    groups.forEach(function (group) {
+      var row = createEl("div", "match-row");
+      var itemsBox = createEl("div", "match-items");
+
+      group.items.forEach(function (item) {
+        var pill = createEl("span", "match-pill");
+        var badge = createEl("span", "platform-badge " + getPlatformBadgeClass(item.platform), item.platform.toUpperCase());
+        var shortTitle = item.title.length > 24 ? item.title.slice(0, 24) + "..." : item.title;
+        pill.appendChild(badge);
+        pill.appendChild(createEl("span", "", shortTitle + " • ฿" + item.priceThb.toLocaleString("th-TH")));
+        itemsBox.appendChild(pill);
+      });
+
+      var btn = createEl("button", "btn btn-match", "เทียบ 1 คลิก (" + group.items.length + " เว็บ)");
+      btn.type = "button";
+      btn.addEventListener("click", function () {
+        openCompareModalWithItems(group.items);
+      });
+
+      row.appendChild(itemsBox);
+      row.appendChild(btn);
+      listEl.appendChild(row);
+    });
+  }
+
+  function render() {
+    renderAutoMatchPanel();
+    updateSeoSchema(state.products);
+
+    var products = getFilteredProducts();
+    var grid = document.getElementById("productsGrid");
+    grid.innerHTML = "";
+
+    document.getElementById("resultSummary").textContent =
+      "กำลังแสดงสินค้า " + products.length + " รายการ (ปรับคะแนนคุณภาพแบบเรียลไทม์)";
+
+    if (products.length === 0) {
+      var empty = createEl("div", "panel", "ไม่พบสินค้าที่ตรงกับเงื่อนไข ลองเปลี่ยนคำค้นหาหรือตัวกรองครับ");
+      grid.appendChild(empty);
+      renderCompareDock();
+      return;
+    }
+
+    products.forEach(function (item) {
+      var isSelected = state.selectedIds.indexOf(item.id) !== -1;
+      var card = createEl("article", isSelected ? "card selected" : "card");
+
+      var top = createEl("div", "card-top");
+      var badge = createEl(
+        "span",
+        "platform-badge " + getPlatformBadgeClass(item.platform),
+        item.platform.toUpperCase()
+      );
+      var scoreClass = item.quality.total >= 85 ? "score-high" : "score-mid";
+      var scorePill = createEl("div", "score-pill " + scoreClass, "Quality " + item.quality.total + "/100");
+      top.appendChild(badge);
+      top.appendChild(scorePill);
+      card.appendChild(top);
+
+      card.appendChild(createEl("h2", "product-title", item.title));
+
+      var sellerRow = createEl("div", "seller-row");
+      sellerRow.appendChild(createEl("span", "trust-tag", item.trustBadge));
+      sellerRow.appendChild(createEl("span", "", item.sellerName));
+      sellerRow.appendChild(createEl("span", "", "★ " + item.rating + " (" + item.reviewCount + ")"));
+      card.appendChild(sellerRow);
+
+      var priceRow = createEl("div", "price-row");
+      priceRow.appendChild(createEl("div", "price-main", "฿" + item.priceThb.toLocaleString("th-TH")));
+      priceRow.appendChild(createEl("div", "price-note", item.moq + " • " + item.shippingNote));
+      card.appendChild(priceRow);
+
+      var specsBox = createEl("div", "specs-box");
+      specsBox.appendChild(makeSpecLine("วัสดุ", item.material));
+      specsBox.appendChild(makeSpecLine("อุปกรณ์", item.accessories));
+      specsBox.appendChild(makeSpecLine("อายุใช้งาน", item.lifespan));
+      if (item.extraSpecs) {
+        specsBox.appendChild(makeSpecLine("จุดเด่นอื่น", item.extraSpecs));
+      }
+      card.appendChild(specsBox);
+
+      var breakdown = createEl("div", "breakdown");
+      breakdown.appendChild(makeBarRow("รีวิวสินค้า", item.quality.rating));
+      breakdown.appendChild(makeBarRow("ความน่าเชื่อถือ", item.quality.trust));
+      breakdown.appendChild(makeBarRow("ยอดรีวิวจริง", item.quality.volume));
+      breakdown.appendChild(makeBarRow("ประกัน/คืนของ", item.quality.warranty));
+      card.appendChild(breakdown);
+
+      var actions = createEl("div", "card-actions");
+      var selectBtn = createEl(
+        "button",
+        isSelected ? "btn btn-primary" : "btn",
+        isSelected ? "เลือกเทียบแล้ว ✓" : "เลือกเทียบ"
+      );
+      selectBtn.type = "button";
+      selectBtn.addEventListener("click", function () {
+        toggleSelect(item.id);
+      });
+
+      var affLink = createEl("a", "btn btn-primary", "ดูสินค้า (Affiliate)");
+      affLink.href = buildAffiliateLink(item);
+      affLink.target = "_blank";
+      affLink.rel = "noopener noreferrer sponsored";
+      affLink.addEventListener("click", function () {
+        trackAffiliateClick(item);
+      });
+
+      actions.appendChild(selectBtn);
+      actions.appendChild(affLink);
+
+      var similarMatches = findMatchesForProduct(item, state.products);
+      if (similarMatches.length > 0) {
+        var oneClickBtn = createEl(
+          "button",
+          "btn btn-match card-actions-full",
+          "พบคู่คล้ายต่างเว็บ " + similarMatches.length + " รายการ • เทียบ 1 คลิก"
+        );
+        oneClickBtn.type = "button";
+        oneClickBtn.addEventListener("click", function () {
+          var group = [item].concat(similarMatches.map(function (m) { return m.item; }));
+          openCompareModalWithItems(group);
+        });
+        actions.appendChild(oneClickBtn);
+      }
+
+      card.appendChild(actions);
+      grid.appendChild(card);
+    });
+
+    renderCompareDock();
+  }
+
+  function updateFormulaText() {
+    var w = state.weights;
+    var sum = w.rating + w.trust + w.volume + w.warranty;
+    if (sum <= 0) sum = 1;
+    var pR = Math.round((w.rating / sum) * 100);
+    var pT = Math.round((w.trust / sum) * 100);
+    var pV = Math.round((w.volume / sum) * 100);
+    var pW = Math.round((w.warranty / sum) * 100);
+
+    document.getElementById("wRatingVal").textContent = pR + "%";
+    document.getElementById("wTrustVal").textContent = pT + "%";
+    document.getElementById("wVolumeVal").textContent = pV + "%";
+    document.getElementById("wWarrantyVal").textContent = pW + "%";
+
+    document.getElementById("formulaText").textContent =
+      "สูตรปัจจุบัน: (รีวิว × " + pR + "%) + (ร้านค้า × " + pT + "%) + (ยอดรีวิว × " + pV + "%) + (ประกัน × " + pW + "%)";
+  }
+
+  function openCompareModalWithItems(items) {
+    var body = document.getElementById("compareModalBody");
+    body.innerHTML = "";
+    if (!items || items.length < 2) {
+      body.appendChild(createEl("p", "", "กรุณาเลือกสินค้าอย่างน้อย 2 รายการเพื่อเปรียบเทียบกันครับ"));
+      document.getElementById("compareModal").classList.add("open");
+      return;
+    }
+
+    var limited = items.slice(0, 4);
+    var scored = limited.map(function (it) {
+      return { item: it, q: calculateQualityBreakdown(it) };
+    });
+
+    var maxQuality = Math.max.apply(null, scored.map(function (s) { return s.q.total; }));
+    var minPrice = Math.min.apply(null, scored.map(function (s) { return s.item.priceThb; }));
+
+    var table = createEl("table", "compare-table");
+    var rowSpecs = [
+      { label: "สินค้า", renderCell: function (s) { return s.item.title; } },
+      { label: "แพลตฟอร์ม / ร้านค้า", renderCell: function (s) { return s.item.platform.toUpperCase() + " — " + s.item.trustBadge + " (" + s.item.sellerName + ")"; } },
+      { label: "Quality Score รวม", renderCell: function (s) { return s.q.total + "/100" + (s.q.total === maxQuality ? " ★ คุณภาพสูงสุด" : ""); } },
+      { label: "ราคาต่อหน่วย", renderCell: function (s) { return "฿" + s.item.priceThb.toLocaleString("th-TH") + (s.item.priceThb === minPrice ? " ★ ถูกที่สุด" : ""); } },
+      { label: "วัสดุหลัก", renderCell: function (s) { return s.item.material || "ไม่ระบุในฟีด"; } },
+      { label: "อุปกรณ์ในกล่อง", renderCell: function (s) { return s.item.accessories || "ไม่ระบุในฟีด"; } },
+      { label: "อายุการใช้งานโดยประมาณ", renderCell: function (s) { return s.item.lifespan || "ไม่ระบุในฟีด"; } },
+      { label: "มาตรฐาน / จุดเด่นอื่น ๆ", renderCell: function (s) { return s.item.extraSpecs || "-"; } },
+      { label: "คะแนนรีวิว / จำนวน", renderCell: function (s) { return "★ " + s.item.rating + " (" + s.item.reviewCount + " รีวิว)"; } },
+      { label: "ขั้นต่ำ & การจัดส่ง", renderCell: function (s) { return s.item.moq + " • " + s.item.shippingNote; } },
+      { label: "การรับประกัน", renderCell: function (s) { return s.item.warrantyText; } },
+      { label: "ลิงก์สั่งซื้อ", renderLink: true }
+    ];
+
+    rowSpecs.forEach(function (spec) {
+      var tr = document.createElement("tr");
+      tr.appendChild(createEl("th", "", spec.label));
+      scored.forEach(function (s) {
+        var td = document.createElement("td");
+        if (spec.renderLink) {
+          var a = createEl("a", "btn btn-primary", "ไปที่ " + s.item.platform.toUpperCase());
+          a.href = buildAffiliateLink(s.item);
+          a.target = "_blank";
+          a.rel = "noopener noreferrer sponsored";
+          a.addEventListener("click", function () {
+            trackAffiliateClick(s.item);
+          });
+          td.appendChild(a);
+        } else {
+          td.textContent = spec.renderCell(s);
+        }
+        tr.appendChild(td);
+      });
+      table.appendChild(tr);
+    });
+
+    body.appendChild(table);
+    document.getElementById("compareModal").classList.add("open");
+  }
+
+  function openCompareModal() {
+    var items = state.selectedIds.map(function (id) {
+      return state.products.find(function (p) { return p.id === id; });
+    }).filter(Boolean);
+    openCompareModalWithItems(items);
+  }
+
+  function addAmazonProductFromForm() {
+    var url = document.getElementById("amzUrl").value.trim();
+    var title = document.getElementById("amzTitle").value.trim();
+    var rawPrice = parseFloat(document.getElementById("amzPrice").value);
+    var currency = document.getElementById("amzCurrency").value;
+    var category = document.getElementById("amzCategory").value;
+    var material = document.getElementById("amzMaterial").value.trim() || "ตามรายละเอียดผู้ผลิต";
+    var accessories = document.getElementById("amzAccessories").value.trim() || "ตามชุดมาตรฐานในกล่อง";
+    var lifespan = document.getElementById("amzLifespan").value.trim() || "2–4 ปี";
+    var extraSpecs = document.getElementById("amzExtra").value.trim() || "มาตรฐาน Amazon Global";
+    var rating = clamp(parseFloat(document.getElementById("amzRating").value) || 4.7, 1, 5);
+    var reviews = Math.max(1, Math.round(parseFloat(document.getElementById("amzReviews").value) || 100));
+    var sellerType = document.getElementById("amzSellerType").value;
+
+    var statusEl = document.getElementById("amazonStatus");
+    if (!url || !title || !rawPrice || rawPrice <= 0) {
+      statusEl.textContent = "กรุณากรอกลิงก์ SiteStripe ชื่อสินค้า และราคาให้ครบครับ";
+      statusEl.className = "status-msg err";
+      return;
+    }
+
+    var usdRate = parseFloat(document.getElementById("usdRateInput").value) || state.config.usdToThb || 34.5;
+    var priceThb = currency === "USD" ? Math.round(rawPrice * usdRate) : Math.round(rawPrice);
+    var trustMap = {
+      official: { raw: 96, badge: "Amazon Official / Prime", seller: "Amazon.com" },
+      brand: { raw: 90, badge: "Brand Storefront", seller: "Official Brand on Amazon" },
+      third: { raw: 80, badge: "Third-party Seller", seller: "Amazon Marketplace" }
+    };
+    var trustInfo = trustMap[sellerType] || trustMap.official;
+
+    var newProduct = {
+      id: "amz-" + Date.now(),
+      platform: "amazon",
+      category: category,
+      title: title,
+      priceThb: priceThb,
+      moq: "1 ชิ้น",
+      shippingNote: currency === "USD" ? ("~" + rawPrice + " USD • Global") : "จัดส่งตามเงื่อนไข Amazon",
+      sellerName: trustInfo.seller,
+      trustBadge: trustInfo.badge,
+      rating: rating,
+      reviewCount: reviews,
+      trustRaw: trustInfo.raw,
+      warrantyRaw: 94,
+      warrantyText: "คืนสินค้าได้ภายใน 30 วัน (Amazon)",
+      material: material,
+      accessories: accessories,
+      lifespan: lifespan,
+      extraSpecs: extraSpecs,
+      affiliateUrl: url
+    };
+
+    state.products.unshift(newProduct);
+    statusEl.textContent = "เพิ่มสินค้า Amazon เรียบร้อยแล้ว! ระบบ Auto-Match กำลังเทียบคู่คล้ายให้ทันที";
+    statusEl.className = "status-msg ok";
+
+    document.getElementById("amzUrl").value = "";
+    document.getElementById("amzTitle").value = "";
+    document.getElementById("amzPrice").value = "";
+    document.getElementById("amzMaterial").value = "";
+    document.getElementById("amzAccessories").value = "";
+    document.getElementById("amzLifespan").value = "";
+    document.getElementById("amzExtra").value = "";
+    render();
+  }
+
+  function findField(rowObj, candidates) {
+    var keys = Object.keys(rowObj);
+    for (var i = 0; i < candidates.length; i++) {
+      var target = candidates[i].toLowerCase();
+      for (var k = 0; k < keys.length; k++) {
+        if (keys[k].toLowerCase().indexOf(target) !== -1) {
+          var val = rowObj[keys[k]];
+          if (val !== undefined && val !== null && String(val).trim() !== "") {
+            return String(val).trim();
+          }
+        }
+      }
+    }
+    return "";
+  }
+
+  function parseNumericPrice(rawStr) {
+    if (!rawStr) return 0;
+    var match = String(rawStr).replace(/,/g, "").match(/\d+(\.\d+)?/);
+    return match ? parseFloat(match[0]) : 0;
+  }
+
+  function normalizeImportedRows(rows, platform, usdRate) {
+    var imported = [];
+    rows.forEach(function (row, idx) {
+      var title = findField(row, ["item_name", "item name", "product name", "product_name", "title", "subject", "name", "ชื่อสินค้า"]);
+      if (!title) return;
+
+      var rawPriceStr = findField(row, ["sale_price", "sale price", "price", "min price", "unit price", "ราคา"]);
+      var numericPrice = parseNumericPrice(rawPriceStr);
+      var isUsd = rawPriceStr.toUpperCase().indexOf("USD") !== -1 || rawPriceStr.indexOf("$") !== -1 || platform === "alibaba";
+      var priceThb = isUsd ? Math.round(numericPrice * usdRate) : Math.round(numericPrice);
+      if (priceThb <= 0) priceThb = 100;
+
+      var affUrl = findField(row, ["tracking_link", "affiliate_link", "offer link", "promotion url", "affiliate", "tracking", "click url", "product_link", "product link", "product url", "url", "link"]);
+      var defaultShop = platform === "alibaba" ? "Alibaba Supplier" : (platform === "shopee" ? "Shopee Seller" : "Lazada Seller");
+      var seller = findField(row, ["shop_name", "shop name", "company", "supplier", "seller", "shop", "store"]) || defaultShop;
+      var moq = findField(row, ["moq", "min order", "min_order"]) || (platform === "alibaba" ? "Ready to Ship" : "1 ชิ้น");
+      var ratingStr = findField(row, ["item_rating", "rating", "score", "star", "คะแนน"]);
+      var rating = parseNumericPrice(ratingStr);
+      if (rating <= 0 || rating > 5) rating = 4.7;
+
+      var ordersStr = findField(row, ["historical_sold", "sales", "sold", "order", "review", "ยอดขาย"]);
+      var reviewCount = Math.round(parseNumericPrice(ordersStr)) || 150;
+
+      var trustText = findField(row, ["is_official_shop", "shop_type", "shop type", "verified", "badge", "assurance", "mall", "lazmall", "tag"]);
+      var lowerTrust = trustText.toLowerCase();
+      var isOfficial = lowerTrust === "true" || lowerTrust === "1" || lowerTrust.indexOf("verified") !== -1 || lowerTrust.indexOf("mall") !== -1;
+      var trustRaw = isOfficial ? 94 : 82;
+      var defaultBadge = platform === "alibaba" ? "Trade Assurance" : (platform === "shopee" ? (isOfficial ? "Shopee Mall" : "Shopee Feed") : "Lazada Feed");
+      var trustBadge = (trustText && lowerTrust !== "true" && lowerTrust !== "false") ? trustText : defaultBadge;
+
+      var material = findField(row, ["material", "วัสดุ"]) || "ดูรายละเอียดหน้าสินค้า";
+      var accessories = findField(row, ["accessories", "package", "included", "อุปกรณ์"]) || "ชุดมาตรฐานตามผู้ผลิต";
+      var lifespan = findField(row, ["lifespan", "warranty", "durability", "อายุ"]) || (platform === "alibaba" ? "1.5–3 ปี" : "2–4 ปี");
+      var extraSpecs = findField(row, ["spec", "feature", "category", "certification", "มาตรฐาน"]) || (platform === "alibaba" ? "สินค้าฟีด Alibaba" : "สินค้าฟีดแพลตฟอร์ม");
+
+      var shipNote = isUsd ? ("~" + numericPrice + " USD") : (platform === "shopee" ? "ส่งในไทย (Shopee)" : "ตามเงื่อนไขร้านค้า");
+      var warrantyNote = platform === "alibaba" ? "Trade Assurance / Ready to Ship" : "นโยบายคืนสินค้าแพลตฟอร์ม";
+
+      imported.push({
+        id: platform + "-imp-" + Date.now() + "-" + idx,
+        platform: platform,
+        category: "imported",
+        title: title,
+        priceThb: priceThb,
+        moq: moq,
+        shippingNote: shipNote,
+        sellerName: seller,
+        trustBadge: trustBadge,
+        rating: rating,
+        reviewCount: reviewCount,
+        trustRaw: trustRaw,
+        warrantyRaw: platform === "alibaba" ? 76 : 86,
+        warrantyText: warrantyNote,
+        material: material,
+        accessories: accessories,
+        lifespan: lifespan,
+        extraSpecs: extraSpecs,
+        affiliateUrl: affUrl || (platform === "alibaba" ? "https://www.alibaba.com/" : (platform === "shopee" ? "https://shopee.co.th/" : "https://www.lazada.co.th/"))
+      });
+    });
+    return imported;
+  }
+
+  function parseCsvFallback(text) {
+    var lines = text.split(/\r?\n/).filter(function (l) { return l.trim() !== ""; });
+    if (lines.length < 2) return [];
+    var sep = lines[0].indexOf("\t") !== -1 ? "\t" : ",";
+    var headers = lines[0].split(sep).map(function (h) { return h.replace(/^"|"$/g, "").trim(); });
+    var out = [];
+    for (var i = 1; i < lines.length; i++) {
+      var cols = lines[i].split(sep);
+      var obj = {};
+      for (var j = 0; j < headers.length; j++) {
+        obj[headers[j]] = (cols[j] || "").replace(/^"|"$/g, "").trim();
+      }
+      out.push(obj);
+    }
+    return out;
+  }
+
+  function showImportStatus(msg, isError) {
+    var el = document.getElementById("importStatus");
+    el.textContent = msg;
+    el.className = "status-msg " + (isError ? "err" : "ok");
+  }
+
+  function applyImportedRows(rows, platform, mode, usdRate) {
+    var normalized = normalizeImportedRows(rows, platform, usdRate);
+    if (normalized.length === 0) {
+      showImportStatus("ไม่พบคอลัมน์ชื่อสินค้าในไฟล์ ลองตรวจสอบหัวตารางในไฟล์ครับ", true);
+      return;
+    }
+    if (mode === "replace") {
+      state.products = normalized;
+      state.selectedIds = [];
+    } else {
+      state.products = normalized.concat(state.products);
+    }
+    saveToStorage();
+    showImportStatus("นำเข้าสินค้า (" + platform.toUpperCase() + ") สำเร็จ " + normalized.length + " รายการแล้วครับ!", false);
+    render();
+  }
+
+  function handleImportedFile(file) {
+    if (!file) return;
+    var platform = document.getElementById("importPlatformSelect").value;
+    var mode = document.getElementById("importModeSelect").value;
+    var usdRate = parseFloat(document.getElementById("usdRateInput").value) || 34.5;
+    state.config.usdToThb = usdRate;
+
+    var reader = new FileReader();
+    var isCsv = file.name.toLowerCase().endsWith(".csv") || file.name.toLowerCase().endsWith(".tsv");
+
+    reader.onload = function (e) {
+      try {
+        var rows = [];
+        if (typeof XLSX !== "undefined") {
+          var wb = XLSX.read(e.target.result, { type: isCsv ? "string" : "array" });
+          var firstSheet = wb.SheetNames[0];
+          rows = XLSX.utils.sheet_to_json(wb.Sheets[firstSheet], { defval: "" });
+        } else if (isCsv) {
+          rows = parseCsvFallback(e.target.result);
+        } else {
+          showImportStatus("ไม่สามารถอ่านไฟล์ Excel แบบออฟไลน์ได้ กรุณาบันทึกเป็น .CSV แล้วลองใหม่ครับ", true);
+          return;
+        }
+        applyImportedRows(rows, platform, mode, usdRate);
+      } catch (err) {
+        showImportStatus("เกิดข้อผิดพลาดในการอ่านไฟล์: " + err.message, true);
+      }
+    };
+
+    if (isCsv) {
+      reader.readAsText(file, "UTF-8");
+    } else {
+      reader.readAsArrayBuffer(file);
+    }
+  }
+
+  function parseWorkbookBuffer(arrayBuffer, platform, mode, usdRate) {
+    if (typeof XLSX !== "undefined") {
+      var wb = XLSX.read(arrayBuffer, { type: "array" });
+      var rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: "" });
+      applyImportedRows(rows, platform, mode, usdRate);
+      return;
+    }
+    var decoder = new TextDecoder("utf-8");
+    var text = decoder.decode(arrayBuffer);
+    applyImportedRows(parseCsvFallback(text), platform, mode, usdRate);
+  }
+
+  function fetchCsvFromUrl(url, platform) {
+    if (!url) {
+      showImportStatus("กรุณาวางลิงก์ CSV ก่อนกดดึงข้อมูลครับ", true);
+      return;
+    }
+    var mode = document.getElementById("importModeSelect").value;
+    var usdRate = parseFloat(document.getElementById("usdRateInput").value) || 34.5;
+    var proxyBase = state.config.feedProxy || "/api/feed";
+    var proxyUrl = proxyBase + "?url=" + encodeURIComponent(url);
+
+    showImportStatus("กำลังดึงข้อมูลจากลิงก์ผ่าน Proxy...", false);
+
+    fetch(proxyUrl)
+      .then(function (res) {
+        if (!res.ok) throw new Error("Proxy HTTP " + res.status);
+        return res.arrayBuffer();
+      })
+      .then(function (buf) {
+        parseWorkbookBuffer(buf, platform, mode, usdRate);
+      })
+      .catch(function () {
+        fetch(url)
+          .then(function (res) {
+            if (!res.ok) throw new Error("Direct HTTP " + res.status);
+            return res.arrayBuffer();
+          })
+          .then(function (buf) {
+            parseWorkbookBuffer(buf, platform, mode, usdRate);
+          })
+          .catch(function () {
+            showImportStatus("ยังไม่พบ /api/feed บนเซิร์ฟเวอร์ หรือลิงก์ติด CORS — ให้กดปุ่ม 'ดาวน์โหลด' แล้วลากไฟล์มาวางในกล่องสีเทาครับ", true);
+          });
+      });
+  }
+
+  function bindEvents() {
+    document.getElementById("searchInput").addEventListener("input", function (e) {
+      state.search = e.target.value;
+      render();
+    });
+    document.getElementById("categorySelect").addEventListener("change", function (e) {
+      state.category = e.target.value;
+      render();
+    });
+    document.getElementById("platformSelect").addEventListener("change", function (e) {
+      state.platform = e.target.value;
+      render();
+    });
+    document.getElementById("sortSelect").addEventListener("change", function (e) {
+      state.sort = e.target.value;
+      render();
+    });
+    document.getElementById("toggleAutoMatchBtn").addEventListener("click", function () {
+      state.showAutoMatch = !state.showAutoMatch;
+      renderAutoMatchPanel();
+    });
+
+    ["wRating", "wTrust", "wVolume", "wWarranty"].forEach(function (id) {
+      document.getElementById(id).addEventListener("input", function () {
+        state.weights.rating = Number(document.getElementById("wRating").value);
+        state.weights.trust = Number(document.getElementById("wTrust").value);
+        state.weights.volume = Number(document.getElementById("wVolume").value);
+        state.weights.warranty = Number(document.getElementById("wWarranty").value);
+        document.querySelectorAll(".chip").forEach(function (c) { c.classList.remove("active"); });
+        updateFormulaText();
+        saveToStorage();
+        render();
+      });
+    });
+
+    var presets = {
+      balanced: { rating: 40, trust: 30, volume: 20, warranty: 10 },
+      trust: { rating: 25, trust: 45, volume: 15, warranty: 15 },
+      reviews: { rating: 50, trust: 20, volume: 25, warranty: 5 }
+    };
+
+    document.querySelectorAll(".chip").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        var key = chip.getAttribute("data-preset");
+        var p = presets[key];
+        if (!p) return;
+        state.weights = Object.assign({}, p);
+        document.getElementById("wRating").value = p.rating;
+        document.getElementById("wTrust").value = p.trust;
+        document.getElementById("wVolume").value = p.volume;
+        document.getElementById("wWarranty").value = p.warranty;
+        document.querySelectorAll(".chip").forEach(function (c) { c.classList.remove("active"); });
+        chip.classList.add("active");
+        updateFormulaText();
+        saveToStorage();
+        render();
+      });
+    });
+
+    document.getElementById("openCompareTopBtn").addEventListener("click", openCompareModal);
+    document.getElementById("openCompareDockBtn").addEventListener("click", openCompareModal);
+    document.getElementById("closeCompareBtn").addEventListener("click", function () {
+      document.getElementById("compareModal").classList.remove("open");
+    });
+    document.getElementById("clearCompareBtn").addEventListener("click", function () {
+      state.selectedIds = [];
+      render();
+    });
+
+    document.getElementById("openAmazonBtn").addEventListener("click", function () {
+      document.getElementById("amazonModal").classList.add("open");
+    });
+    document.getElementById("closeAmazonBtn").addEventListener("click", function () {
+      saveToStorage();
+    document.getElementById("amazonModal").classList.remove("open");
+    });
+    document.getElementById("addAmazonBtn").addEventListener("click", addAmazonProductFromForm);
+
+    document.getElementById("openImportBtn").addEventListener("click", function () {
+      document.getElementById("importModal").classList.add("open");
+    });
+    document.getElementById("closeImportBtn").addEventListener("click", function () {
+      document.getElementById("importModal").classList.remove("open");
+    });
+    document.getElementById("alibabaFeedUrl").addEventListener("input", function (e) {
+      document.getElementById("downloadAlibabaLink").href = e.target.value.trim() || "#";
+    });
+    document.getElementById("shopeeFeedUrl").addEventListener("input", function (e) {
+      document.getElementById("downloadShopeeLink").href = e.target.value.trim() || "#";
+    });
+    document.getElementById("fetchAlibabaUrlBtn").addEventListener("click", function () {
+      var url = document.getElementById("alibabaFeedUrl").value.trim();
+      fetchCsvFromUrl(url, "alibaba");
+    });
+    document.getElementById("fetchShopeeUrlBtn").addEventListener("click", function () {
+      var url = document.getElementById("shopeeFeedUrl").value.trim();
+      fetchCsvFromUrl(url, "shopee");
+    });
+
+    var dropzone = document.getElementById("dropzone");
+    var fileInput = document.getElementById("fileInput");
+    dropzone.addEventListener("click", function () {
+      fileInput.click();
+    });
+    fileInput.addEventListener("change", function (e) {
+      if (e.target.files && e.target.files[0]) {
+        handleImportedFile(e.target.files[0]);
+      }
+    });
+    dropzone.addEventListener("dragover", function (e) {
+      e.preventDefault();
+      dropzone.classList.add("dragover");
+    });
+    dropzone.addEventListener("dragleave", function () {
+      dropzone.classList.remove("dragover");
+    });
+    dropzone.addEventListener("drop", function (e) {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+        handleImportedFile(e.dataTransfer.files[0]);
+      }
+    });
+
+    document.getElementById("openConfigBtn").addEventListener("click", function () {
+      document.getElementById("configModal").classList.add("open");
+    });
+    document.getElementById("closeConfigBtn").addEventListener("click", function () {
+      document.getElementById("configModal").classList.remove("open");
+    });
+    document.getElementById("saveConfigBtn").addEventListener("click", function () {
+      state.config.adsensePubId = document.getElementById("adsensePubInput").value.trim();
+      state.config.gtagId = document.getElementById("gtagIdInput").value.trim();
+      state.config.shopeeAffId = document.getElementById("shopeeAffIdInput").value.trim() || "15302660059";
+      state.config.alibabaAffId = document.getElementById("alibabaAffIdInput").value.trim() || "777969768";
+      state.config.amazonTag = document.getElementById("amazonTagInput").value.trim() || "qualitypick-20";
+      state.config.affSubId = document.getElementById("affSubId").value.trim() || "qualitypick_th";
+      state.config.feedProxy = document.getElementById("feedProxyInput").value.trim() || "/api/feed";
+      saveToStorage();
+      applyGoogleIntegrations();
+      document.getElementById("configModal").classList.remove("open");
+      render();
+    });
+
+    document.getElementById("resetDataBtn").addEventListener("click", function () {
+      try {
+        localStorage.removeItem("qualitypick_state_v1");
+      } catch (e) {}
+      state.products = SAMPLE_PRODUCTS.slice();
+      state.weights = { rating: 40, trust: 30, volume: 20, warranty: 10 };
+      state.selectedIds = [];
+      syncInputsFromState();
+      updateFormulaText();
+      document.getElementById("configModal").classList.remove("open");
+      render();
+    });
+
+    document.getElementById("closeInfoBtn").addEventListener("click", function () {
+      document.getElementById("infoModal").classList.remove("open");
+    });
+    document.getElementById("openAboutBtn").addEventListener("click", function () {
+      openInfoModal("about");
+    });
+    document.getElementById("openPrivacyBtn").addEventListener("click", function () {
+      openInfoModal("privacy");
+    });
+    document.getElementById("openDisclosureBtn").addEventListener("click", function () {
+      openInfoModal("disclosure");
+    });
+    document.getElementById("openContactBtn").addEventListener("click", function () {
+      openInfoModal("contact");
+    });
+  }
+
+  var STORAGE_KEY = "qualitypick_state_v1";
+
+  function saveToStorage() {
+    try {
+      var payload = {
+        config: state.config,
+        weights: state.weights,
+        products: state.products
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+    } catch (e) {}
+  }
+
+  function syncInputsFromState() {
+    document.getElementById("adsensePubInput").value = state.config.adsensePubId || "";
+    document.getElementById("gtagIdInput").value = state.config.gtagId || "";
+    document.getElementById("shopeeAffIdInput").value = state.config.shopeeAffId || "15302660059";
+    document.getElementById("alibabaAffIdInput").value = state.config.alibabaAffId || "777969768";
+    document.getElementById("amazonTagInput").value = state.config.amazonTag || "qualitypick-20";
+    document.getElementById("affSubId").value = state.config.affSubId || "qualitypick_th";
+    document.getElementById("feedProxyInput").value = state.config.feedProxy || "/api/feed";
+    document.getElementById("wRating").value = state.weights.rating;
+    document.getElementById("wTrust").value = state.weights.trust;
+    document.getElementById("wVolume").value = state.weights.volume;
+    document.getElementById("wWarranty").value = state.weights.warranty;
+  }
+
+  function loadFromStorage() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      var saved = JSON.parse(raw);
+      if (saved && saved.config) {
+        state.config = Object.assign({}, state.config, saved.config);
+        if (!state.config.adsensePubId) { state.config.adsensePubId = "ca-pub-1060479089398946"; }
+      }
+      if (saved && saved.weights) {
+        state.weights = Object.assign({}, state.weights, saved.weights);
+      }
+      if (saved && Array.isArray(saved.products) && saved.products.length > 0) {
+        state.products = saved.products;
+      }
+    } catch (e) {}
+  }
+
+  function openInfoModal(section) {
+    var titleEl = document.getElementById("infoModalTitle");
+    var bodyEl = document.getElementById("infoModalBody");
+    if (section === "about") {
+      titleEl.textContent = "เกี่ยวกับเรา (About QualityPick Affiliate)";
+      bodyEl.innerHTML =
+        "<p><strong>QualityPick Affiliate</strong> เป็นเครื่องมือช่วยเปรียบเทียบราคา คะแนนคุณภาพ (Quality Score) วัสดุ อุปกรณ์ในกล่อง และอายุการใช้งานของสินค้าจากหลายแพลตฟอร์ม ได้แก่ Lazada, Shopee, Alibaba และ Amazon</p>" +
+        "<p>เป้าหมายของเราคือช่วยให้ผู้ซื้อและผู้ประกอบการประหยัดเวลาในการเปรียบเทียบสเปกจริง ความน่าเชื่อถือของร้านค้า และความคุ้มค่าก่อนตัดสินใจสั่งซื้อ</p>";
+    } else if (section === "privacy") {
+      titleEl.textContent = "นโยบายความเป็นส่วนตัว (Privacy Policy)";
+      bodyEl.innerHTML =
+        "<p>เว็บไซต์นี้ให้ความสำคัญกับความเป็นส่วนตัวของผู้ใช้งาน ข้อมูลการตั้งค่าและรายการสินค้าที่นำเข้าจะถูกจัดเก็บเฉพาะในเบราว์เซอร์ของผู้ใช้ (localStorage) เท่านั้น ไม่มีการเก็บข้อมูลบัตรเครดิตหรือรหัสผ่าน</p>" +
+        "<h4>การใช้คุกกี้และบริการจาก Google</h4>" +
+        "<p>เว็บไซต์อาจใช้ Google Analytics และ Google AdSense ซึ่งใช้คุกกี้เพื่อวัดสถิติการเข้าชมและแสดงโฆษณาที่เหมาะสมกับผู้ใช้งาน ผู้ใช้สามารถตั้งค่าหรือปิดการใช้คุกกี้สำหรับโฆษณาได้ที่หน้าการตั้งค่าโฆษณาของ Google (adssettings.google.com)</p>" +
+        "<h4>ลิงก์ไปยังเว็บไซต์ภายนอก</h4>" +
+        "<p>เมื่อคลิกลิงก์ไปยัง Lazada, Shopee, Alibaba หรือ Amazon ระบบจะพาไปยังแพลตฟอร์มนั้นๆ ซึ่งอยู่ภายใต้นโยบายความเป็นส่วนตัวของแพลตฟอร์มปลายทาง</p>";
+    } else if (section === "disclosure") {
+      titleEl.textContent = "คำชี้แจง Affiliate และข้อตกลงการใช้งาน";
+      bodyEl.innerHTML =
+        "<p><strong>Affiliate Disclosure:</strong> เว็บไซต์ QualityPick Affiliate เข้าร่วมโปรแกรม Affiliate กับ Lazada, Shopee, Alibaba และ Amazon Associates ในฐานะ Amazon Associate เว็บไซต์อาจได้รับค่าคอมมิชชันจากการสั่งซื้อสินค้าผ่านลิงก์ที่เข้าเงื่อนไข โดยราคาสินค้าที่ผู้ซื้อจ่ายจะเท่าเดิมทุกประการ</p>" +
+        "<p>ราคา คะแนนรีวิว สต็อก และรายละเอียดสินค้าอาจมีการเปลี่ยนแปลงตามแพลตฟอร์มต้นทาง กรุณาตรวจสอบข้อมูลล่าสุดบนหน้าสินค้าของร้านค้าก่อนชำระเงิน</p>";
+    } else {
+      titleEl.textContent = "ติดต่อเรา (Contact)";
+      bodyEl.innerHTML =
+        "<p>หากมีข้อเสนอแนะ แจ้งแก้ไขข้อมูลสินค้า หรือติดต่อเรื่องความร่วมมือ สามารถติดต่อผู้ดูแลเว็บไซต์ QualityPick Affiliate ได้ผ่านช่องทางด้านล่าง:</p>" +
+        "<p><strong>อีเมล:</strong> contact@qualitypick.example (แก้ไขเป็นอีเมลจริงของคุณก่อนยื่นขอ AdSense)</p>" +
+        "<p><strong>เวลาทำการ:</strong> จันทร์–ศุกร์ 09:00–18:00 น. (เวลาประเทศไทย)</p>";
+    }
+    document.getElementById("infoModal").classList.add("open");
+  }
+
+  loadFromStorage();
+  syncInputsFromState();
+  applyGoogleIntegrations();
+  bindEvents();
+  updateFormulaText();
+  render();
+</script>
+</body>
+</html>

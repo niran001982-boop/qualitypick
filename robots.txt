@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://qualitypick.vercel.app/sitemap.xml
