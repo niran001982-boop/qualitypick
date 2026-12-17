@@ -90,6 +90,7 @@ export default async function handler(req, res) {
   const appKey = process.env.LAZADA_APP_KEY;
   const appSecret = process.env.LAZADA_APP_SECRET;
   const userToken = process.env.LAZADA_USER_TOKEN;
+  offerType: String(req.query.offerType || '1'),
 
   if (!appKey || !appSecret || !userToken) {
     return res.status(200).json({
