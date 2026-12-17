@@ -38,10 +38,23 @@ function normalizeLazadaItem(item, index) {
       ? Math.round(((originalPrice - price) / originalPrice) * 100)
       : toNumber(item.discount ?? 0);
 
+  const productId = item.productId ?? item.itemId ?? item.skuId ?? '';
+  const title = String(item.productName ?? item.title ?? item.name ?? '').trim();
+  const rawUrl = String(
+    item.promotionLink ??
+      item.affiliateLink ??
+      item.productUrl ??
+      item.url ??
+      ''
+  ).trim();
+  const fallbackUrl = productId
+    ? `https://www.lazada.co.th/products/-i${encodeURIComponent(String(productId))}.html`
+    : `https://www.lazada.co.th/catalog/?q=${encodeURIComponent(title.slice(0, 60))}`;
+
   return {
-    id: String(item.productId ?? item.skuId ?? item.itemId ?? `lzd-${index}`),
+    id: String(productId || `lzd-${index}`),
     platform: 'lazada',
-    title: String(item.productName ?? item.title ?? item.name ?? '').trim(),
+    title,
     price,
     originalPrice: originalPrice >= price ? originalPrice : price,
     discount,
@@ -52,17 +65,13 @@ function normalizeLazadaItem(item, index) {
         item.picture ??
         ''
     ).trim(),
-    url: String(
-      item.promotionLink ??
-        item.affiliateLink ??
-        item.productUrl ??
-        item.url ??
-        ''
-    ).trim(),
-    shopName: String(item.brandName ?? item.sellerName ?? 'Lazada').trim(),
+    url: rawUrl || fallbackUrl,
+    shopName: String(item.sellerName ?? item.brandName ?? 'Lazada').trim(),
     rating: toNumber(item.rating ?? item.score ?? 0),
-    sold: toNumber(item.sales ?? item.sold ?? item.volume ?? 0),
-    category: String(item.categoryName ?? item.category ?? 'ทั่วไป').trim()
+    sold: toNumber(item.sales7d ?? item.sales ?? item.sold ?? item.volume ?? 0),
+    outOfStock: Boolean(item.outOfStock),
+    commissionRate: toNumber(item.totalCommissionRate ?? item.cpsCommissionRate ?? 0),
+    category: String(item.categoryName ?? item.brandName ?? 'สินค้า Lazada').trim()
   };
 }
 
@@ -101,7 +110,7 @@ export default async function handler(req, res) {
   }
 
   const page = Math.max(1, parseInt(String(req.query.page || '1'), 10) || 1);
-  const limit = Math.min(100, Math.max(1, parseInt(String(req.query.limit || '50'), 10) || 50));
+  const limit = Math.min(100, Math.max(1, parseInt(String(req.query.limit || '100'), 10) || 100));
   const q = String(req.query.q || '').trim().toLowerCase();
   const apiPath = String(req.query.path || '/marketing/product/feed');
 
@@ -128,11 +137,6 @@ export default async function handler(req, res) {
     });
     const raw = await response.json();
 
-    if (req.query.debug === '1') {
-      const sample = extractItems(raw)[0] || null;
-      return res.status(200).json({ ok: true, code: raw.code, message: raw.message, rawKeys: Object.keys(raw || {}), sample });
-    }
-
     if (raw.code && String(raw.code) !== '0') {
       return res.status(200).json({
         ok: false,
@@ -145,7 +149,15 @@ export default async function handler(req, res) {
 
     let products = extractItems(raw)
       .map(normalizeLazadaItem)
-      .filter((p) => p.title && p.price > 0 && p.url);
+      .filter(
+        (p) =>
+          p.title &&
+          !p.outOfStock &&
+          p.price > 0 &&
+          p.price < 500000 &&
+          !/บริการหลังการขาย|after hours service|claim,\s*replace/i.test(p.title)
+      )
+      .sort((a, b) => (b.sold || 0) - (a.sold || 0) || (b.commissionRate || 0) - (a.commissionRate || 0));
 
     if (q) {
       products = products.filter(
