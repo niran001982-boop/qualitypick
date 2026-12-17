@@ -13,10 +13,75 @@ function generateSign(apiPath, params, appSecret) {
     .toUpperCase();
 }
 
+function toNumber(val) {
+  if (val === null || val === undefined || val === '') return 0;
+  const n = Number(String(val).replace(/[^\d.-]/g, ''));
+  return Number.isFinite(n) ? n : 0;
+}
+
+function normalizeLazadaItem(item, index) {
+  const price = toNumber(
+    item.discountPrice ??
+      item.salePrice ??
+      item.price ??
+      item.minPrice ??
+      0
+  );
+  const originalPrice = toNumber(
+    item.originalPrice ??
+      item.listPrice ??
+      item.marketPrice ??
+      price
+  );
+  const discount =
+    originalPrice > price && originalPrice > 0
+      ? Math.round(((originalPrice - price) / originalPrice) * 100)
+      : toNumber(item.discount ?? 0);
+
+  return {
+    id: String(item.productId ?? item.skuId ?? item.itemId ?? `lzd-${index}`),
+    platform: 'lazada',
+    title: String(item.productName ?? item.title ?? item.name ?? '').trim(),
+    price,
+    originalPrice: originalPrice >= price ? originalPrice : price,
+    discount,
+    image: String(
+      item.pictures?.[0] ??
+        item.imageUrl ??
+        item.image ??
+        item.picture ??
+        ''
+    ).trim(),
+    url: String(
+      item.promotionLink ??
+        item.affiliateLink ??
+        item.productUrl ??
+        item.url ??
+        ''
+    ).trim(),
+    shopName: String(item.brandName ?? item.sellerName ?? 'Lazada').trim(),
+    rating: toNumber(item.rating ?? item.score ?? 0),
+    sold: toNumber(item.sales ?? item.sold ?? item.volume ?? 0),
+    category: String(item.categoryName ?? item.category ?? 'ทั่วไป').trim()
+  };
+}
+
+function extractItems(payload) {
+  if (!payload) return [];
+  const data = payload.result?.data ?? payload.data ?? payload;
+  if (Array.isArray(data)) return data;
+  if (Array.isArray(data?.list)) return data.list;
+  if (Array.isArray(data?.products)) return data.products;
+  if (Array.isArray(data?.items)) return data.items;
+  if (Array.isArray(data?.feedList)) return data.feedList;
+  return [];
+}
+
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  res.setHeader('Cache-Control', 's-maxage=1800, stale-while-revalidate=3600');
 
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
@@ -27,35 +92,78 @@ export default async function handler(req, res) {
   const userToken = process.env.LAZADA_USER_TOKEN;
 
   if (!appKey || !appSecret || !userToken) {
-    return res.status(500).json({
-      error: 'ยังไม่ได้ตั้งค่า LAZADA_APP_KEY, LAZADA_APP_SECRET หรือ LAZADA_USER_TOKEN ใน Vercel Environment Variables'
+    return res.status(200).json({
+      ok: false,
+      platform: 'lazada',
+      products: [],
+      message: 'ยังไม่ได้ตั้งค่า LAZADA_APP_KEY, LAZADA_APP_SECRET หรือ LAZADA_USER_TOKEN บน Vercel'
     });
   }
 
-  const apiPath = req.query.path ? String(req.query.path) : '/marketing/product/feed';
+  const page = Math.max(1, parseInt(String(req.query.page || '1'), 10) || 1);
+  const limit = Math.min(100, Math.max(1, parseInt(String(req.query.limit || '50'), 10) || 50));
+  const q = String(req.query.q || '').trim().toLowerCase();
+  const apiPath = String(req.query.path || '/marketing/product/feed');
+
   const params = {
     app_key: appKey,
     timestamp: Date.now().toString(),
     sign_method: 'sha256',
-    userToken
+    userToken,
+    page: String(page),
+    limit: String(limit)
   };
 
-  for (const [key, value] of Object.entries(req.query)) {
-    if (key !== 'path' && value !== undefined) {
-      params[key] = String(value);
-    }
+  if (req.query.offerId) {
+    params.offerId = String(req.query.offerId);
   }
 
   params.sign = generateSign(apiPath, params, appSecret);
-
-  const queryString = new URLSearchParams(params).toString();
-  const url = `https://api.lazada.co.th/rest${apiPath}?${queryString}`;
+  const url = `https://api.lazada.co.th/rest${apiPath}?${new URLSearchParams(params).toString()}`;
 
   try {
-    const response = await fetch(url);
-    const data = await response.json();
-    return res.status(response.ok ? 200 : response.status).json(data);
+    const response = await fetch(url, {
+      headers: { Accept: 'application/json' }
+    });
+    const raw = await response.json();
+
+    if (raw.code && String(raw.code) !== '0') {
+      return res.status(200).json({
+        ok: false,
+        platform: 'lazada',
+        code: raw.code,
+        products: [],
+        message: raw.message || 'Lazada API ส่งรหัสข้อผิดพลาดกลับมา'
+      });
+    }
+
+    let products = extractItems(raw)
+      .map(normalizeLazadaItem)
+      .filter((p) => p.title && p.price > 0 && p.url);
+
+    if (q) {
+      products = products.filter(
+        (p) =>
+          p.title.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          p.shopName.toLowerCase().includes(q)
+      );
+    }
+
+    return res.status(200).json({
+      ok: true,
+      platform: 'lazada',
+      count: products.length,
+      page,
+      limit,
+      products
+    });
   } catch (error) {
-    return res.status(500).json({ error: error.message });
+    return res.status(200).json({
+      ok: false,
+      platform: 'lazada',
+      products: [],
+      message: error.message || 'เชื่อมต่อ Lazada API ไม่สำเร็จ'
+    });
   }
 }
