@@ -29,6 +29,7 @@ function normalizeLazadaItem(item, index) {
     id: String(productId || `lzd-${index}`),
     platform: 'lazada',
     title,
+    description: String(item.description ?? item.brandName ?? '').trim().slice(0, 240),
     price,
     originalPrice: originalPrice >= price ? originalPrice : price,
     discount,
@@ -36,6 +37,7 @@ function normalizeLazadaItem(item, index) {
     url: rawUrl || fallbackUrl,
     shopName: String(item.sellerName ?? item.brandName ?? 'Lazada').trim(),
     rating: toNumber(item.rating ?? item.score ?? 0),
+    reviewCount: toNumber(item.reviewCount ?? item.reviews ?? 0),
     sold: toNumber(item.sales7d ?? item.sales ?? item.sold ?? item.volume ?? 0),
     outOfStock: Boolean(item.outOfStock),
     commissionRate: toNumber(item.totalCommissionRate ?? item.cpsCommissionRate ?? 0),
@@ -65,7 +67,7 @@ export default async function handler(req, res) {
   const appSecret = process.env.LAZADA_APP_SECRET;
   const userToken = process.env.LAZADA_USER_TOKEN;
   if (!appKey || !appSecret || !userToken) {
-    return res.status(200).json({ ok: false, platform: 'lazada', products: [], message: 'ยังไม่ได้ตั้งค่า Lazada Env Vars บน Vercel' });
+    return res.status(200).json({ ok: false, platform: 'lazada', products: [], hasMore: false, message: 'ยังไม่ได้ตั้งค่า Lazada Env Vars บน Vercel' });
   }
 
   const page = Math.max(1, parseInt(String(req.query.page || '1'), 10) || 1);
@@ -90,7 +92,7 @@ export default async function handler(req, res) {
     const response = await fetch(`https://api.lazada.co.th/rest${apiPath}?${new URLSearchParams(params).toString()}`, { headers: { Accept: 'application/json' } });
     const raw = await response.json();
     if (raw.code && String(raw.code) !== '0') {
-      return res.status(200).json({ ok: false, platform: 'lazada', code: raw.code, products: [], message: raw.message || 'Lazada API error' });
+      return res.status(200).json({ ok: false, platform: 'lazada', code: raw.code, products: [], hasMore: false, message: raw.message || 'Lazada API error' });
     }
     const rawItems = extractItems(raw);
     let products = rawItems.map(normalizeLazadaItem).filter((p) => p.title && p.price > 0 && p.price < 5000000);
@@ -102,8 +104,18 @@ export default async function handler(req, res) {
     if (q) {
       products = products.filter((p) => p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.shopName.toLowerCase().includes(q));
     }
-    return res.status(200).json({ ok: true, platform: 'lazada', rawCount: rawItems.length, keptStrict, count: products.length, page, limit, products });
+    return res.status(200).json({
+      ok: true,
+      platform: 'lazada',
+      rawCount: rawItems.length,
+      keptStrict,
+      count: products.length,
+      hasMore: rawItems.length >= Math.min(limit, 50),
+      page,
+      limit,
+      products
+    });
   } catch (error) {
-    return res.status(200).json({ ok: false, platform: 'lazada', products: [], message: error.message });
+    return res.status(200).json({ ok: false, platform: 'lazada', products: [], hasMore: false, message: error.message });
   }
 }
