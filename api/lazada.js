@@ -90,7 +90,6 @@ export default async function handler(req, res) {
   const appKey = process.env.LAZADA_APP_KEY;
   const appSecret = process.env.LAZADA_APP_SECRET;
   const userToken = process.env.LAZADA_USER_TOKEN;
-  offerType: String(req.query.offerType || '1'),
 
   if (!appKey || !appSecret || !userToken) {
     return res.status(200).json({
@@ -111,13 +110,14 @@ export default async function handler(req, res) {
     timestamp: Date.now().toString(),
     sign_method: 'sha256',
     userToken,
+    offerType: String(req.query.offerType || '1'),
     page: String(page),
     limit: String(limit)
   };
 
-  if (req.query.offerId) {
-    params.offerId = String(req.query.offerId);
-  }
+  if (req.query.offerId) params.offerId = String(req.query.offerId);
+  if (req.query.categoryL1) params.categoryL1 = String(req.query.categoryL1);
+  if (req.query.mmCampaignId) params.mmCampaignId = String(req.query.mmCampaignId);
 
   params.sign = generateSign(apiPath, params, appSecret);
   const url = `https://api.lazada.co.th/rest${apiPath}?${new URLSearchParams(params).toString()}`;
@@ -127,6 +127,11 @@ export default async function handler(req, res) {
       headers: { Accept: 'application/json' }
     });
     const raw = await response.json();
+
+    if (req.query.debug === '1') {
+      const sample = extractItems(raw)[0] || null;
+      return res.status(200).json({ ok: true, code: raw.code, message: raw.message, rawKeys: Object.keys(raw || {}), sample });
+    }
 
     if (raw.code && String(raw.code) !== '0') {
       return res.status(200).json({
