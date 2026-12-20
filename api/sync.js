@@ -212,6 +212,11 @@ async function fetchLazadaRows(appKey, appSecret, userToken, maxPages = 5) {
 }
 
 async function upsertSupabase(supabaseUrl, serviceKey, rows) {
+  const cleanKey = String(serviceKey || '').trim();
+  const authHeaders = cleanKey.startsWith('sb_')
+    ? { apikey: cleanKey }
+    : { apikey: cleanKey, Authorization: `Bearer ${cleanKey}` };
+
   let saved = 0;
   const chunkSize = 200;
   for (let i = 0; i < rows.length; i += chunkSize) {
@@ -219,8 +224,7 @@ async function upsertSupabase(supabaseUrl, serviceKey, rows) {
     const res = await fetch(`${supabaseUrl}/rest/v1/products?on_conflict=platform,id`, {
       method: 'POST',
       headers: {
-        apikey: serviceKey,
-        Authorization: `Bearer ${serviceKey}`,
+        ...authHeaders,
         'Content-Type': 'application/json',
         Prefer: 'resolution=merge-duplicates,return=minimal'
       },
@@ -238,7 +242,7 @@ async function upsertSupabase(supabaseUrl, serviceKey, rows) {
 export default async function handler(req, res) {
   const started = Date.now();
   const supabaseUrl = (process.env.SUPABASE_URL || '').replace(/\/+$/, '');
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
+  const serviceKey = (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
 
   if (!supabaseUrl || !serviceKey) {
     return res.status(200).json({
