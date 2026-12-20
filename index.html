@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QualityPick — เช็กราคา เทียบสเปก & วัสดุ Shopee & Lazada</title>
-  <meta name="description" content="เปรียบเทียบราคา คะแนนดาว ยอดขาย และวัสดุอุปกรณ์สินค้าจาก Shopee และ Lazada" />
+  <meta name="description" content="เปรียบเทียบราคา คะแนนดาว ยอดขาย และวัสดุอุปกรณ์สินค้าจาก Shopee และ Lazada โหลดเร็ว ค้นหาแม่นยำ" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -16,7 +16,6 @@
       --muted: #6b7280;
       --border: #e5e7eb;
       --primary: #1d4ed8;
-      --primary-hover: #1e40af;
       --shopee: #ee4d2d;
       --lazada: #0f146d;
       --price: #dc2626;
@@ -32,9 +31,7 @@
       font-family: 'Noto Sans Thai', system-ui, -apple-system, sans-serif;
       font-size: 14px;
       line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
     }
-
     .header {
       position: sticky;
       top: 0;
@@ -48,7 +45,7 @@
       padding: 12px 16px;
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
     .logo {
       display: flex;
@@ -109,7 +106,6 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .btn-outline:hover { background: #f9fafb; }
     .btn-compare-bar {
       border: 1px solid var(--primary);
       background: #eff6ff;
@@ -176,6 +172,25 @@
       color: var(--text);
     }
 
+    .quick-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .qtag {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #374151;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .qtag:hover { border-color: var(--primary); color: var(--primary); }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -188,16 +203,9 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: box-shadow 0.15s, border-color 0.15s;
     }
-    .card:hover {
-      border-color: #cbd5e1;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-    }
-    .card.selected {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.2);
-    }
+    .card:hover { border-color: #cbd5e1; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06); }
+    .card.selected { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.2); }
     .img-box {
       position: relative;
       aspect-ratio: 1 / 1;
@@ -208,12 +216,7 @@
       align-items: center;
       justify-content: center;
     }
-    .img-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
+    .img-box img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .store-tag {
       position: absolute;
       top: 8px;
@@ -237,17 +240,11 @@
       background: #fee2e2;
       color: #b91c1c;
     }
-    .card-body {
-      padding: 10px 12px 12px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
+    .card-body { padding: 10px 12px 12px; display: flex; flex-direction: column; flex: 1; }
     .title {
       margin: 0 0 6px;
       font-size: 13px;
       font-weight: 500;
-      color: var(--text);
       line-height: 1.4;
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -259,213 +256,46 @@
     .price-row { display: flex; align-items: baseline; gap: 6px; margin-bottom: 4px; }
     .price { font-size: 17px; font-weight: 700; color: var(--price); }
     .orig { font-size: 12px; color: #9ca3af; text-decoration: line-through; }
-
-    .rating-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      font-size: 11px;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
+    .rating-row { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 6px; }
     .stars { color: var(--star); font-weight: 700; }
-    .spec-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      margin-bottom: 8px;
-      min-height: 20px;
-    }
-    .spec-chip {
-      font-size: 10px;
-      padding: 1px 6px;
-      border-radius: 4px;
-      background: #f3f4f6;
-      color: #374151;
-      border: 1px solid #e5e7eb;
-    }
-
-    .actions {
-      margin-top: auto;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 6px;
-      margin-bottom: 6px;
-    }
-    .btn-buy {
-      text-decoration: none;
-      text-align: center;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 7px 10px;
-      border-radius: 6px;
-      color: #fff;
-    }
+    .spec-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; min-height: 20px; }
+    .spec-chip { font-size: 10px; padding: 1px 6px; border-radius: 4px; background: #f3f4f6; color: #374151; border: 1px solid #e5e7eb; }
+    .actions { margin-top: auto; display: grid; grid-template-columns: 1fr auto; gap: 6px; margin-bottom: 6px; }
+    .btn-buy { text-decoration: none; text-align: center; font-size: 12px; font-weight: 600; padding: 7px 10px; border-radius: 6px; color: #fff; }
     .btn-buy.shopee { background: var(--shopee); }
     .btn-buy.lazada { background: var(--lazada); }
-    .btn-pick {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: #374151;
-      border-radius: 6px;
-      padding: 7px 8px;
-      font-family: inherit;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-pick.active {
-      background: #eff6ff;
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-    .review-link {
-      font-size: 11px;
-      color: var(--primary);
-      text-decoration: none;
-      text-align: center;
-      padding-top: 2px;
-    }
-    .review-link:hover { text-decoration: underline; }
+    .btn-pick { border: 1px solid var(--border); background: #fff; color: #374151; border-radius: 6px; padding: 7px 8px; font-family: inherit; font-size: 11px; font-weight: 600; cursor: pointer; }
+    .btn-pick.active { background: #eff6ff; border-color: var(--primary); color: var(--primary); }
+    .review-link { font-size: 11px; color: var(--primary); text-decoration: none; text-align: center; }
 
-    /* Compare list */
-    .cmp-list { display: grid; gap: 12px; }
-    .cmp-row {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      display: grid;
-      grid-template-columns: 88px 1fr 290px;
-      gap: 14px;
-      align-items: center;
-    }
-    .cmp-img {
-      width: 88px;
-      height: 88px;
-      object-fit: contain;
-      border: 1px solid #f3f4f6;
-      border-radius: 8px;
-      padding: 4px;
-    }
+    .cmp-list { display: grid; gap: 10px; }
+    .cmp-row { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px; display: grid; grid-template-columns: 88px 1fr 280px; gap: 14px; align-items: center; }
+    .cmp-img { width: 88px; height: 88px; object-fit: contain; border: 1px solid #f3f4f6; border-radius: 8px; padding: 4px; }
     .cmp-title { margin: 0 0 6px; font-size: 15px; font-weight: 600; }
-    .save-tag {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 4px;
-      background: var(--save-bg);
-      color: var(--save);
-      margin-bottom: 6px;
-    }
+    .save-tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; background: var(--save-bg); color: var(--save); }
     .cmp-offers { display: grid; gap: 6px; }
-    .offer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 6px 10px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      background: #fafafa;
-    }
+    .offer { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 6px; background: #fafafa; }
     .offer.best { background: var(--save-bg); border-color: #a7f3d0; }
-    .badge-inline {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 4px;
-      color: #fff;
-    }
+    .badge-inline { font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 4px; color: #fff; }
     .badge-inline.shopee { background: var(--shopee); }
     .badge-inline.lazada { background: var(--lazada); }
     .offer-price { font-size: 15px; font-weight: 700; }
     .offer.best .offer-price { color: var(--save); }
 
-    .load-more {
-      text-align: center;
-      margin-top: 22px;
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .btn-more {
-      border: 1px solid var(--primary);
-      background: #fff;
-      color: var(--primary);
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 10px 22px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    .btn-more:hover { background: #eff6ff; }
-    .btn-more:disabled { opacity: 0.5; cursor: not-allowed; }
+    .load-more { text-align: center; margin-top: 22px; }
+    .btn-more { border: 1px solid var(--primary); background: #fff; color: var(--primary); font-family: inherit; font-size: 14px; font-weight: 600; padding: 10px 24px; border-radius: 8px; cursor: pointer; }
+    .btn-more:disabled { opacity: 0.5; }
+    .notice { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 36px 20px; text-align: center; color: var(--muted); }
 
-    .notice {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 36px 20px;
-      text-align: center;
-      color: var(--muted);
-    }
-
-    /* Comparison Modal */
-    .modal-bg {
-      position: fixed;
-      inset: 0;
-      background: rgba(17, 24, 39, 0.55);
-      display: none;
-      place-items: center;
-      z-index: 60;
-      padding: 16px;
-    }
+    .modal-bg { position: fixed; inset: 0; background: rgba(17, 24, 39, 0.55); display: none; place-items: center; z-index: 60; padding: 16px; }
     .modal-bg.open { display: grid; }
-    .modal {
-      width: 100%;
-      max-width: 960px;
-      max-height: 88vh;
-      overflow: auto;
-      background: #fff;
-      border-radius: 12px;
-      padding: 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
-    }
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
+    .modal { width: 100%; max-width: 960px; max-height: 88vh; overflow: auto; background: #fff; border-radius: 12px; padding: 20px; }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
     .modal-head h3 { margin: 0; font-size: 17px; }
-    table.spec-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-    .spec-table th, .spec-table td {
-      border: 1px solid var(--border);
-      padding: 10px;
-      text-align: left;
-      vertical-align: top;
-    }
-    .spec-table th {
-      background: #f9fafb;
-      width: 150px;
-      font-weight: 600;
-    }
-    .spec-table img {
-      width: 84px;
-      height: 84px;
-      object-fit: contain;
-      display: block;
-      margin-bottom: 6px;
-    }
+    table.spec-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .spec-table th, .spec-table td { border: 1px solid var(--border); padding: 10px; text-align: left; vertical-align: top; }
+    .spec-table th { background: #f9fafb; width: 150px; font-weight: 600; }
+    .spec-table img { width: 84px; height: 84px; object-fit: contain; display: block; margin-bottom: 6px; }
 
     @media (max-width: 1080px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
     @media (max-width: 820px) {
@@ -487,7 +317,7 @@
     <div class="header-inner">
       <a href="/" class="logo"><span class="logo-box">Q</span><span>QualityPick</span></a>
       <form class="search-form" id="searchForm">
-        <input id="searchInput" type="search" placeholder="ค้นหาสินค้า เช่น หูฟัง, พัดลมพกพา, หม้อทอด..." />
+        <input id="searchInput" type="search" placeholder="ค้นหา เช่น โทรศัพท์, หูฟัง, พัดลมพกพา, รองเท้า..." />
         <button type="submit">ค้นหา</button>
       </form>
       <button class="btn-compare-bar" id="openCompareBtn" type="button">เทียบสเปก (<span id="pickedCnt">0</span>)</button>
@@ -496,15 +326,23 @@
   </header>
 
   <main class="container">
+    <div class="quick-tags">
+      <button class="qtag" type="button" data-q="">ทั้งหมด</button>
+      <button class="qtag" type="button" data-q="โทรศัพท์">โทรศัพท์</button>
+      <button class="qtag" type="button" data-q="หูฟัง">หูฟัง</button>
+      <button class="qtag" type="button" data-q="พัดลม">พัดลมพกพา</button>
+      <button class="qtag" type="button" data-q="รองเท้า">รองเท้า</button>
+      <button class="qtag" type="button" data-q="กระเป๋า">กระเป๋า</button>
+      <button class="qtag" type="button" data-q="ครีม">ครีม/สกินแคร์</button>
+    </div>
+
     <div class="bar">
       <div class="tabs">
         <button class="tab active" data-view="all" type="button">สินค้าทั้งหมด</button>
         <button class="tab" data-view="compare" type="button">คู่เทียบราคา (Auto-Match)</button>
       </div>
       <div class="counts">
-        <span>Shopee: <b id="cntShopee">0</b></span>
-        <span>Lazada: <b id="cntLazada">0</b></span>
-        <span>คู่เทียบ: <b id="cntPairs">0</b></span>
+        <span>พบทั้งหมด: <b id="cntTotal">0</b> รายการ</span>
         <select id="platformFilter" aria-label="กรองแพลตฟอร์ม">
           <option value="all">ทุกแพลตฟอร์ม</option>
           <option value="shopee">เฉพาะ Shopee</option>
@@ -520,10 +358,10 @@
       </div>
     </div>
 
-    <div id="content"><div class="notice">กำลังโหลดรายการสินค้าจาก Shopee และ Lazada...</div></div>
+    <div id="content"><div class="notice">กำลังโหลดสินค้า...</div></div>
 
     <div class="load-more" id="loadMoreWrap" style="display:none;">
-      <button class="btn-more" id="loadMoreBtn" type="button">โหลดสินค้าหน้าถัดไป (Shopee + Lazada)</button>
+      <button class="btn-more" id="loadMoreBtn" type="button">โหลดสินค้าหน้าถัดไป</button>
     </div>
   </main>
 
@@ -569,19 +407,18 @@
     ];
 
     const state = {
-      shopee: [],
-      lazada: [],
+      items: [],
       matches: [],
       picked: new Map(),
+      total: 0,
+      offset: 0,
+      limit: 40,
+      hasMore: false,
+      loading: false,
       view: 'all',
       platform: 'all',
       sort: 'featured',
-      query: '',
-      lazadaPage: 1,
-      shopeeOffset: 0,
-      hasMoreLazada: false,
-      hasMoreShopee: false,
-      loadingMore: false
+      query: ''
     };
 
     const $ = (id) => document.getElementById(id);
@@ -592,9 +429,8 @@
       const text = `${p.title || ''} ${p.description || ''}`;
       const materials = MATERIAL_RULES.filter((r) => r.regex.test(text)).map((r) => r.key);
       const features = FEATURE_RULES.filter((r) => r.regex.test(text)).map((r) => r.key);
-      const capMatch = text.match(/(\d+(?:\.\d+)?\s*(?:ml|มล\.?|ลิตร|l|mah|gb|tb|w|วัตต์|นิ้ว|ซม\.?|cm))/i);
-      const size = capMatch ? capMatch[1].replace(/\s+/g, '') : '';
-      return { materials, features, size };
+      const cap = text.match(/(\d+(?:\.\d+)?\s*(?:ml|มล\.?|ลิตร|l|mah|gb|tb|w|วัตต์|นิ้ว|ซม\.?|cm))/i);
+      return { materials, features, size: cap ? cap[1].replace(/\s+/g, '') : '' };
     }
 
     function tokenize(t) {
@@ -602,7 +438,9 @@
       return String(t || '').toLowerCase().replace(/[^\u0E00-\u0E7Fa-z0-9\s]/g, ' ').split(/\s+/).filter((w) => w.length >= 2 && !stop.has(w));
     }
 
-    function computeMatches(shp, lzd) {
+    function computeMatches(items) {
+      const shp = items.filter((p) => p.platform === 'shopee');
+      const lzd = items.filter((p) => p.platform === 'lazada');
       const lzdIdx = lzd.map((item) => ({ item, set: new Set(tokenize(item.title)) }));
       const used = new Set();
       const pairs = [];
@@ -632,150 +470,63 @@
       return pairs.sort((a, b) => b.diff - a.diff);
     }
 
-    function renderRatingText(p) {
-      const parts = [];
-      if (p.rating > 0) parts.push(`<span class="stars">★ ${p.rating.toFixed(1)}</span>`);
-      else parts.push(`<span>ดูดาวที่หน้าร้าน</span>`);
-      if (p.sold > 0) parts.push(`<span>ขาย ${p.sold.toLocaleString('th-TH')}</span>`);
-      return parts.join('');
-    }
-
     function renderCompareModal() {
       const items = [...state.picked.values()];
       if (!items.length) {
-        $('compareTableWrap').innerHTML = `<div class="notice">กดปุ่ม <b>"เลือกเทียบ"</b> บนการ์ดสินค้าอย่างน้อย 2 ชิ้น เพื่อดูตารางเปรียบเทียบราคา รีวิว และวัสดุอุปกรณ์ครับ</div>`;
+        $('compareTableWrap').innerHTML = `<div class="notice">กดปุ่ม <b>"เลือกเทียบ"</b> บนการ์ดสินค้าอย่างน้อย 2 ชิ้น เพื่อเทียบราคา รีวิว และวัสดุอุปกรณ์ครับ</div>`;
         return;
       }
-      const cols = items.map((p) => {
-        const specs = extractSpecs(p);
-        return { p, specs };
-      });
+      const cols = items.map((p) => ({ p, specs: extractSpecs(p) }));
       const minPrice = Math.min(...cols.map((c) => c.p.price));
-
       $('compareTableWrap').innerHTML = `
         <table class="spec-table">
-          <thead>
-            <tr>
-              <th>หัวข้อเทียบ</th>
-              ${cols.map(({ p }) => `
-                <td>
-                  <img src="${esc(p.image || NO_IMG)}" alt="${esc(p.title)}" onerror="this.src='${NO_IMG}'" />
-                  <span class="badge-inline ${p.platform}">${p.platform === 'shopee' ? 'Shopee' : 'Lazada'}</span>
-                  <div style="margin-top:4px; font-weight:600;">${esc(p.title)}</div>
-                </td>
-              `).join('')}
-            </tr>
-          </thead>
+          <thead><tr><th>หัวข้อเทียบ</th>${cols.map(({ p }) => `<td><img src="${esc(p.image || NO_IMG)}" onerror="this.src='${NO_IMG}'" /><span class="badge-inline ${p.platform}">${p.platform === 'shopee' ? 'Shopee' : 'Lazada'}</span><div style="margin-top:4px;font-weight:600;">${esc(p.title)}</div></td>`).join('')}</tr></thead>
           <tbody>
-            <tr>
-              <th>ราคาปัจจุบัน</th>
-              ${cols.map(({ p }) => `<td style="font-size:17px; font-weight:700; color:${p.price === minPrice ? '#047857' : '#111827'};">${fmt(p.price)} ${p.price === minPrice && cols.length > 1 ? '<br><small style="color:#047857;">ถูกที่สุด</small>' : ''}</td>`).join('')}
-            </tr>
-            <tr>
-              <th>ดาว & ยอดขาย</th>
-              ${cols.map(({ p }) => `<td>${p.rating > 0 ? `★ ${p.rating.toFixed(1)} / 5` : 'ดูคะแนนดาวจริงที่หน้าร้าน'}<br>${p.sold > 0 ? `ขายแล้ว ${p.sold.toLocaleString('th-TH')} ชิ้น` : ''}</td>`).join('')}
-            </tr>
-            <tr>
-              <th>วัสดุที่ระบุในข้อมูล</th>
-              ${cols.map(({ specs }) => `<td>${specs.materials.length ? specs.materials.join(', ') : 'ไม่ได้ระบุในชื่อ/รายละเอียด'}</td>`).join('')}
-            </tr>
-            <tr>
-              <th>ขนาด / ความจุ / กำลังไฟ</th>
-              ${cols.map(({ specs }) => `<td>${specs.size || 'ไม่ได้ระบุ'}</td>`).join('')}
-            </tr>
-            <tr>
-              <th>จุดเด่น & อุปกรณ์</th>
-              ${cols.map(({ specs }) => `<td>${specs.features.length ? specs.features.join(', ') : 'ดูรายละเอียดเต็มที่หน้าร้าน'}</td>`).join('')}
-            </tr>
-            <tr>
-              <th>ลิงก์ & รีวิวผู้ซื้อจริง</th>
-              ${cols.map(({ p }) => `<td><a class="btn-buy ${p.platform}" style="display:inline-block;" href="${esc(p.url)}" target="_blank" rel="noopener sponsored">ไปที่ร้าน & อ่านรีวิว</a></td>`).join('')}
-            </tr>
+            <tr><th>ราคาปัจจุบัน</th>${cols.map(({ p }) => `<td style="font-size:17px;font-weight:700;color:${p.price === minPrice ? '#047857' : '#111827'};">${fmt(p.price)} ${p.price === minPrice && cols.length > 1 ? '<br><small>ถูกที่สุด</small>' : ''}</td>`).join('')}</tr>
+            <tr><th>ดาว & ยอดขาย</th>${cols.map(({ p }) => `<td>${p.rating > 0 ? `★ ${p.rating.toFixed(1)} / 5` : 'ดูคะแนนดาวจริงที่หน้าร้าน'}<br>${p.sold > 0 ? `ขายแล้ว ${p.sold.toLocaleString('th-TH')} ชิ้น` : ''}</td>`).join('')}</tr>
+            <tr><th>วัสดุที่ระบุ</th>${cols.map(({ specs }) => `<td>${specs.materials.length ? specs.materials.join(', ') : 'ไม่ได้ระบุในข้อมูล'}</td>`).join('')}</tr>
+            <tr><th>ขนาด/ความจุ/กำลังไฟ</th>${cols.map(({ specs }) => `<td>${specs.size || 'ไม่ได้ระบุ'}</td>`).join('')}</tr>
+            <tr><th>จุดเด่น & อุปกรณ์</th>${cols.map(({ specs }) => `<td>${specs.features.length ? specs.features.join(', ') : 'ดูรายละเอียดเต็มที่หน้าร้าน'}</td>`).join('')}</tr>
+            <tr><th>รีวิวผู้ซื้อจริง</th>${cols.map(({ p }) => `<td><a class="btn-buy ${p.platform}" style="display:inline-block;" href="${esc(p.url)}" target="_blank" rel="noopener sponsored">ไปที่ร้าน & อ่านรีวิว</a></td>`).join('')}</tr>
           </tbody>
-        </table>
-      `;
+        </table>`;
     }
 
-    function togglePick(id) {
-      const all = [...state.shopee, ...state.lazada];
-      const item = all.find((p) => `${p.platform}:${p.id}` === id);
+    function togglePick(uid) {
+      const item = state.items.find((p) => `${p.platform}:${p.id}` === uid);
       if (!item) return;
-      if (state.picked.has(id)) state.picked.delete(id);
-      else if (state.picked.size < 4) state.picked.set(id, item);
+      if (state.picked.has(uid)) state.picked.delete(uid);
+      else if (state.picked.size < 4) state.picked.set(uid, item);
       else alert('เลือกเทียบพร้อมกันได้สูงสุด 4 ชิ้นครับ');
-      $('pickedCnt').textContent = state.picked.size;
       render();
     }
 
     function render() {
-      $('cntShopee').textContent = state.shopee.length.toLocaleString('th-TH');
-      $('cntLazada').textContent = state.lazada.length.toLocaleString('th-TH');
-      $('cntPairs').textContent = state.matches.length.toLocaleString('th-TH');
+      $('cntTotal').textContent = state.total.toLocaleString('th-TH');
       $('pickedCnt').textContent = state.picked.size;
-
-      const q = state.query.trim().toLowerCase();
 
       if (state.view === 'compare') {
         $('loadMoreWrap').style.display = 'none';
-        const list = state.matches.filter((m) => !q || m.title.toLowerCase().includes(q));
-        if (!list.length) {
-          $('content').innerHTML = `<div class="notice">ยังไม่พบคู่สินค้าที่ชื่อตรงกันทั้ง 2 เว็บ ลองกดปุ่ม <b>"โหลดสินค้าหน้าถัดไป"</b> ในแท็บสินค้าทั้งหมด หรือกด <b>"เลือกเทียบ"</b> บนการ์ดสินค้าเพื่อเทียบสเปก/วัสดุเองได้เลยครับ</div>`;
+        if (!state.matches.length) {
+          $('content').innerHTML = `<div class="notice">ยังไม่พบคู่สินค้าชื่อตรงกันในชุดที่โหลดมา ลองกดปุ่ม <b>"เลือกเทียบ"</b> บนการ์ดสินค้าเพื่อเทียบสเปกเองได้เลยครับ</div>`;
           return;
         }
-        $('content').innerHTML = `<div class="cmp-list">${list.map((m) => {
-          const sSpec = extractSpecs(m.shopee);
-          const lSpec = extractSpecs(m.lazada);
-          const matText = [...new Set([...sSpec.materials, ...lSpec.materials])].join(', ');
-          return `
-            <article class="cmp-row">
-              <img class="cmp-img" src="${esc(m.image)}" alt="${esc(m.title)}" loading="lazy" onerror="this.src='${NO_IMG}'" />
-              <div>
-                <h3 class="cmp-title">${esc(m.title)}</h3>
-                <span class="save-tag">${m.diff > 0 ? `ประหยัด ${fmt(m.diff)} ที่ ${m.cheapest === 'shopee' ? 'Shopee' : 'Lazada'}` : 'ราคาเท่ากัน'}</span>
-                ${matText ? `<div style="font-size:12px; color:#4b5563;">วัสดุ: ${esc(matText)}</div>` : ''}
-              </div>
-              <div class="cmp-offers">
-                <div class="offer ${m.cheapest === 'shopee' ? 'best' : ''}">
-                  <div><span class="badge-inline shopee">Shopee</span> <span class="offer-price">${fmt(m.shopee.price)}</span></div>
-                  <a class="btn-buy shopee" href="${esc(m.shopee.url)}" target="_blank" rel="noopener sponsored">ดูรีวิว/ซื้อ</a>
-                </div>
-                <div class="offer ${m.cheapest === 'lazada' ? 'best' : ''}">
-                  <div><span class="badge-inline lazada">Lazada</span> <span class="offer-price">${fmt(m.lazada.price)}</span></div>
-                  <a class="btn-buy lazada" href="${esc(m.lazada.url)}" target="_blank" rel="noopener sponsored">ดูรีวิว/ซื้อ</a>
-                </div>
-              </div>
-            </article>
-          `;
-        }).join('')}</div>`;
+        $('content').innerHTML = `<div class="cmp-list">${state.matches.map((m) => `
+          <article class="cmp-row">
+            <img class="cmp-img" src="${esc(m.image)}" onerror="this.src='${NO_IMG}'" />
+            <div><h3 class="cmp-title">${esc(m.title)}</h3><span class="save-tag">${m.diff > 0 ? `ประหยัด ${fmt(m.diff)} ที่ ${m.cheapest === 'shopee' ? 'Shopee' : 'Lazada'}` : 'ราคาเท่ากัน'}</span></div>
+            <div class="cmp-offers">
+              <div class="offer ${m.cheapest === 'shopee' ? 'best' : ''}"><div><span class="badge-inline shopee">Shopee</span> <span class="offer-price">${fmt(m.shopee.price)}</span></div><a class="btn-buy shopee" href="${esc(m.shopee.url)}" target="_blank" rel="noopener sponsored">ซื้อ/รีวิว</a></div>
+              <div class="offer ${m.cheapest === 'lazada' ? 'best' : ''}"><div><span class="badge-inline lazada">Lazada</span> <span class="offer-price">${fmt(m.lazada.price)}</span></div><a class="btn-buy lazada" href="${esc(m.lazada.url)}" target="_blank" rel="noopener sponsored">ซื้อ/รีวิว</a></div>
+            </div>
+          </article>`).join('')}</div>`;
         return;
       }
 
-      let list = [...state.shopee, ...state.lazada].filter((p) => {
-        if (state.platform !== 'all' && p.platform !== state.platform) return false;
-        if (!q) return true;
-        return `${p.title} ${p.description || ''} ${p.shopName || ''}`.toLowerCase().includes(q);
-      });
-
-      if (state.sort === 'price_asc') list.sort((a, b) => a.price - b.price);
-      else if (state.sort === 'price_desc') list.sort((a, b) => b.price - a.price);
-      else if (state.sort === 'sold_desc') list.sort((a, b) => (b.sold || 0) - (a.sold || 0));
-      else if (state.sort === 'discount_desc') list.sort((a, b) => (b.discount || 0) - (a.discount || 0));
-      else {
-        const sList = list.filter((p) => p.platform === 'shopee');
-        const lList = list.filter((p) => p.platform === 'lazada');
-        const merged = [];
-        const max = Math.max(sList.length, lList.length);
-        for (let i = 0; i < max; i++) {
-          if (sList[i]) merged.push(sList[i]);
-          if (lList[i]) merged.push(lList[i]);
-        }
-        list = merged;
-      }
-
-      if (!list.length) {
-        $('content').innerHTML = `<div class="notice">ไม่พบรายการสินค้า ลองเปลี่ยนคำค้นหาหรือกดรีเฟรชครับ</div>`;
+      if (!state.items.length) {
+        $('content').innerHTML = `<div class="notice">ไม่พบรายการสินค้า ลองเปลี่ยนคำค้นหา หรือรัน <code>/api/sync</code> เพื่อดึงสินค้าเข้า Supabase ครับ</div>`;
       } else {
-        $('content').innerHTML = `<div class="grid">${list.map((p) => {
+        $('content').innerHTML = `<div class="grid">${state.items.map((p) => {
           const uid = `${p.platform}:${p.id}`;
           const picked = state.picked.has(uid);
           const specs = extractSpecs(p);
@@ -789,11 +540,8 @@
               </div>
               <div class="card-body">
                 <h3 class="title">${esc(p.title)}</h3>
-                <div class="price-row">
-                  <span class="price">${fmt(p.price)}</span>
-                  ${p.originalPrice > p.price ? `<span class="orig">${fmt(p.originalPrice)}</span>` : ''}
-                </div>
-                <div class="rating-row">${renderRatingText(p)}</div>
+                <div class="price-row"><span class="price">${fmt(p.price)}</span>${p.originalPrice > p.price ? `<span class="orig">${fmt(p.originalPrice)}</span>` : ''}</div>
+                <div class="rating-row">${p.rating > 0 ? `<span class="stars">★ ${p.rating.toFixed(1)}</span>` : '<span>ดูดาวที่หน้าร้าน</span>'}${p.sold > 0 ? `<span>ขาย ${p.sold.toLocaleString('th-TH')}</span>` : ''}</div>
                 <div class="spec-chips">${tags.map((t) => `<span class="spec-chip">${esc(t)}</span>`).join('')}</div>
                 <div class="actions">
                   <a class="btn-buy ${p.platform}" href="${esc(p.url)}" target="_blank" rel="noopener sponsored">ดูสินค้า</a>
@@ -801,79 +549,70 @@
                 </div>
                 <a class="review-link" href="${esc(p.url)}" target="_blank" rel="noopener sponsored">อ่านรีวิวผู้ซื้อจริง ↗</a>
               </div>
-            </article>
-          `;
+            </article>`;
         }).join('')}</div>`;
       }
 
-      const canLoadMore = state.hasMoreLazada || state.hasMoreShopee;
-      $('loadMoreWrap').style.display = canLoadMore ? 'flex' : 'none';
-      $('loadMoreBtn').disabled = state.loadingMore;
-      $('loadMoreBtn').textContent = state.loadingMore ? 'กำลังโหลดเพิ่ม...' : 'โหลดสินค้าหน้าถัดไป (Shopee + Lazada)';
+      $('loadMoreWrap').style.display = state.hasMore ? 'flex' : 'none';
+      $('loadMoreBtn').disabled = state.loading;
+      $('loadMoreBtn').textContent = state.loading ? 'กำลังโหลด...' : `โหลดสินค้าหน้าถัดไป (เหลือ ${(state.total - state.items.length).toLocaleString('th-TH')} รายการ)`;
     }
 
-    async function loadData(reset = true) {
+    async function loadProducts(reset = true) {
       if (reset) {
-        state.shopee = [];
-        state.lazada = [];
-        state.lazadaPage = 1;
-        state.shopeeOffset = 0;
-        $('content').innerHTML = `<div class="notice">กำลังโหลดรายการสินค้าจาก Shopee และ Lazada...</div>`;
-      } else {
-        state.loadingMore = true;
-        render();
+        state.offset = 0;
+        state.items = [];
+        $('content').innerHTML = `<div class="notice">กำลังค้นหาสินค้า...</div>`;
+      }
+      state.loading = true;
+      if (!reset) render();
+
+      const params = new URLSearchParams({
+        limit: String(state.limit),
+        offset: String(state.offset),
+        platform: state.platform,
+        sort: state.sort
+      });
+      if (state.query) params.set('q', state.query);
+
+      try {
+        const res = await fetch(`/api/products?${params.toString()}`).then((r) => r.json());
+        if (res.ok) {
+          state.items = reset ? (res.products || []) : [...state.items, ...(res.products || [])];
+          state.total = res.total || state.items.length;
+          state.offset += (res.products || []).length;
+          state.hasMore = Boolean(res.hasMore);
+          state.matches = computeMatches(state.items);
+        } else {
+          $('content').innerHTML = `<div class="notice">${esc(res.message || 'โหลดข้อมูลไม่สำเร็จ')}</div>`;
+          state.loading = false;
+          return;
+        }
+      } catch {
+        $('content').innerHTML = `<div class="notice">เชื่อมต่อ /api/products ไม่สำเร็จ</div>`;
+        state.loading = false;
+        return;
       }
 
-      const qParam = state.query ? `&q=${encodeURIComponent(state.query)}` : '';
-      const tasks = [];
-
-      if (reset || state.hasMoreShopee) {
-        tasks.push(fetch(`/api/shopee?limit=60&offset=${state.shopeeOffset}${qParam}`).then((r) => r.json()));
-      } else {
-        tasks.push(Promise.resolve(null));
-      }
-
-      if (reset || state.hasMoreLazada) {
-        tasks.push(fetch(`/api/lazada?limit=100&page=${state.lazadaPage}${qParam}`).then((r) => r.json()));
-      } else {
-        tasks.push(Promise.resolve(null));
-      }
-
-      const [shpRes, lzdRes] = await Promise.allSettled(tasks);
-
-      if (shpRes.status === 'fulfilled' && shpRes.value && shpRes.value.ok) {
-        const incoming = shpRes.value.products || [];
-        const seen = new Set(state.shopee.map((x) => x.id));
-        incoming.forEach((x) => { if (!seen.has(x.id)) state.shopee.push(x); });
-        state.shopeeOffset += incoming.length;
-        state.hasMoreShopee = Boolean(shpRes.value.hasMore);
-      } else if (reset) {
-        state.hasMoreShopee = false;
-      }
-
-      if (lzdRes.status === 'fulfilled' && lzdRes.value && lzdRes.value.ok) {
-        const incoming = lzdRes.value.products || [];
-        const seen = new Set(state.lazada.map((x) => x.id));
-        incoming.forEach((x) => { if (!seen.has(x.id)) state.lazada.push(x); });
-        state.lazadaPage += 1;
-        state.hasMoreLazada = Boolean(lzdRes.value.hasMore);
-      } else if (reset) {
-        state.hasMoreLazada = false;
-      }
-
-      state.loadingMore = false;
-      state.matches = computeMatches(state.shopee, state.lazada);
+      state.loading = false;
       render();
     }
 
-    $('searchForm').addEventListener('submit', (e) => { e.preventDefault(); state.query = $('searchInput').value.trim(); loadData(true); });
-    $('refreshBtn').addEventListener('click', () => loadData(true));
-    $('loadMoreBtn').addEventListener('click', () => loadData(false));
-    $('platformFilter').addEventListener('change', (e) => { state.platform = e.target.value; render(); });
-    $('sortSelect').addEventListener('change', (e) => { state.sort = e.target.value; render(); });
+    $('searchForm').addEventListener('submit', (e) => { e.preventDefault(); state.query = $('searchInput').value.trim(); loadProducts(true); });
+    $('refreshBtn').addEventListener('click', () => loadProducts(true));
+    $('loadMoreBtn').addEventListener('click', () => loadProducts(false));
+    $('platformFilter').addEventListener('change', (e) => { state.platform = e.target.value; loadProducts(true); });
+    $('sortSelect').addEventListener('change', (e) => { state.sort = e.target.value; loadProducts(true); });
     $('openCompareBtn').addEventListener('click', () => { renderCompareModal(); $('compareModal').classList.add('open'); });
     $('closeCompareBtn').addEventListener('click', () => $('compareModal').classList.remove('open'));
     $('clearPickedBtn').addEventListener('click', () => { state.picked.clear(); renderCompareModal(); render(); });
+    document.querySelectorAll('.qtag').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.query = btn.dataset.q;
+        $('searchInput').value = state.query;
+        loadProducts(true);
+      });
+    });
     document.querySelectorAll('.tab').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.view = btn.dataset.view;
@@ -882,7 +621,7 @@
       });
     });
 
-    loadData(true);
+    loadProducts(true);
   </script>
 </body>
 </html>
