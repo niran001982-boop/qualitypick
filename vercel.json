@@ -1,10 +1,12 @@
 {
-  "cleanUrls": true,
-  "trailingSlash": false,
   "crons": [
     {
       "path": "/api/sync",
       "schedule": "0 20 * * *"
+    },
+    {
+      "path": "/api/generate-article",
+      "schedule": "15 20 * * *"
     }
   ]
 }
