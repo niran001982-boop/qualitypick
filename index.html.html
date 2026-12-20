@@ -1,0 +1,1971 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QualityPick — ศูนย์รวมรีวิวสเปก &amp; เปรียบเทียบราคามือถือ เครื่องใช้ไฟฟ้า วิตามิน 2026</title>
+  <meta name="description" content="สรุปสเปก จุดเด่น ข้อควรพิจารณา และเปรียบเทียบราคามือถืองบ 2,000–5,000 บาท ตู้เย็น พัดลม แอร์ เครื่องทำน้ำอุ่น และวิตามินอาหารเสริม อัปเดตปี 2026" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3f5f8;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --text: #334155;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-soft: #eff6ff;
+      --shopee: #ee4d2d;
+      --shopee-dark: #d73211;
+      --lazada: #0f146d;
+      --lazada-dark: #0a0e4f;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.07);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans Thai", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding-bottom: 84px;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+
+    /* Top Brand Bar */
+    .topbar {
+      background: #0f172a;
+      color: rgba(255,255,255,0.85);
+      font-size: 0.78rem;
+      padding: 6px 0;
+    }
+    .topbar-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .topbar a { color: #93c5fd; font-weight: 600; }
+
+    /* Main Sticky Header */
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: var(--shadow-sm);
+    }
+    .header-inner {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 14px;
+      min-height: 68px;
+      padding: 10px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1d4ed8, #0f172a);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-text strong { display: block; font-size: 1.12rem; line-height: 1.15; letter-spacing: -0.01em; }
+    .brand-text span { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 500; }
+
+    .search-shell {
+      display: flex;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f8fafc;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .search-shell:focus-within { border-color: var(--primary); background: #fff; }
+    .search-shell input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--ink);
+      outline: none;
+    }
+    .search-shell button {
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      padding: 0 18px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .search-shell button:hover { background: var(--primary-dark); }
+
+    .nav-tabs { display: flex; gap: 6px; }
+    .nav-btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.15s;
+    }
+    .nav-btn:hover { background: #f1f5f9; }
+    .nav-btn.active { background: var(--primary-soft); border-color: #93c5fd; color: var(--primary-dark); }
+
+    /* Category Strip */
+    .cat-strip {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 0;
+    }
+    .cat-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .cat-scroll::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.15s;
+    }
+    .cat-pill:hover { border-color: #93c5fd; background: var(--primary-soft); }
+    .cat-pill.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+    .cat-pill .cnt {
+      font-size: 0.74rem;
+      opacity: 0.78;
+      background: rgba(148,163,184,0.22);
+      padding: 0 7px;
+      border-radius: 999px;
+    }
+    .cat-pill.active .cnt { background: rgba(255,255,255,0.2); opacity: 1; }
+
+    .subcat-row {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin: 0 0 12px;
+    }
+    .subcat-pill {
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--text);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .subcat-pill:hover { border-color: #93c5fd; background: var(--primary-soft); }
+    .subcat-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    /* Editorial Hero Banner */
+    .hero {
+      margin: 20px 0 18px;
+      background: linear-gradient(125deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 26px 28px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 20px;
+      align-items: center;
+      box-shadow: var(--shadow-md);
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(1.35rem, 2.5vw, 1.9rem); line-height: 1.28; font-weight: 800; }
+    .hero p { margin: 0; color: rgba(255,255,255,0.88); font-size: 0.94rem; }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .stat-tile {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .stat-tile strong { display: block; font-size: 1.3rem; line-height: 1.15; }
+    .stat-tile span { font-size: 0.78rem; color: rgba(255,255,255,0.8); }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 14px 0 14px;
+    }
+    .toolbar h2 { margin: 0; font-size: 1.15rem; font-weight: 800; }
+    .toolbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .sort-select {
+      padding: 7px 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .muted { color: var(--muted); font-size: 0.86rem; }
+
+    /* Product Cards */
+    .model-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .model-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .model-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: #93c5fd;
+    }
+    .card-visual {
+      position: relative;
+      height: 128px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .vis-phone { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); }
+    .vis-fridge { background: linear-gradient(135deg, #ecfeff 0%, #cffafe 100%); }
+    .vis-fan { background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); }
+    .vis-air { background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); }
+    .vis-heater { background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%); }
+    .vis-supplement { background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%); }
+
+    .vis-left { display: flex; flex-direction: column; gap: 6px; }
+    .vis-cat { font-size: 0.72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .vis-brand { font-size: 1.25rem; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; line-height: 1.1; }
+    .vis-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.82);
+      border: 1px solid rgba(15,23,42,0.06);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 10px rgba(15,23,42,0.05);
+    }
+    .score-badge {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      background: #0f172a;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 8px;
+      letter-spacing: 0.01em;
+    }
+    .score-badge span { color: #fde047; margin-right: 3px; }
+
+    .card-body { padding: 15px 16px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .model-title { margin: 0; font-size: 1.01rem; font-weight: 700; line-height: 1.38; color: var(--ink); min-height: 2.75em; }
+    .price-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .price-line { font-size: 1.28rem; font-weight: 800; color: var(--shopee); letter-spacing: -0.01em; }
+    .price-note { font-size: 0.72rem; color: var(--muted); }
+    .card-verdict {
+      font-size: 0.82rem;
+      color: var(--text);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 2.6em;
+    }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #eef2f7;
+      border-radius: 10px;
+      padding: 9px 10px;
+    }
+    .spec-cell span { display: block; font-size: 0.7rem; color: var(--muted); }
+    .spec-cell strong { display: block; font-size: 0.8rem; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-actions { display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px; margin-top: auto; padding-top: 4px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn:hover { background: #f1f5f9; }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-shopee { background: var(--shopee); color: #fff; border-color: var(--shopee); }
+    .btn-shopee:hover { background: var(--shopee-dark); }
+    .btn-lazada { background: var(--lazada); color: #fff; border-color: var(--lazada); }
+    .btn-lazada:hover { background: var(--lazada-dark); }
+    .btn-compare.selected { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
+
+    /* Siamphone-Style Detail Page */
+    .detail-wrap {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      margin: 18px 0 28px;
+    }
+    .breadcrumb {
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .breadcrumb button {
+      background: #f1f5f9;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--ink);
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .detail-hero {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 22px;
+      margin-bottom: 20px;
+      align-items: start;
+    }
+    .detail-visual-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+    .detail-visual-top {
+      height: 150px;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+    .detail-visual-top .vis-icon { width: 76px; height: 76px; }
+    .detail-score-box {
+      padding: 16px;
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+    }
+    .score-big {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .score-big .num { font-size: 2rem; font-weight: 800; color: var(--primary); line-height: 1; }
+    .score-big .lbl { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+    .bar-row { margin-bottom: 8px; }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-row label { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 600; margin-bottom: 3px; }
+    .bar-track { height: 7px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, #1d4ed8, #3b82f6); border-radius: 999px; }
+
+    .detail-title { margin: 0 0 6px; font-size: clamp(1.3rem, 2.3vw, 1.8rem); line-height: 1.3; font-weight: 800; }
+    .detail-meta { font-size: 0.83rem; color: var(--muted); margin-bottom: 14px; }
+    .detail-price-box {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .detail-price-box strong { font-size: 1.75rem; color: var(--shopee); font-weight: 800; }
+
+    .shop-now {
+      border: 1.5px solid #fdba74;
+      background: #fff7ed;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 14px 0 0;
+    }
+    .shop-now h3 { margin: 0 0 10px; font-size: 0.92rem; color: #9a3412; font-weight: 800; }
+    .shop-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 9px; }
+
+    .sub-tabs {
+      display: flex;
+      gap: 4px;
+      border-bottom: 2px solid var(--line);
+      margin: 22px 0 18px;
+      overflow-x: auto;
+    }
+    .sub-tab {
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      padding: 10px 16px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sub-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+    .feature-box {
+      border-left: 4px solid var(--primary);
+      background: #f8fafc;
+      padding: 13px 16px;
+      border-radius: 0 12px 12px 0;
+      margin-bottom: 12px;
+    }
+    .feature-box h4 { margin: 0 0 4px; font-size: 0.98rem; color: var(--ink); }
+    .feature-box p { margin: 0; font-size: 0.92rem; color: var(--text); }
+
+    .verdict-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .verdict-box {
+      border-radius: 12px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+    }
+    .verdict-box.good { background: #f0fdf4; border-color: #bbf7d0; }
+    .verdict-box.note { background: #fffbeb; border-color: #fde68a; }
+    .verdict-box h4 { margin: 0 0 6px; font-size: 0.92rem; }
+    .verdict-box p { margin: 0; font-size: 0.88rem; color: var(--text); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; min-width: 580px; font-size: 0.9rem; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    tbody tr:nth-child(even) th, tbody tr:nth-child(even) td { background: #fafbfd; }
+    th { background: #f1f5f9; font-weight: 700; color: var(--ink); width: 220px; }
+    tr:last-child th, tr:last-child td { border-bottom: none; }
+    .compare-matrix th { width: auto; }
+    .compare-matrix td:first-child, .compare-matrix th:first-child { width: 155px; font-weight: 700; background: #f1f5f9; }
+
+    /* Daily AI Articles (Supabase) */
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .article-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+    .article-media {
+      position: relative;
+      height: 185px;
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .article-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .article-body {
+      padding: 15px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+      min-width: 0;
+    }
+    .article-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .article-headline {
+      margin: 0;
+      font-size: 1.03rem;
+      font-weight: 800;
+      line-height: 1.38;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+    .article-summary {
+      margin: 0;
+      font-size: 0.87rem;
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .article-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.83rem;
+      color: var(--text);
+    }
+    .article-list li { margin-bottom: 3px; }
+    .article-note {
+      font-size: 0.75rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    /* Live Feed */
+    .feed-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .feed-bar input, .feed-bar select {
+      flex: 1; min-width: 180px; padding: 10px 12px; border: 1px solid var(--line);
+      border-radius: 10px; font-family: inherit; font-size: 0.92rem; background: var(--surface);
+    }
+    .feed-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+    .feed-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .feed-card img { width: 100%; height: 170px; object-fit: cover; background: #f1f5f9; }
+    .feed-body { padding: 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .feed-title {
+      font-size: 0.87rem; font-weight: 600; display: -webkit-box;
+      -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.75em;
+    }
+    .feed-price { font-size: 1.08rem; font-weight: 800; color: var(--shopee); }
+
+    /* Floating Compare Dock */
+    .compare-dock {
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.28);
+      z-index: 50;
+      font-size: 0.88rem;
+      font-weight: 600;
+      max-width: calc(100vw - 24px);
+    }
+    .compare-dock button {
+      border: none;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .dock-go { background: var(--primary); color: #fff; }
+    .dock-clear { background: rgba(255,255,255,0.14); color: #fff; }
+
+    .disclaimer {
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      padding: 11px 13px;
+      margin-top: 16px;
+    }
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1px dashed #cbd5e1;
+      border-radius: 14px;
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+    .footer {
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      margin-top: 32px;
+      padding: 20px 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    .hidden { display: none !important; }
+
+    @media (max-width: 860px) {
+      .header-inner { grid-template-columns: 1fr; gap: 10px; }
+      .hero { grid-template-columns: 1fr; padding: 20px; }
+      .detail-hero { grid-template-columns: 1fr; }
+      .verdict-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Anti-overflow safety rules */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 14px; }
+    .header-inner > *, .hero > *, .detail-hero > *, .verdict-grid > *,
+    .model-card, .spec-grid > *, .card-body, .vis-left, .search-shell, .search-shell input {
+      min-width: 0;
+    }
+    .search-shell { width: 100%; }
+    .search-shell input { width: 100%; }
+    .nav-tabs { flex-wrap: wrap; }
+    .model-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+    .feed-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); }
+    .spec-cell { overflow: hidden; }
+    .vis-brand { word-break: break-word; overflow-wrap: anywhere; }
+    .model-title, .detail-title { overflow-wrap: anywhere; }
+    .detail-wrap { padding: 18px; overflow: hidden; }
+    .table-wrap { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .compare-dock { white-space: nowrap; gap: 10px; padding: 9px 14px; }
+    @media (max-width: 960px) {
+      .header-inner { grid-template-columns: 1fr; gap: 10px; }
+      .nav-tabs { width: 100%; }
+      .nav-btn { flex: 1 1 auto; text-align: center; }
+    }
+    @media (max-width: 520px) {
+      .hero { padding: 18px 16px; }
+      .hero-stats { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .detail-wrap { padding: 14px; }
+      .shop-links { grid-template-columns: 1fr; }
+      .card-actions { grid-template-columns: 1fr 1fr; }
+      .compare-dock { font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>ศูนย์รวมสรุปสเปก &amp; เปรียบเทียบราคาสินค้าไทย ปี 2026</span>
+      <span>อัปเดตล่าสุด: ธันวาคม 2569</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand" onclick="showView('hub')">
+        <div class="brand-mark">QP</div>
+        <div class="brand-text">
+          <strong>QualityPick</strong>
+          <span>สเปกชัด · เทียบคุ้ม · ลิงก์ตรง</span>
+        </div>
+      </div>
+
+      <div class="search-shell">
+        <input type="text" id="global-search" placeholder="ค้นหารุ่น หรือแบรนด์ เช่น Samsung, Haier, Hatari, วิตามินบี..." oninput="handleHubSearch()" />
+        <button onclick="handleHubSearch()">ค้นหา</button>
+      </div>
+
+      <nav class="nav-tabs">
+        <button class="nav-btn active" id="nav-hub" onclick="showView('hub')">รีวิว &amp; สเปก</button>
+        <button class="nav-btn" id="nav-compare" onclick="showView('compare')">เทียบ (<span id="compare-count">0</span>)</button>
+        <button class="nav-btn" id="nav-articles" onclick="showView('articles')">บทความรายวัน</button>
+        <button class="nav-btn" id="nav-feed" onclick="showView('feed')">คลังสินค้าสด</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="cat-strip" id="cat-strip">
+    <div class="container">
+      <div class="cat-scroll" id="cat-scroll"></div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- HUB -->
+    <section id="view-hub">
+      <div class="hero">
+        <div>
+          <span class="hero-eyebrow">Editorial Spec Hub · 2026</span>
+          <h1>เลือกสินค้าได้มั่นใจขึ้นด้วยตารางสเปก &amp; คะแนนเปรียบเทียบ</h1>
+          <p>คัดมาแบบ 1 รุ่น = 1 หน้ารายละเอียด ครบทั้งมือถือราคาประหยัด ตู้เย็น พัดลม แอร์ เครื่องทำน้ำอุ่น และวิตามิน/อาหารเสริม พร้อมปุ่มเช็กราคาจาก Shopee &amp; Lazada</p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-tile"><strong>6 หมวดหลัก</strong><span>ครบมือถือ ไฟฟ้า สุขภาพ ของใช้</span></div>
+          <div class="stat-tile"><strong>23 รายการ</strong><span>สรุปสเปกแบบละเอียด</span></div>
+          <div class="stat-tile"><strong>สูงสุด 4 รุ่น</strong><span>เทียบสเปกข้างกันได้</span></div>
+          <div class="stat-tile"><strong>Shopee/Lazada</strong><span>เช็กราคาล่าสุดทันใจ</span></div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div>
+          <h2 id="grid-heading">รายการทั้งหมด (23 รุ่น)</h2>
+          <div class="muted" id="grid-sub">กด "อ่านสรุปสเปก" เพื่อดูหน้ารีวิวแบบเต็ม หรือติ๊ก "+ เทียบ" เพื่อวางเทียบข้างกัน</div>
+        </div>
+        <div class="toolbar-right">
+          <select class="sort-select" id="sort-select" onchange="applyHubFilters()">
+            <option value="featured">เรียง: แนะนำ</option>
+            <option value="score_desc">เรียง: คะแนนสูงสุด</option>
+            <option value="price_asc">เรียง: ราคาต่ำ → สูง</option>
+            <option value="price_desc">เรียง: ราคาสูง → ต่ำ</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="subcat-row hidden" id="subcat-row"></div>
+      <div class="model-grid" id="model-grid"></div>
+    </section>
+
+    <!-- DETAIL -->
+    <section id="view-detail" class="hidden"></section>
+
+    <!-- COMPARE -->
+    <section id="view-compare" class="hidden">
+      <div class="detail-wrap">
+        <div class="toolbar" style="margin-top:0">
+          <h2>ตารางเปรียบเทียบสเปกข้างกัน</h2>
+          <button class="btn" onclick="clearCompare()">ล้างรายการเทียบทั้งหมด</button>
+        </div>
+        <div id="compare-content"></div>
+      </div>
+    </section>
+
+    <!-- DAILY ARTICLES (SUPABASE) -->
+    <section id="view-articles" class="hidden">
+      <div class="detail-wrap">
+        <div class="toolbar" style="margin-top:0">
+          <div>
+            <h2 style="margin:0">บทความสรุปสินค้ารายวัน</h2>
+            <p class="muted" style="margin:4px 0 0">อัปเดตอัตโนมัติวันละ 1 บทความจากคลังสินค้า Supabase (คัดเฉพาะสินค้าช่วงราคาปกติไม่เกิน ฿50,000)</p>
+          </div>
+          <button class="btn" onclick="loadArticles(true)">รีเฟรชบทความ</button>
+        </div>
+        <div class="muted" id="articles-status" style="margin-bottom:8px"></div>
+        <div class="articles-grid" id="articles-grid"></div>
+      </div>
+    </section>
+
+    <!-- LIVE FEED (SUPABASE) -->
+    <section id="view-feed" class="hidden">
+      <div class="detail-wrap">
+        <h2 style="margin-top:0">คลังสินค้าสดจาก Supabase (Shopee &amp; Lazada)</h2>
+        <p class="muted" style="margin-top:0">ค้นหารายการสินค้าทั้งหมดที่ซิงค์เก็บไว้ในฐานข้อมูลอัตโนมัติ</p>
+        <div class="feed-bar">
+          <input type="text" id="feed-q" placeholder="ค้นหา เช่น โทรศัพท์, ตู้เย็น, พัดลม, แอร์, วิตามิน..." onkeydown="if(event.key==='Enter') loadFeed(1)" />
+          <select id="feed-platform" onchange="loadFeed(1)">
+            <option value="">ทุกแพลตฟอร์ม</option>
+            <option value="lazada">Lazada</option>
+            <option value="shopee">Shopee</option>
+          </select>
+          <button class="btn btn-primary" onclick="loadFeed(1)">ค้นหา</button>
+        </div>
+        <div class="muted" id="feed-status" style="margin-bottom:10px"></div>
+        <div class="feed-grid" id="feed-grid"></div>
+        <div style="text-align:center;margin-top:16px">
+          <button class="btn hidden" id="feed-more" onclick="loadFeed(feedPage + 1)">โหลดเพิ่มเติม</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="compare-dock hidden" id="compare-dock">
+    <span>เลือกเทียบไว้ <strong id="dock-count">0</strong> / 4 รายการ</span>
+    <button class="dock-go" onclick="showView('compare')">ดูตารางเทียบ</button>
+    <button class="dock-clear" onclick="clearCompare()">ล้าง</button>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <strong>QualityPick</strong> · สรุปข้อมูลสเปกและจุดเด่นจากข้อมูลทางการของแต่ละแบรนด์ เพื่อช่วยตัดสินใจเปรียบเทียบราคาก่อนสั่งซื้อบน Shopee &amp; Lazada<br />
+      * ราคาที่แสดงเป็นราคาอ้างอิง ณ ธันวาคม 2569 และอาจเปลี่ยนแปลงตามโปรโมชันหน้าร้าน
+    </div>
+  </footer>
+
+  <script>
+    const CAT_LABELS = {
+      all: 'ทั้งหมด',
+      mobile: 'มือถือ & แกดเจ็ต',
+      appliance: 'เครื่องใช้ไฟฟ้าในบ้าน',
+      health: 'สุขภาพ & วิตามิน',
+      home: 'ของใช้ในบ้าน',
+      fashion: 'แฟชั่น & เครื่องประดับ',
+      beauty: 'ความงาม & ของใช้ส่วนตัว',
+      phone: 'มือถือ',
+      fridge: 'ตู้เย็น',
+      fan: 'พัดลม',
+      air: 'แอร์ 12,000 BTU',
+      heater: 'เครื่องทำน้ำอุ่น',
+      supplement: 'วิตามิน & อาหารเสริม'
+    };
+
+    const MAIN_GROUPS = [
+      { key: 'all', label: 'ทั้งหมด', cats: null },
+      { key: 'mobile', label: 'มือถือ & แกดเจ็ต', cats: ['phone'] },
+      { key: 'appliance', label: 'เครื่องใช้ไฟฟ้าในบ้าน', cats: ['fridge', 'fan', 'air', 'heater'] },
+      { key: 'health', label: 'สุขภาพ & วิตามิน', cats: ['supplement'] },
+      { key: 'home', label: 'ของใช้ในบ้าน', liveQuery: 'ของใช้ในบ้าน' },
+      { key: 'fashion', label: 'แฟชั่น & เครื่องประดับ', liveQuery: 'แฟชั่น' },
+      { key: 'beauty', label: 'ความงาม & ของใช้ส่วนตัว', liveQuery: 'ความงาม' }
+    ];
+
+    const CAT_ICONS = {
+      phone: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>',
+      fridge: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0e7490" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M5 10h14M9 6v2M9 14v3"/></svg>',
+      fan: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="6"/><path d="M12 16v6M8 22h8M12 10l2.5-2.5M12 10l-2.5 2.5"/></svg>',
+      air: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="9" rx="2"/><path d="M6 14v1M18 14v1M7 18c0 1-1 2-1 2M12 18v3M17 18c0 1 1 2 1 2"/></svg>',
+      heater: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="16" rx="2.5"/><circle cx="12" cy="13" r="2.2"/><path d="M10 7h4M12 19v3"/></svg>',
+      supplement: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7e22ce" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>'
+    };
+
+    const MODELS = [
+      // ====== มือถือ (7 รุ่น) ======
+      {
+        id: 'honor-play10',
+        category: 'phone',
+        brand: 'HONOR',
+        name: 'HONOR Play10 (3GB/64GB)',
+        priceText: '฿2,599',
+        score: 7.4,
+        scores: { 'ความคุ้มค่า': 8.2, 'ประสิทธิภาพ': 7.2, 'ความประหยัด/แบต': 7.6, 'ความทนทาน': 7.4 },
+        mini: [['หน้าจอ', '6.74" HD+ 90Hz'], ['แบตเตอรี่', '5,000 mAh'], ['ชิปเซ็ต', 'Helio G81'], ['ความทนทาน', 'IP52']],
+        specs: [
+          ['หน้าจอ', '6.74 นิ้ว HD+ · 90Hz'],
+          ['ชิปเซ็ต', 'MediaTek Helio G81'],
+          ['หน่วยความจำ', 'RAM 3GB / ROM 64GB'],
+          ['กล้อง', 'หลัง 13MP · หน้า 5MP'],
+          ['แบตเตอรี่', '5,000 mAh'],
+          ['ระบบปฏิบัติการ', 'Android 15 (Go edition)'],
+          ['ความทนทาน', 'กันน้ำกันฝุ่น IP52'],
+          ['พอร์ตเชื่อมต่อ', 'USB-C']
+        ],
+        summary: 'สมาร์ทโฟนเริ่มต้นงบประหยัดเพียง 2,599 บาท ได้หน้าจอใหญ่ 6.74 นิ้ว 90Hz แบต 5,000 mAh และมาตรฐาน IP52 เหมาะเป็นเครื่องสำรองหรือให้ผู้ใหญ่ใช้งานพื้นฐาน',
+        highlights: [
+          { title: 'งบเบาแต่ได้จอใหญ่ 90Hz', text: 'หน้าจอขนาด 6.74 นิ้ว รีเฟรชเรต 90Hz ช่วยให้เลื่อนอ่านข้อความและโซเชียลได้ลื่นกว่ารุ่น 60Hz ทั่วไป' },
+          { title: 'กันละอองน้ำและฝุ่น IP52', text: 'เพิ่มความอุ่นใจในการใช้งานประจำวันในงบไม่เกิน 3,000 บาท' },
+          { title: 'Android 15 (Go edition)', text: 'ระบบปฏิบัติการเบา กินทรัพยากรน้อย รองรับการใช้งานต่อเนื่องตลอดวัน' }
+        ],
+        bestFor: 'ผู้ที่ต้องการเครื่องสำรอง, ใช้งาน LINE/โทรศัพท์/YouTube หรือซื้อให้ผู้สูงอายุในงบไม่เกิน 3,000 บาท'
+      },
+      {
+        id: 'honor-x5c-plus',
+        category: 'phone',
+        brand: 'HONOR',
+        name: 'HONOR X5c Plus (4GB/128GB)',
+        priceText: '฿2,999',
+        score: 7.9,
+        scores: { 'ความคุ้มค่า': 8.6, 'ประสิทธิภาพ': 7.5, 'ความประหยัด/แบต': 7.8, 'ความทนทาน': 7.2 },
+        mini: [['หน้าจอ', '6.74" HD+ 90Hz'], ['แบตเตอรี่', '5,260 mAh'], ['หน่วยความจำ', '4GB / 128GB'], ['กล้องหลัง', '50MP']],
+        specs: [
+          ['หน้าจอ', '6.74 นิ้ว HD+ · 90Hz'],
+          ['ชิปเซ็ต', 'MediaTek Helio G81'],
+          ['หน่วยความจำ', 'RAM 4GB (+ขยายได้อีก 4GB) / ROM 128GB'],
+          ['กล้อง', 'หลัง 50MP · หน้า 5MP'],
+          ['แบตเตอรี่', '5,260 mAh'],
+          ['ระบบปฏิบัติการ', 'MagicOS 9.0 (Android 15)'],
+          ['พอร์ตเชื่อมต่อ', 'USB-C']
+        ],
+        summary: 'คุ้มสุดในงบไม่เกิน 3,000 บาท เพราะได้ความจุถึง 128GB พร้อมกล้องหลัก 50MP และแบตเตอรี่ 5,260 mAh',
+        highlights: [
+          { title: 'ได้ความจุ 128GB ในงบ 2,999 บาท', text: 'เก็บแอป รูปภาพ และแชตได้สบาย ไม่ต้องคอยลบไฟล์บ่อยเหมือนรุ่น 64GB' },
+          { title: 'กล้องหลัง 50MP', text: 'ให้รายละเอียดภาพคมชัดกว่ารุ่นเริ่มต้น 13MP ในระดับราคาเดียวกัน' },
+          { title: 'แบต 5,260 mAh ใช้งานเต็มวัน', text: 'จับคู่กับชิป Helio G81 ประหยัดพลังงาน เหมาะสำหรับดูหนัง ฟังเพลง และเรียนออนไลน์' }
+        ],
+        bestFor: 'นักเรียน/นักศึกษา หรือคนที่อยากได้มือถือความจุ 128GB และกล้อง 50MP ในงบไม่เกิน 3,000 บาท'
+      },
+      {
+        id: 'redmi-15c',
+        category: 'phone',
+        brand: 'Xiaomi / Redmi',
+        name: 'Redmi 15C (6GB/128GB · 8GB/256GB)',
+        priceText: '฿3,499 – ฿3,999',
+        score: 8.5,
+        scores: { 'ความคุ้มค่า': 9.0, 'ประสิทธิภาพ': 8.4, 'ความประหยัด/แบต': 8.8, 'ความทนทาน': 7.8 },
+        mini: [['หน้าจอ', '6.9" HD+ 120Hz'], ['แบตเตอรี่', '6,000 mAh / 33W'], ['หน่วยความจำ', '6/128 · 8/256GB'], ['ชิปเซ็ต', 'Helio G81-Ultra']],
+        specs: [
+          ['หน้าจอ', '6.9 นิ้ว HD+ · 120Hz'],
+          ['ชิปเซ็ต', 'MediaTek Helio G81-Ultra'],
+          ['หน่วยความจำ', 'RAM 6GB/128GB · 8GB/256GB'],
+          ['กล้อง', 'หลัง 50MP · หน้า 8MP'],
+          ['แบตเตอรี่', '6,000 mAh · ชาร์จเร็ว 33W'],
+          ['พอร์ตเชื่อมต่อ', 'USB-C']
+        ],
+        summary: 'สายสเปกคุ้มต้องมองรุ่นนี้ ได้ทั้งจอใหญ่ 6.9 นิ้ว 120Hz, RAM จริง 6–8GB, แบตเตอรี่ 6,000 mAh และชาร์จเร็ว 33W ในงบไม่เกิน 4,000 บาท',
+        highlights: [
+          { title: 'จอใหญ่ 6.9 นิ้ว รีเฟรชเรต 120Hz', text: 'เต็มตาสำหรับดูคลิป ท่องเว็บ และอ่านหนังสือ ไถหน้าจอลื่นไหล' },
+          { title: 'RAM 6GB–8GB + ความจุสูงสุด 256GB', text: 'เปิดหลายแอปสลับไปมาได้ดีกว่ารุ่น RAM 4GB และเหลือพื้นที่เก็บไฟล์ระยะยาว' },
+          { title: 'แบตอึด 6,000 mAh ชาร์จเร็ว 33W', text: 'ชาร์จได้ไวถึง 50% ภายในประมาณ 31 นาที ตามข้อมูลทางการ' }
+        ],
+        bestFor: 'คนที่เน้นจอใหญ่ แบตอึด ชาร์จไว และต้องการ RAM/ROM เยอะสุดในงบ 3,500–4,000 บาท'
+      },
+      {
+        id: 'oppo-a6t',
+        category: 'phone',
+        brand: 'OPPO',
+        name: 'OPPO A6t (4GB/64GB · 4GB/128GB)',
+        priceText: '฿3,499 – ฿3,999',
+        score: 8.3,
+        scores: { 'ความคุ้มค่า': 8.2, 'ประสิทธิภาพ': 8.1, 'ความประหยัด/แบต': 9.1, 'ความทนทาน': 8.4 },
+        mini: [['หน้าจอ', '6.75" 120Hz'], ['แบตเตอรี่', '6,500 mAh'], ['ชิปเซ็ต', 'Snapdragon 685'], ['ความทนทาน', 'IP64 · 210g']],
+        specs: [
+          ['หน้าจอ', '6.75 นิ้ว HD+ · 120Hz'],
+          ['ชิปเซ็ต', 'Qualcomm Snapdragon 685 (4G)'],
+          ['หน่วยความจำ', 'RAM 4GB / ROM 64GB หรือ 128GB'],
+          ['กล้อง', 'หลัง 13MP · หน้า 5MP'],
+          ['แบตเตอรี่', '6,500 mAh'],
+          ['ระบบปฏิบัติการ', 'ColorOS 15 (Android 15)'],
+          ['ความทนทาน', 'กันน้ำกันฝุ่น IP64 · น้ำหนัก 210 กรัม'],
+          ['พอร์ตเชื่อมต่อ', 'USB-C, AUX 3.5 mm']
+        ],
+        summary: 'จุดเด่นคือแบตเตอรี่ใหญ่ถึง 6,500 mAh และชิป Snapdragon 685 พร้อมมาตรฐานกันน้ำกันฝุ่น IP64 ในบอดี้สไตล์ OPPO',
+        highlights: [
+          { title: 'แบตใหญ่สะใจ 6,500 mAh', text: 'ใช้งานได้ยาวนานกว่ามือถือทั่วไปในระดับราคาเดียวกัน เหมาะสำหรับคนทำงานนอกบ้านหรือไรเดอร์' },
+          { title: 'ชิป Snapdragon 685 + จอ 120Hz', text: 'หน้าจอ 6.75 นิ้ว รีเฟรชเรต 120Hz ใช้งานโซเชียลและแอปทั่วไปได้เสถียร' },
+          { title: 'กันน้ำกันฝุ่น IP64 + ช่องหูฟัง 3.5 มม.', text: 'ตอบโจทย์คนใช้งานกลางแจ้งและยังอยากใช้หูฟังมีสายเดิมได้' }
+        ],
+        bestFor: 'ไรเดอร์ พ่อค้าแม่ค้าออนไลน์ หรือคนที่เน้นแบตอึดระดับ 6,500 mAh และความทนทาน IP64'
+      },
+      {
+        id: 'honor-x6c',
+        category: 'phone',
+        brand: 'HONOR',
+        name: 'HONOR X6c (6GB/128GB)',
+        priceText: '฿4,499',
+        score: 8.6,
+        scores: { 'ความคุ้มค่า': 8.7, 'ประสิทธิภาพ': 8.3, 'ความประหยัด/แบต': 8.3, 'ความทนทาน': 8.5 },
+        mini: [['หน้าจอ', '6.61" 120Hz'], ['แบตเตอรี่', '5,300 mAh'], ['หน่วยความจำ', '6GB / 128GB'], ['ความทนทาน', 'IP64 · 199g']],
+        specs: [
+          ['หน้าจอ', '6.61 นิ้ว (1604×720) · 120Hz'],
+          ['ชิปเซ็ต', 'MediaTek Helio G81 Ultra'],
+          ['หน่วยความจำ', 'RAM 6GB / ROM 128GB'],
+          ['กล้อง', 'หลัง 50MP + 0.08MP · หน้า 5MP'],
+          ['แบตเตอรี่', '5,300 mAh'],
+          ['ระบบปฏิบัติการ', 'MagicOS 9 (Android 15)'],
+          ['ความทนทาน', 'กันน้ำกันฝุ่น IP64 · น้ำหนัก 199 กรัม'],
+          ['พอร์ตเชื่อมต่อ', 'USB-C, AUX 3.5 mm']
+        ],
+        summary: 'รุ่นสมดุลครบเครื่องในงบไม่เกิน 4,500 บาท ได้ทั้ง RAM 6GB / ROM 128GB, จอ 120Hz, กล้อง 50MP, ลำโพงสเตอริโอ และกันฝุ่นกันน้ำ IP64',
+        highlights: [
+          { title: 'หน้าจอ 120Hz ขนาดจับถนัดมือ', text: 'ขนาด 6.61 นิ้ว น้ำหนักเพียง 199 กรัม ไม่ใหญ่เทอะทะเกินไป พกพาสะดวก' },
+          { title: 'สเปกใช้งานระยะยาว (6GB / 128GB)', text: 'RAM จริง 6GB ช่วยให้สลับหลายแอปและใช้งานในชีวิตประจำวันได้ลื่นไหลขึ้น' },
+          { title: 'มาตรฐาน IP64 + ลำโพงสเตอริโอ', text: 'ทนละอองน้ำและฝุ่น พร้อมพอร์ต USB-C และช่องหูฟัง 3.5 มม. ครบครัน' }
+        ],
+        bestFor: 'ผู้ที่มองหามือถือเครื่องหลักงบไม่เกิน 4,500 บาท ที่บาลานซ์ทั้งจอ RAM กล้อง และความทนทาน'
+      },
+      {
+        id: 'samsung-a07s-lte',
+        category: 'phone',
+        brand: 'Samsung',
+        name: 'Samsung Galaxy A07s LTE (4GB/64GB)',
+        priceText: '฿4,599',
+        score: 8.1,
+        scores: { 'ความคุ้มค่า': 7.8, 'ประสิทธิภาพ': 8.4, 'ความประหยัด/แบต': 8.1, 'ความทนทาน': 8.0 },
+        mini: [['หน้าจอ', '6.7" 90Hz'], ['แบตเตอรี่', '5,000 mAh / 25W'], ['ชิปเซ็ต', 'Helio G99+'], ['กล้องหลัง', '50MP f/1.8']],
+        specs: [
+          ['หน้าจอ', '6.7 นิ้ว PLS LCD · 90Hz'],
+          ['ชิปเซ็ต', 'MediaTek Helio G99+'],
+          ['หน่วยความจำ', 'RAM 4GB (LPDDR5X) / ROM 64GB (microSD 2TB)'],
+          ['กล้อง', 'หลัง 50MP (f/1.8) · หน้า 8MP'],
+          ['แบตเตอรี่', '5,000 mAh · ชาร์จไว 25W'],
+          ['พอร์ตเชื่อมต่อ', 'USB-C']
+        ],
+        summary: 'จุดแข็งอยู่ที่ชิป Helio G99+ ที่แรงคุ้มในงบ 4,599 บาท กล้อง 50MP f/1.8 ชาร์จไว 25W และความน่าเชื่อถือของศูนย์บริการ Samsung',
+        highlights: [
+          { title: 'ชิป Helio G99+ ตอบสนองไว', text: 'ทำงานร่วมกับ RAM LPDDR5X ช่วยให้เปิดแอปทั่วไปและการใช้งานประจำวันทำได้ดี' },
+          { title: 'กล้องหลัก 50MP (f/1.8) + ชาร์จไว 25W', text: 'เก็บแสงได้ดีขึ้นและชาร์จไฟกลับได้เร็วกว่ากลุ่มชาร์จ 15W–18W' },
+          { title: 'รองรับ microSD สูงสุด 2TB', text: 'แม้ความจุในตัว 64GB แต่เพิ่มเมมโมรีการ์ดทีหลังได้เต็มที่' }
+        ],
+        bestFor: 'แฟนแบรนด์ Samsung ที่เน้นศูนย์บริการหาง่าย ชิปแรง และรองรับแอปธนาคารระยะยาว'
+      },
+      {
+        id: 'samsung-a07-5g',
+        category: 'phone',
+        brand: 'Samsung',
+        name: 'Samsung Galaxy A07 5G (6GB/128GB)',
+        priceText: '฿4,999',
+        score: 8.9,
+        scores: { 'ความคุ้มค่า': 9.0, 'ประสิทธิภาพ': 8.8, 'ความประหยัด/แบต': 8.9, 'ความทนทาน': 8.4 },
+        mini: [['หน้าจอ', '6.7" 120Hz'], ['แบตเตอรี่', '6,000 mAh'], ['ชิปเซ็ต', 'Dimensity 6300 5G'], ['ความทนทาน', 'IP54 · 199g']],
+        specs: [
+          ['หน้าจอ', '6.7 นิ้ว HD+ · 120Hz'],
+          ['ชิปเซ็ต', 'MediaTek Dimensity 6300 (5G)'],
+          ['หน่วยความจำ', 'RAM 6GB / ROM 128GB'],
+          ['กล้อง', 'หลัง 50MP + 2MP · หน้า 8MP'],
+          ['แบตเตอรี่', '6,000 mAh'],
+          ['ระบบปฏิบัติการ', 'One UI 8 (Android 16)'],
+          ['ความทนทาน', 'กันน้ำกันฝุ่น IP54 · น้ำหนัก 199 กรัม'],
+          ['พอร์ตเชื่อมต่อ', 'USB-C, AUX 3.5 mm']
+        ],
+        summary: 'ตัวท็อปสุดในงบไม่เกิน 5,000 บาท ได้รองรับเครือข่าย 5G ชิป Dimensity 6300 จอ 120Hz แบต 6,000 mAh และ One UI 8 (Android 16)',
+        highlights: [
+          { title: 'รองรับ 5G ด้วยชิป Dimensity 6300', text: 'เชื่อมต่ออินเทอร์เน็ตความเร็วสูงและประมวลผลลื่นไหลคุ้มค่าราคา 4,999 บาท' },
+          { title: 'จอ 120Hz + แบตเตอรี่ 6,000 mAh', text: 'ใช้งานเต็มวันแบบไม่ต้องกังวลแบตหมดเร็ว พร้อมลำโพงสเตอริโอและช่องหูฟัง 3.5 มม.' },
+          { title: 'Android 16 + IP54 จาก Samsung', text: 'ซอฟต์แวร์สดใหม่ มั่นใจการใช้งานแอปธนาคารและการรับประกันศูนย์ไทย' }
+        ],
+        bestFor: 'คนที่งบถึง 5,000 บาทและอยากได้มือถือ 5G เครื่องหลักที่จบครบที่สุดในปี 2026'
+      },
+
+      // ====== ตู้เย็น (3 รุ่น) ======
+      {
+        id: 'haier-hrf-185mn',
+        category: 'fridge',
+        brand: 'Haier',
+        name: 'Haier ตู้เย็น 2 ประตู 6.6 คิว รุ่น HRF-185MN',
+        priceText: '฿5,990',
+        score: 8.2,
+        scores: { 'ความคุ้มค่า': 8.8, 'ประสิทธิภาพ': 8.0, 'ความประหยัดไฟ': 8.2, 'ความทนทาน': 8.0 },
+        mini: [['ขนาดความจุ', '6.6 คิว'], ['ระบบเย็น', 'Direct Cooling'], ['ประหยัดไฟ', 'เบอร์ 5'], ['สี/ดีไซน์', 'สีดำด้าน']],
+        specs: [
+          ['ประเภท', 'ตู้เย็น 2 ประตู'],
+          ['ความจุ', '6.6 คิว'],
+          ['ระบบทำความเย็น', 'Direct Cooling กระจายความเย็นทั่วถึงทุกชั้น'],
+          ['มาตรฐานพลังงาน', 'ฉลากประหยัดไฟเบอร์ 5'],
+          ['ดีไซน์', 'สีดำด้าน ช่องแช่แข็งขนาดใหญ่'],
+          ['ราคาประมาณการ', '฿5,990 (ราคาโปรโมชันปลายปี 2569)']
+        ],
+        summary: 'ตู้เย็น 2 ประตูราคาย่อมเยา ขนาด 6.6 คิว เหมาะสำหรับหอพัก คอนโด หรือครอบครัวขนาดเล็ก เน้นคุ้มค่าราคาไม่เกิน 6,000 บาท',
+        highlights: [
+          { title: 'ขนาดกะทัดรัด 6.6 คิว แต่ช่องแช่แข็งใหญ่', text: 'จัดเก็บอาหารสดและของแช่แข็งได้ครบถ้วนโดยไม่กินพื้นที่ห้องครัว' },
+          { title: 'ระบบ Direct Cooling + ประหยัดไฟเบอร์ 5', text: 'กระจายความเย็นได้ทั่วถึงทุกชั้นและช่วยลดค่าไฟในระยะยาว' },
+          { title: 'ดีไซน์สีดำด้านทันสมัย', text: 'โครงสร้างแข็งแรง ทนทาน เข้ากับห้องครัวหรือคอนโดสมัยใหม่' }
+        ],
+        bestFor: 'คนอยู่คนเดียว คู่รัก คอนโด หรือครอบครัวเล็กที่ต้องการตู้เย็น 2 ประตูราคาคุ้มไม่เกิน 6,000 บาท'
+      },
+      {
+        id: 'toshiba-gr-rt236we',
+        category: 'fridge',
+        brand: 'Toshiba',
+        name: 'Toshiba ตู้เย็น 2 ประตู 6.4 คิว รุ่น GR-RT236WE-PMTH(50)',
+        priceText: '฿5,990',
+        score: 8.3,
+        scores: { 'ความคุ้มค่า': 8.5, 'ประสิทธิภาพ': 8.2, 'ความประหยัดไฟ': 8.4, 'ความทนทาน': 8.2 },
+        mini: [['ขนาดความจุ', '6.4 คิว'], ['ประเภท', '2 ประตู'], ['ราคาโปรฯ', '฿5,990'], ['แบรนด์', 'Toshiba']],
+        specs: [
+          ['ประเภท', 'ตู้เย็น 2 ประตู'],
+          ['ความจุ', '6.4 คิว'],
+          ['รุ่น', 'GR-RT236WE-PMTH(50)'],
+          ['ราคาโปรโมชัน', '฿5,990 (จากราคาปกติ ฿6,590)']
+        ],
+        summary: 'อีกหนึ่งตัวเลือกตู้เย็น 2 ประตูขนาดกะทัดรัดจากแบรนด์ญี่ปุ่น Toshiba ราคาเข้าถึงง่าย 5,990 บาท เหมาะกับพื้นที่จำกัด',
+        highlights: [
+          { title: 'แบรนด์ญี่ปุ่นมาตรฐานดีในงบ 5,990 บาท', text: 'ความจุ 6.4 คิว ลงตัวสำหรับคอนโด อพาร์ตเมนต์ หรือบ้านขนาดเล็ก' },
+          { title: 'ราคาคุ้มค่าเมื่อเทียบรุ่นใกล้เคียง', text: 'วางในกลุ่มเดียวกับ Haier 6.6 คิว ทำให้เปรียบเทียบดีไซน์และโปรโมชันร้านค้าได้ง่าย' }
+        ],
+        bestFor: 'คนที่มองหาตู้เย็น 2 ประตูแบรนด์ Toshiba งบไม่เกิน 6,000 บาทสำหรับคอนโดหรือหอพัก'
+      },
+      {
+        id: 'lg-gn-b252pqsf',
+        category: 'fridge',
+        brand: 'LG',
+        name: 'LG ตู้เย็น 2 ประตู 9.4 คิว รุ่น GN-B252PQSF',
+        priceText: '฿8,990',
+        score: 8.7,
+        scores: { 'ความคุ้มค่า': 8.5, 'ประสิทธิภาพ': 8.8, 'ความประหยัดไฟ': 8.7, 'ความทนทาน': 8.6 },
+        mini: [['ขนาดความจุ', '9.4 คิว'], ['ประเภท', '2 ประตู'], ['ราคาโปรฯ', '฿8,990'], ['แบรนด์', 'LG']],
+        specs: [
+          ['ประเภท', 'ตู้เย็น 2 ประตู'],
+          ['ความจุ', '9.4 คิว'],
+          ['รุ่น', 'GN-B252PQSF'],
+          ['ราคาโปรโมชัน', '฿8,990 (จากราคาปกติ ฿11,990)']
+        ],
+        summary: 'ขยับความจุขึ้นมาที่ 9.4 คิว เหมาะสำหรับครอบครัวขนาดเล็ก–กลางที่ทำอาหารกินเองบ่อยและต้องการพื้นที่แช่ของสดเพิ่มขึ้น',
+        highlights: [
+          { title: 'ความจุใหญ่ขึ้นเป็น 9.4 คิว', text: 'เหมาะสำหรับบ้านที่ซื้อของสดเข้าตู้สัปดาห์ละครั้ง ไม่ต้องอัดแน่นเหมือนตู้ 6 คิว' },
+          { title: 'คุ้มค่าช่วงราคาโปรโมชัน', text: 'ราคาประมาณ 8,990 บาท ลดลงมาจากราคาปกติ 11,990 บาท' }
+        ],
+        bestFor: 'ครอบครัวขนาด 2–4 คนที่ต้องการตู้เย็น 2 ประตูขนาดกลางความจุเกือบ 10 คิวในงบไม่เกิน 9,000 บาท'
+      },
+
+      // ====== พัดลม (3 รุ่น) ======
+      {
+        id: 'hatari-s16m1',
+        category: 'fan',
+        brand: 'Hatari',
+        name: 'Hatari พัดลมสไลด์ ปรับระดับ 16 นิ้ว รุ่น S16M1',
+        priceText: '฿948',
+        score: 8.8,
+        scores: { 'ความคุ้มค่า': 9.2, 'ประสิทธิภาพ': 8.5, 'ความประหยัดไฟ': 8.8, 'ความทนทาน': 8.8 },
+        mini: [['ขนาดใบพัด', '16 นิ้ว (3 ใบ)'], ['กำลังไฟ', '49 วัตต์'], ['แรงลม', 'ปรับได้ 3 ระดับ'], ['ความปลอดภัย', 'Thermal Fuse']],
+        specs: [
+          ['ประเภท', 'พัดลมสไลด์ / ตั้งพื้นปรับระดับ'],
+          ['ขนาดใบพัด', '16 นิ้ว (3 ใบพัด)'],
+          ['กำลังไฟที่ใช้', '49 วัตต์'],
+          ['ระดับแรงลม', '3 ระดับ (ปรับความสูงได้ 5 ระดับ)'],
+          ['ขนาด / น้ำหนัก', '46 × 37 × 107 ซม. · 6.6 กก.'],
+          ['ระบบความปลอดภัย', 'Thermal Fuse ตัดไฟอัตโนมัติ · มอก.'],
+          ['มาตรฐานพลังงาน', 'ฉลากประหยัดไฟเบอร์ 5'],
+          ['สีที่วางจำหน่าย', 'ชมพู, ฟ้า, ขาว, เขียว']
+        ],
+        summary: 'พัดลมยอดนิยมประจำบ้าน ขนาด 16 นิ้ว กินไฟเพียง 49 วัตต์ มอเตอร์รองลื่นลูกปืนทนทาน พร้อมระบบตัดไฟ Thermal Fuse และฉลากเบอร์ 5',
+        highlights: [
+          { title: 'ประหยัดไฟและทนทาน', text: 'กินไฟแค่ 49 วัตต์ ได้รับฉลากประหยัดไฟเบอร์ 5 และผ่านมาตรฐานความปลอดภัย มอก.' },
+          { title: 'มอเตอร์ลูกปืน + Thermal Fuse', text: 'ระบายความร้อนดีและตัดไฟอัตโนมัติเมื่ออุณหภูมิสูงผิดปกติ' },
+          { title: 'ปรับความสูงได้ 5 ระดับ', text: 'เลือกสีได้หลากหลาย วางเข้ามุมห้องนั่งเล่นหรือห้องนอนได้ง่าย' }
+        ],
+        bestFor: 'ทุกบ้านและหอพักที่มองหาพัดลม 16 นิ้วทนทาน อะไหล่หาง่าย ราคาไม่ถึง 1,000 บาท'
+      },
+      {
+        id: 'hatari-s18m1',
+        category: 'fan',
+        brand: 'Hatari',
+        name: 'Hatari พัดลมสไลด์ ปรับระดับ 18 นิ้ว รุ่น S18M1',
+        priceText: '฿1,248',
+        score: 8.7,
+        scores: { 'ความคุ้มค่า': 8.9, 'ประสิทธิภาพ': 8.9, 'ความประหยัดไฟ': 8.3, 'ความทนทาน': 8.8 },
+        mini: [['ขนาดใบพัด', '18 นิ้ว (3 ใบ)'], ['กำลังไฟ', '61 วัตต์'], ['แรงลม', 'ปรับได้ 5 ระดับ'], ['ความปลอดภัย', 'Thermal Fuse']],
+        specs: [
+          ['ประเภท', 'พัดลมสไลด์ / ตั้งพื้นปรับระดับ'],
+          ['ขนาดใบพัด', '18 นิ้ว (3 ใบพัด)'],
+          ['กำลังไฟที่ใช้', '61 วัตต์'],
+          ['ระดับแรงลม', '5 ระดับ (ปรับความสูงได้ 5 ระดับ)'],
+          ['ขนาด / น้ำหนัก', '52 × 40.7 × 116.5 ซม. · 6.5 กก.'],
+          ['ระบบความปลอดภัย', 'Thermal Fuse ตัดไฟอัตโนมัติ · เบอร์ 5'],
+          ['สีที่วางจำหน่าย', 'ฟ้า, ขาว, ชมพู, เขียว, เหลือง']
+        ],
+        summary: 'รุ่นอัปเกรดเป็นใบพัดใหญ่ 18 นิ้ว ลมแรงกว่า 16 นิ้วชัดเจน เหมาะกับห้องนั่งเล่นหรือพื้นที่เปิดที่อากาศร้อนจัด',
+        highlights: [
+          { title: 'ใบพัด 18 นิ้ว กระจายลมได้กว้างขึ้น', text: 'ตอบโจทย์ห้องโถงหรือบ้านที่ไม่เปิดแอร์ในช่วงกลางวัน' },
+          { title: 'ปรับความสูงได้ 5 ระดับ', text: 'ปรับส่ายซ้าย-ขวาหรือหยุดส่ายได้สะดวก พร้อมระบบตัดไฟอัตโนมัติและฉลากเบอร์ 5' }
+        ],
+        bestFor: 'ห้องนั่งเล่น ห้องรับแขก หรือพื้นที่กว้างที่ต้องการแรงลมมากกว่ารุ่น 16 นิ้ว'
+      },
+      {
+        id: 'hatari-ac-swift',
+        category: 'fan',
+        brand: 'Hatari',
+        name: 'Hatari พัดลมไอเย็น รุ่น AC Swift',
+        priceText: '฿3,488',
+        score: 8.2,
+        scores: { 'ความคุ้มค่า': 8.0, 'ประสิทธิภาพ': 8.4, 'ความประหยัดไฟ': 8.7, 'ความทนทาน': 8.0 },
+        mini: [['ประเภท', 'พัดลมไอเย็น'], ['กำลังไฟ', '46 วัตต์'], ['แรงลม', 'ปรับได้ 4 ระดับ'], ['ตั้งเวลา', 'สูงสุด 8 ชม.']],
+        specs: [
+          ['ประเภท', 'พัดลมไอเย็น (Air Cooler)'],
+          ['กำลังไฟที่ใช้', '46 วัตต์'],
+          ['ระดับแรงลม', '4 ระดับ + โหมด Cool'],
+          ['ขนาด / น้ำหนัก', '91.5 × 27.5 × 43.3 ซม. · 8.4 กก.'],
+          ['ฟังก์ชันเสริม', 'ระบบไล่ความชื้นสะสม, ตั้งเวลาเปิด-ปิด 8 ชม., ตัดไฟอัตโนมัติเมื่อไฟรั่ว']
+        ],
+        summary: 'พัดลมไอเย็นกินไฟเพียง 46 วัตต์ มีโหมด Cool ช่วยลดความร้อนด้วยแผ่นกระจายน้ำขนาดใหญ่และระบบไล่ความชื้นลดกลิ่นอับ',
+        highlights: [
+          { title: 'เย็นกว่าพัดลมธรรมดาแต่กินไฟแค่ 46 วัตต์', text: 'ช่วยประหยัดค่าไฟมากเมื่อเทียบกับการเปิดแอร์ตลอดวัน' },
+          { title: 'ระบบไล่ความชื้นสะสม + ตัดไฟรั่วอัตโนมัติ', text: 'ช่วยลดปัญหากลิ่นอับและเพิ่มความปลอดภัยในการใช้งานกับน้ำ' },
+          { title: 'ตั้งเวลาเปิด-ปิดสูงสุด 8 ชั่วโมง', text: 'ปรับความสว่างหน้าจอแสดงผลได้ เหมาะใช้ตอนนอน' }
+        ],
+        bestFor: 'พื้นที่กึ่งเปิดหรือห้องที่ติดแอร์ไม่ได้ แต่อยากได้ลมเย็นสบายและประหยัดค่าไฟ'
+      },
+
+      // ====== แอร์ 12,000 BTU (3 รุ่น) ======
+      {
+        id: 'haier-clean-cool-12k',
+        category: 'air',
+        brand: 'Haier',
+        name: 'Haier Inverter Clean Cool 12,300 BTU [พร้อมติดตั้ง]',
+        priceText: '฿14,400',
+        score: 8.4,
+        scores: { 'ความคุ้มค่า': 9.0, 'ประสิทธิภาพ': 8.3, 'ความประหยัดไฟ': 8.2, 'ความทนทาน': 8.0 },
+        mini: [['ขนาดทำความเย็น', '12,300 BTU'], ['ระบบ', 'Inverter'], ['จุดเด่น', 'Self-Cleaning'], ['การติดตั้ง', 'รวมติดตั้ง']],
+        specs: [
+          ['ประเภท', 'แอร์ติดผนัง Inverter'],
+          ['ขนาดทำความเย็น', '12,300 BTU'],
+          ['ฟีเจอร์เด่น', 'Turbo Cool เร่งเย็นเร็วขึ้น 47%, Self-Cleaning ล้างตัวเอง 20 นาที'],
+          ['ความทนทาน', 'แผง Hyper PCB ทนไฟตกไฟกระชาก'],
+          ['ราคาประมาณการ', '฿14,400 (พร้อมบริการติดตั้งตามเงื่อนไขร้าน)']
+        ],
+        summary: 'ตัวคุ้มสุดในกลุ่มแอร์ 12,000 BTU ราคาพร้อมติดตั้ง 14,400 บาท มีทั้ง Turbo Cool เย็นเร็ว, Self-Cleaning ล้างตัวเอง และแผงวงจร Hyper PCB ทนไฟตก',
+        highlights: [
+          { title: 'เย็นเร็วทันใจด้วย Turbo Cool', text: 'เหมาะสำหรับห้องนอนหรือห้องทำงานที่ต้องการปรับอุณหภูมิลงอย่างรวดเร็ว' },
+          { title: 'ล้างตัวเองอัตโนมัติ (Self-Cleaning)', text: 'ช่วยลดฝุ่นและสิ่งสกปรกสะสมในคอยล์เย็นภายใน 20 นาที' },
+          { title: 'Hyper PCB ทนไฟตกไฟกระชาก', text: 'ช่วยยืดอายุการใช้งานในพื้นที่ที่กระแสไฟฟ้าไม่คงที่' }
+        ],
+        bestFor: 'คนที่งบประหยัดและต้องการแอร์ Inverter 12,000 BTU ฟังก์ชันครบในราคารวมติดตั้งคุ้มค่า'
+      },
+      {
+        id: 'sharp-ah-x13bb',
+        category: 'air',
+        brand: 'SHARP',
+        name: 'SHARP J-Tech Inverter 12,200 BTU รุ่น AH-X13BB',
+        priceText: '฿15,790',
+        score: 8.5,
+        scores: { 'ความคุ้มค่า': 8.7, 'ประสิทธิภาพ': 8.5, 'ความประหยัดไฟ': 8.8, 'ความทนทาน': 8.2 },
+        mini: [['ขนาดทำความเย็น', '12,200 BTU'], ['ระบบ', 'J-Tech Inverter'], ['ประหยัดไฟ', 'Eco Mode 2 ระดับ'], ['วัสดุคอยล์', 'อลูมิเนียม']],
+        specs: [
+          ['ประเภท', 'แอร์ติดผนัง J-Tech Inverter'],
+          ['ขนาดทำความเย็น', '12,200 BTU'],
+          ['โหมดประหยัดไฟ', 'Eco Mode ลดพลังงาน 2 ระดับ'],
+          ['วัสดุคอยล์', 'คอยล์อลูมิเนียมทนการกัดกร่อน'],
+          ['ราคาประมาณการ', '฿15,790 (จากราคาปกติ ฿19,790)']
+        ],
+        summary: 'แอร์ J-Tech Inverter จาก SHARP ที่เน้นประหยัดไฟจริง ควบคุมอุณหภูมิแม่นยำ เสียงเงียบ ในงบไม่เกิน 16,000 บาท',
+        highlights: [
+          { title: 'J-Tech Inverter + Eco Mode 2 ระดับ', text: 'ช่วยลดค่าไฟได้จริงเมื่อเปิดใช้งานต่อเนื่องตอนกลางคืน' },
+          { title: 'ทำงานเงียบและคุมอุณหภูมิสม่ำเสมอ', text: 'เหมาะสำหรับติดตั้งในห้องนอนขนาดประมาณ 14–18 ตร.ม.' }
+        ],
+        bestFor: 'คนที่เน้นแอร์ประหยัดไฟจากแบรนด์ญี่ปุ่นในงบกลางราว 15,000–16,000 บาท'
+      },
+      {
+        id: 'sharp-ah-xp13ymb',
+        category: 'air',
+        brand: 'SHARP',
+        name: 'SHARP Plasmacluster J-Tech Inverter 12,000 BTU รุ่น AH-XP13YMB',
+        priceText: '฿18,390',
+        score: 8.9,
+        scores: { 'ความคุ้มค่า': 8.6, 'ประสิทธิภาพ': 9.0, 'ความประหยัดไฟ': 8.9, 'ความทนทาน': 9.1 },
+        mini: [['ขนาดทำความเย็น', '12,000 BTU'], ['ฟอกอากาศ', 'Plasmacluster'], ['วัสดุคอยล์', 'คอยล์ทองแดง'], ['เย็นเร็ว', 'Powerful Jet']],
+        specs: [
+          ['ประเภท', 'แอร์ติดผนัง J-Tech Inverter + ฟอกอากาศ'],
+          ['ขนาดทำความเย็น', '12,000 BTU'],
+          ['ระบบฟอกอากาศ', 'Plasmacluster ยับยั้งแบคทีเรีย/สารก่อภูมิแพ้'],
+          ['ระบบเร่งเย็น', 'Powerful Jet'],
+          ['วัสดุคอยล์', 'คอยล์ทองแดงทนทาน'],
+          ['ราคาประมาณการ', '฿18,390 (จากราคาปกติ ฿22,990)']
+        ],
+        summary: 'รุ่นครบเครื่องสายสุขภาพ ได้ทั้ง J-Tech Inverter, ระบบฟอกอากาศ Plasmacluster และ **คอยล์ทองแดง** ที่ทนทานกว่าอลูมิเนียม',
+        highlights: [
+          { title: 'คอยล์ทองแดงแท้ ทนทานอายุยืน', text: 'ทนการกัดกร่อนและซ่อมบำรุงง่ายกว่าคอยล์อลูมิเนียมในระยะยาว' },
+          { title: 'ระบบฟอกอากาศ Plasmacluster', text: 'ช่วยลดแบคทีเรียและสารก่อภูมิแพ้ เหมาะสำหรับบ้านที่มีเด็กเล็กหรือคนเป็นภูมิแพ้' },
+          { title: 'Powerful Jet เย็นไวทันใจ', text: 'ลดอุณหภูมิห้องลงได้อย่างรวดเร็วเมื่อกลับมาถึงบ้าน' }
+        ],
+        bestFor: 'คนที่งบถึง 18,000 บาท และต้องการทั้งคอยล์ทองแดงทนๆ กับระบบฟอกอากาศในตัวเดียว'
+      },
+
+      // ====== เครื่องทำน้ำอุ่น (3 รุ่น) ======
+      {
+        id: 'toshiba-twh-35wth',
+        category: 'heater',
+        brand: 'Toshiba',
+        name: 'Toshiba เครื่องทำน้ำอุ่น 3,500W รุ่น TWH-35WTH(K)',
+        priceText: '฿1,790',
+        score: 8.3,
+        scores: { 'ความคุ้มค่า': 9.0, 'ประสิทธิภาพ': 8.0, 'ความประหยัดไฟ': 8.4, 'ความทนทาน': 8.1 },
+        mini: [['กำลังไฟ', '3,500 วัตต์'], ['สี', 'สีดำ'], ['ราคาปกติ', '฿3,590'], ['ราคาโปรฯ', '฿1,790']],
+        specs: [
+          ['ประเภท', 'เครื่องทำน้ำอุ่นไฟฟ้า'],
+          ['กำลังไฟ', '3,500 วัตต์'],
+          ['รุ่น / สี', 'TWH-35WTH(K) สีดำ'],
+          ['ราคาประมาณการ', '฿1,790 (จากราคาปกติ ฿3,590)']
+        ],
+        summary: 'เครื่องทำน้ำอุ่น 3,500 วัตต์ดีไซน์สีดำเรียบหรู ราคาประหยัดไม่ถึง 2,000 บาท เหมาะสำหรับห้องน้ำบ้านหรือหอพักที่ใช้สายไฟขนาดมาตรฐาน',
+        highlights: [
+          { title: 'กำลังไฟ 3,500W เหมาะกับอากาศเมืองไทย', text: 'ให้ความอุ่นสบายกำลังดีสำหรับพื้นที่ภาคกลาง ภาคตะวันออก และภาคใต้ รวมถึงหน้าร้อน/หน้าฝน' },
+          { title: 'ราคาโปรฯ คุ้มค่ามากเพียง 1,790 บาท', text: 'ประหยัดงบทั้งตัวเครื่องและไม่กินกระแสไฟเกินไป' }
+        ],
+        bestFor: 'คอนโด หอพัก หรือบ้านที่ต้องการเครื่องทำน้ำอุ่นแบรนด์ดังงบไม่เกิน 2,000 บาท'
+      },
+      {
+        id: 'panasonic-dh-3vl2tw',
+        category: 'heater',
+        brand: 'Panasonic',
+        name: 'Panasonic เครื่องทำน้ำอุ่น 3,500W รุ่น DH-3VL2TW',
+        priceText: '฿2,390',
+        score: 8.6,
+        scores: { 'ความคุ้มค่า': 8.6, 'ประสิทธิภาพ': 8.4, 'ความประหยัดไฟ': 8.5, 'ความทนทาน': 8.8 },
+        mini: [['กำลังไฟ', '3,500 วัตต์'], ['แบรนด์', 'Panasonic'], ['ราคาปกติ', '฿3,990'], ['ราคาโปรฯ', '฿2,390']],
+        specs: [
+          ['ประเภท', 'เครื่องทำน้ำอุ่นไฟฟ้า'],
+          ['กำลังไฟ', '3,500 วัตต์'],
+          ['รุ่น', 'DH-3VL2TW'],
+          ['ราคาประมาณการ', '฿2,390 (จากราคาปกติ ฿3,990)']
+        ],
+        summary: 'แบรนด์ยอดนิยมด้านความปลอดภัยและความทนทานของเครื่องทำน้ำอุ่น ในขนาด 3,500 วัตต์ ราคาโปรโมชันประมาณ 2,390 บาท',
+        highlights: [
+          { title: 'มั่นใจมาตรฐาน Panasonic', text: 'เป็นที่ยอมรับด้านระบบความปลอดภัยและอายุการใช้งานที่ยาวนาน' },
+          { title: 'กำลังไฟ 3,500W ติดตั้งง่าย', text: 'เหมาะสำหรับห้องน้ำมาตรฐานทั่วไปในบ้านและคอนโด' }
+        ],
+        bestFor: 'ครอบครัวที่ให้ความสำคัญกับแบรนด์ Panasonic และความทนทานในงบประมาณ 2,400 บาท'
+      },
+      {
+        id: 'sharp-wh-md245',
+        category: 'heater',
+        brand: 'SHARP',
+        name: 'SHARP เครื่องทำน้ำอุ่น 4,500W รุ่น WH-MD245',
+        priceText: '฿2,790',
+        score: 8.7,
+        scores: { 'ความคุ้มค่า': 8.7, 'ประสิทธิภาพ': 9.0, 'ความประหยัดไฟ': 8.2, 'ความทนทาน': 8.5 },
+        mini: [['กำลังไฟ', '4,500 วัตต์'], ['เหมาะกับ', 'อากาศเย็น/ภาคเหนือ-อีสาน'], ['ราคาปกติ', '฿4,490'], ['ราคาโปรฯ', '฿2,790']],
+        specs: [
+          ['ประเภท', 'เครื่องทำน้ำอุ่นไฟฟ้า'],
+          ['กำลังไฟ', '4,500 วัตต์'],
+          ['รุ่น', 'WH-MD245'],
+          ['ราคาประมาณการ', '฿2,790 (จากราคาปกติ ฿4,490)']
+        ],
+        summary: 'กำลังไฟแรง 4,500 วัตต์ ทำน้ำร้อนได้เร็วและสม่ำเสมอกว่ารุ่น 3,500W เหมาะกับบ้านในพื้นที่อากาศเย็นอย่างภาคอีสานและภาคเหนือ',
+        highlights: [
+          { title: 'กำลังไฟ 4,500W อุ่นสะใจแม้หน้าหนาว', text: 'หมดปัญหาน้ำไม่ร้อนเวลาเปิดน้ำแรงหรืออากาศช่วงเช้าเย็นจัด' },
+          { title: 'ราคาไม่ถึง 3,000 บาท', text: 'คุ้มค่ามากสำหรับเครื่องทำน้ำอุ่นระดับ 4,500 วัตต์จากแบรนด์ SHARP' }
+        ],
+        bestFor: 'บ้านในพื้นที่อากาศเย็นหรือคนที่ชอบอาบน้ำอุ่นจัด (แนะนำเช็กขนาดสายไฟและเบรกเกอร์ก่อนติดตั้ง)'
+      }
+      ,
+
+      // ====== วิตามิน & อาหารเสริม (4 รายการ) ======
+      {
+        id: 'mega-nat-b',
+        category: 'supplement',
+        brand: 'MEGA We care',
+        name: 'MEGA We care NAT B (วิตามินบีรวม)',
+        priceText: '฿660 (100 แคปซูล)',
+        score: 8.8,
+        scores: { 'ความครบถ้วน': 8.9, 'มาตรฐาน อย.': 9.0, 'ความคุ้มค่า': 8.5, 'ความสะดวก': 8.8 },
+        mini: [['รูปแบบ', 'แคปซูล'], ['วิตามินบี', 'B1, B2, B3, B6, B12'], ['สารเสริม', 'Biotin, Folic, Calcium'], ['เลข อย.', '11-1-32732-5-0035']],
+        specs: [
+          ['ประเภท', 'ผลิตภัณฑ์เสริมอาหาร (ไม่ใช่ยา)'],
+          ['รูปแบบ', 'แคปซูล (รับประทานวันละ 1 แคปซูล พร้อมมื้ออาหาร)'],
+          ['วิตามินบีหลัก', 'Vitamin B1, B2, B3, B6, B12'],
+          ['ส่วนประกอบเสริม', 'Calcium, Biotin, Folic Acid'],
+          ['ขนาดบรรจุ', '40 / 100 แคปซูล'],
+          ['มาตรฐานรับรอง', 'อย. 11-1-32732-5-0035'],
+          ['ราคาประมาณการ', '฿660 (100 เม็ด) – ฿1,225 (ขึ้นอยู่กับร้านและโปรฯ)']
+        ],
+        summary: 'วิตามินบีรวมยอดนิยมจาก MEGA We care รวม B1, B2, B3, B6, B12 พร้อม Biotin, Folic Acid และ Calcium ผ่านการรับรอง อย. ชัดเจน',
+        highlights: [
+          { title: 'วิตามินบีสำคัญครบใน 1 แคปซูล', text: 'มีทั้ง B1, B2, B3, B6, B12 เสริมด้วย Biotin และ Folic Acid' },
+          { title: 'เลข อย. ชัดเจนตรวจสอบได้', text: 'เลขใบอนุญาต อย. 11-1-32732-5-0035 หาซื้อง่ายทั้งร้านขายยาและออนไลน์' }
+        ],
+        bestFor: 'ผู้ใหญ่ที่ต้องการเสริมวิตามินบีรวมจากแบรนด์ชั้นนำ (หมายเหตุ: ปัจจุบันโภชนาการสากลไม่นับ B4 เป็นวิตามินแท้แล้ว)'
+      },
+      {
+        id: 'vistra-b-complex',
+        category: 'supplement',
+        brand: 'Vistra',
+        name: 'Vistra B-Complex Plus Minerals (30 เม็ด)',
+        priceText: '฿144 – ฿500',
+        score: 8.6,
+        scores: { 'ความครบถ้วน': 8.7, 'มาตรฐาน อย.': 9.0, 'ความคุ้มค่า': 8.9, 'ความสะดวก': 8.4 },
+        mini: [['รูปแบบ', 'เม็ดแข็ง (30 เม็ด)'], ['วิตามินบี', 'B1, B2, B3, B5, B6, B8, B12'], ['สารเสริม', 'Choline, Zinc'], ['เลข อย.', '13-1-00449-1-0188']],
+        specs: [
+          ['ประเภท', 'ผลิตภัณฑ์เสริมอาหาร (ไม่ใช่ยา)'],
+          ['รูปแบบ', 'เม็ดแข็ง (วันละ 1 เม็ด พร้อมมื้ออาหาร)'],
+          ['วิตามินบีหลัก', 'Vitamin B1, B2, B3, B5, B6, B8, B12'],
+          ['ส่วนประกอบเสริม', 'Choline Bitartrate, Zinc Gluconate'],
+          ['ขนาดบรรจุ', '30 เม็ด'],
+          ['มาตรฐานรับรอง', 'อย. 13-1-00449-1-0188']
+        ],
+        summary: 'วิตามินบีรวมราคาย่อมเยา เสริมแร่ธาตุอย่าง Zinc และ Choline Bitartrate ครบในเม็ดเดียว ผ่าน อย. ไทย',
+        highlights: [
+          { title: 'เสริม Choline และ Zinc', text: 'นอกจากวิตามินบี 1, 2, 3, 5, 6, 8, 12 แล้วยังได้ Choline Bitartrate และ Zinc Gluconate' },
+          { title: 'ขนาด 30 เม็ด ทดลองทานง่าย', text: 'รับประทานวันละ 1 เม็ดพร้อมมื้ออาหาร เหมาะสำหรับซื้อทดลอง 1 เดือน' }
+        ],
+        bestFor: 'วัยทำงานหรือนักศึกษาที่มองหาวิตามินบีรวมผสมแร่ธาตุในงบจับต้องได้'
+      },
+      {
+        id: 'blackmores-multi-active',
+        category: 'supplement',
+        brand: 'Blackmores',
+        name: 'Blackmores Multivitamin Active (30 เม็ด)',
+        priceText: '฿319',
+        score: 8.9,
+        scores: { 'ความครบถ้วน': 9.2, 'มาตรฐาน อย.': 9.0, 'ความคุ้มค่า': 8.6, 'ความสะดวก': 8.8 },
+        mini: [['รูปแบบ', 'เม็ดแข็ง (30 เม็ด)'], ['วิตามิน/แร่ธาตุ', 'รวม 20+ ชนิด'], ['สารเสริม', 'Lutein, CoQ10'], ['มาตรฐาน', 'อย., ฮาลาล, GMP']],
+        specs: [
+          ['ประเภท', 'ผลิตภัณฑ์เสริมอาหาร (ไม่ใช่ยา)'],
+          ['รูปแบบ', 'เม็ดแข็ง'],
+          ['วิตามินและแร่ธาตุ', 'รวม 20 ชนิด (B1, B2, B6, B12, C, D3, E, A, Zinc, Iron ฯลฯ)'],
+          ['สารสกัดเสริม', 'Lutein, Coenzyme Q10, Taurine, Artichoke Leaf Extract'],
+          ['ขนาดบรรจุ', '30 เม็ด'],
+          ['มาตรฐานรับรอง', 'อย., ฮาลาล, GMP'],
+          ['ราคาประมาณการ', '฿319 (30 เม็ด)']
+        ],
+        summary: 'วิตามินรวมยอดนิยมจาก Blackmores รวมวิตามินและแร่ธาตุกว่า 20 ชนิด เสริม Lutein และ CoQ10 ในงบประมาณ 319 บาท',
+        highlights: [
+          { title: 'ได้วิตามินรวมครบ + Lutein & CoQ10', text: 'ครบทั้งกลุ่มวิตามินบี A, C, D3, E แร่ธาตุ และสารเสริมสำหรับวัยทำงาน' },
+          { title: 'มาตรฐานครบ อย., ฮาลาล และ GMP', text: 'มั่นใจแหล่งผลิตและมาตรฐานความปลอดภัย' }
+        ],
+        bestFor: 'วัยผู้ใหญ่และคนทำงานที่อยากได้วิตามินรวมครบจบในเม็ดเดียว'
+      },
+      {
+        id: 'centrum-active-30',
+        category: 'supplement',
+        brand: 'Centrum',
+        name: 'Centrum Active Dietary Supplement (30 เม็ด)',
+        priceText: '฿299',
+        score: 8.8,
+        scores: { 'ความครบถ้วน': 9.1, 'มาตรฐาน อย.': 9.0, 'ความคุ้มค่า': 8.9, 'ความสะดวก': 8.8 },
+        mini: [['รูปแบบ', 'เม็ดแข็ง (30 เม็ด)'], ['วิตามิน/เกลือแร่', 'รวม 22 ชนิด'], ['กลุ่มวิตามินบี', 'B1–B12 ครบ'], ['ราคาประมาณ', '฿299']],
+        specs: [
+          ['ประเภท', 'ผลิตภัณฑ์เสริมอาหาร (ไม่ใช่ยา)'],
+          ['รูปแบบ', 'เม็ดแข็ง (30 เม็ด)'],
+          ['ส่วนประกอบสำคัญ', 'วิตามินและเกลือแร่รวม 22 ชนิด (B1, B2, B3, B5, B6, B7, B9, B12, C, D3, E, K)'],
+          ['กลุ่มอายุแนะนำ', '18–49 ปี (วัยเรียนและวัยทำงาน)'],
+          ['มาตรฐานรับรอง', 'อย.'],
+          ['ราคาประมาณการ', '฿299 (30 เม็ด)']
+        ],
+        summary: 'วิตามินและเกลือแร่รวม 22 ชนิดในเม็ดเดียว มีวิตามินบีครบตั้งแต่ B1 ถึง B12 พร้อมวิตามิน C, D3, E, K ราคาเข้าถึงง่ายเพียง 299 บาท',
+        highlights: [
+          { title: 'วิตามินบีครบ 8 ชนิด (B1, B2, B3, B5, B6, B7, B9, B12)', text: 'ไม่ต้องซื้อวิตามินหลายกระปุกแยกกัน' },
+          { title: 'ราคาย่อมเยา 299 บาท / 30 เม็ด', text: 'เฉลี่ยวันละไม่ถึง 10 บาท หาซื้อง่ายตามร้านขายยาและ Shopee/Lazada' }
+        ],
+        bestFor: 'ผู้ที่อายุ 18–49 ปี ต้องการเสริมวิตามินและเกลือแร่รวม 22 ชนิดในเม็ดเดียว'
+      }
+    ];
+
+    let compareIds = new Set();
+    let currentFilter = 'all';
+    let currentSubFilter = 'all';
+    let feedPage = 1;
+
+    function parsePriceNum(priceText) {
+      const m = String(priceText || '').replace(/,/g, '').match(/\d+/);
+      return m ? Number(m[0]) : 999999;
+    }
+    function shopeeSearchUrl(q) {
+      return `https://shopee.co.th/search?keyword=${encodeURIComponent(q)}`;
+    }
+    function lazadaSearchUrl(q) {
+      return `https://www.lazada.co.th/catalog/?q=${encodeURIComponent(q)}`;
+    }
+    function cleanQuery(name) {
+      return name.split('(')[0].replace(/\[.*?\]/g, '').trim();
+    }
+
+    function renderCategoryStrip() {
+      document.getElementById('cat-scroll').innerHTML = MAIN_GROUPS.map(g => {
+        if (g.liveQuery) {
+          return `<button class="cat-pill ${currentFilter === g.key ? 'active' : ''}" onclick="filterCategory('${g.key}')">${g.label}</button>`;
+        }
+        const cnt = g.cats ? MODELS.filter(m => g.cats.includes(m.category)).length : MODELS.length;
+        return `<button class="cat-pill ${currentFilter === g.key ? 'active' : ''}" onclick="filterCategory('${g.key}')">${g.label} <span class="cnt">${cnt}</span></button>`;
+      }).join('');
+    }
+
+    function renderSubCategoryRow() {
+      const row = document.getElementById('subcat-row');
+      if (!row) return;
+      if (currentFilter !== 'appliance') {
+        row.classList.add('hidden');
+        row.innerHTML = '';
+        return;
+      }
+      const subs = [
+        { key: 'all', label: 'ทั้งหมด (12)' },
+        { key: 'fridge', label: 'ตู้เย็น' },
+        { key: 'fan', label: 'พัดลม' },
+        { key: 'air', label: 'แอร์ 12,000 BTU' },
+        { key: 'heater', label: 'เครื่องทำน้ำอุ่น' }
+      ];
+      row.classList.remove('hidden');
+      row.innerHTML = subs.map(s =>
+        `<button class="subcat-pill ${currentSubFilter === s.key ? 'active' : ''}" onclick="setSubFilter('${s.key}')">${s.label}</button>`
+      ).join('');
+    }
+
+    function setSubFilter(sub) {
+      currentSubFilter = sub;
+      renderSubCategoryRow();
+      applyHubFilters();
+    }
+
+    function showView(view) {
+      ['hub', 'detail', 'compare', 'articles', 'feed'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view);
+      });
+      ['hub', 'compare', 'articles', 'feed'].forEach(v => {
+        document.getElementById(`nav-${v}`).classList.toggle('active', v === view || (view === 'detail' && v === 'hub'));
+      });
+      document.getElementById('cat-strip').classList.toggle('hidden', view === 'feed' || view === 'articles');
+      if (view === 'compare') renderCompare();
+      if (view === 'articles' && !articlesLoaded) loadArticles(false);
+      if (view === 'feed' && !document.getElementById('feed-grid').children.length) loadFeed(1);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function filterCategory(cat) {
+      const grp = MAIN_GROUPS.find(g => g.key === cat);
+      currentFilter = cat;
+      currentSubFilter = 'all';
+      renderCategoryStrip();
+      if (grp && grp.liveQuery) {
+        document.getElementById('feed-q').value = grp.liveQuery;
+        document.getElementById('feed-platform').value = '';
+        showView('feed');
+        loadFeed(1);
+        return;
+      }
+      renderSubCategoryRow();
+      showView('hub');
+      applyHubFilters();
+    }
+
+    function handleHubSearch() {
+      const hubHidden = document.getElementById('view-hub').classList.contains('hidden');
+      if (hubHidden) showView('hub');
+      applyHubFilters();
+    }
+
+    function applyHubFilters() {
+      const q = (document.getElementById('global-search').value || '').trim().toLowerCase();
+      const sort = document.getElementById('sort-select').value;
+      const grp = MAIN_GROUPS.find(g => g.key === currentFilter);
+      let list = !grp || !grp.cats
+        ? [...MODELS]
+        : MODELS.filter(m => grp.cats.includes(m.category));
+      if (currentFilter === 'appliance' && currentSubFilter !== 'all') {
+        list = list.filter(m => m.category === currentSubFilter);
+      }
+      renderSubCategoryRow();
+      if (q) {
+        list = list.filter(m =>
+          m.name.toLowerCase().includes(q) ||
+          m.brand.toLowerCase().includes(q) ||
+          (CAT_LABELS[m.category] || '').toLowerCase().includes(q) ||
+          (m.summary || '').toLowerCase().includes(q)
+        );
+      }
+      if (sort === 'score_desc') list.sort((a, b) => b.score - a.score);
+      else if (sort === 'price_asc') list.sort((a, b) => parsePriceNum(a.priceText) - parsePriceNum(b.priceText));
+      else if (sort === 'price_desc') list.sort((a, b) => parsePriceNum(b.priceText) - parsePriceNum(a.priceText));
+
+      document.getElementById('grid-heading').textContent =
+        q ? `ผลการค้นหา "${q}" (${list.length} รายการ)` : `${CAT_LABELS[currentFilter]} (${list.length} รายการ)`;
+      renderGrid(list);
+    }
+
+    function renderGrid(list) {
+      const grid = document.getElementById('model-grid');
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty-state">ไม่พบรายการที่ตรงกับคำค้นหา — ลองลบคำค้นหรือกดแท็บ <strong>"คลังสินค้าสด"</strong> เพื่อค้นหาจาก Supabase</div>`;
+        return;
+      }
+      grid.innerHTML = list.map(m => {
+        const selected = compareIds.has(m.id);
+        return `
+          <article class="model-card">
+            <div class="card-visual vis-${m.category}">
+              <div class="score-badge"><span>★</span>${m.score.toFixed(1)}/10</div>
+              <div class="vis-left">
+                <div class="vis-cat">${CAT_LABELS[m.category]}</div>
+                <div class="vis-brand">${m.brand}</div>
+              </div>
+              <div class="vis-icon">${CAT_ICONS[m.category] || ''}</div>
+            </div>
+            <div class="card-body">
+              <h3 class="model-title">${m.name}</h3>
+              <div class="price-row">
+                <div class="price-line">${m.priceText}</div>
+                <span class="price-note">ราคาอ้างอิง</span>
+              </div>
+              <div class="card-verdict">${m.summary}</div>
+              <div class="spec-grid">
+                ${m.mini.map(([k, v]) => `<div class="spec-cell"><span>${k}</span><strong title="${v}">${v}</strong></div>`).join('')}
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-primary" onclick="openDetail('${m.id}')">อ่านสรุปสเปก</button>
+                <button class="btn btn-compare ${selected ? 'selected' : ''}" onclick="toggleCompare('${m.id}')">
+                  ${selected ? '✓ เลือกแล้ว' : '+ เทียบ'}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openDetail(id, tab = 'detail') {
+      const m = MODELS.find(x => x.id === id);
+      if (!m) return;
+
+      const scoreBars = Object.entries(m.scores).map(([k, v]) => `
+        <div class="bar-row">
+          <label><span>${k}</span><span>${v.toFixed(1)} / 10</span></label>
+          <div class="bar-track"><div class="bar-fill" style="width:${v * 10}%"></div></div>
+        </div>
+      `).join('');
+
+      let tabBody = '';
+      if (tab === 'detail') {
+        tabBody = `
+          <h3 style="margin-top:0">จุดเด่นน่าสนใจ</h3>
+          ${m.highlights.map(h => `
+            <div class="feature-box">
+              <h4>${h.title}</h4>
+              <p>${h.text}</p>
+            </div>
+          `).join('')}
+          <div class="verdict-grid">
+            <div class="verdict-box good">
+              <h4>เหมาะกับใคร?</h4>
+              <p>${m.bestFor}</p>
+            </div>
+            <div class="verdict-box note">
+              <h4>ข้อควรเช็กก่อนซื้อ</h4>
+              <p>${m.category === 'supplement'
+                ? 'ตรวจสอบเลข อย. ปริมาณบรรจุ และปรึกษาแพทย์/เภสัชกรหากมีโรคประจำตัวหรือทานยาอื่นอยู่'
+                : 'เปรียบเทียบโค้ดส่วนลด ประกันศูนย์ไทย และเงื่อนไขการจัดส่ง/ติดตั้งระหว่าง Shopee และ Lazada ก่อนชำระเงิน'}</p>
+            </div>
+          </div>
+          <div class="disclaimer">
+            ${m.category === 'supplement'
+              ? '* ผลิตภัณฑ์เสริมอาหาร <strong>ไม่ใช่ยา</strong> ไม่มีผลในการป้องกันหรือรักษาโรค เด็กและสตรีมีครรภ์ไม่ควรรับประทาน ควรกินอาหารหลากหลายครบ 5 หมู่'
+              : '* คะแนนและรายละเอียดเป็นการสรุปจากสเปกและข้อมูลทางการ ณ ธันวาคม 2569 ราคาจริงอาจแตกต่างตามแคมเปญของแต่ละร้านค้า'}
+          </div>
+        `;
+      } else if (tab === 'spec') {
+        tabBody = `
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                ${m.specs.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}
+                <tr><th>ราคาประมาณการ</th><td><strong>${m.priceText}</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else {
+        const others = MODELS.filter(x => x.category === m.category && x.id !== m.id).slice(0, 3);
+        tabBody = `
+          <div class="model-grid" style="margin-bottom:0">
+            ${others.map(o => `
+              <article class="model-card">
+                <div class="card-visual vis-${o.category}" style="height:100px">
+                  <div class="score-badge"><span>★</span>${o.score.toFixed(1)}/10</div>
+                  <div class="vis-left">
+                    <div class="vis-cat">${CAT_LABELS[o.category]}</div>
+                    <div class="vis-brand">${o.brand}</div>
+                  </div>
+                  <div class="vis-icon" style="width:46px;height:46px">${CAT_ICONS[o.category] || ''}</div>
+                </div>
+                <div class="card-body">
+                  <h4 class="model-title" style="min-height:auto">${o.name}</h4>
+                  <div class="price-line">${o.priceText}</div>
+                  <button class="btn btn-primary" onclick="openDetail('${o.id}')">ดูรุ่นนี้</button>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      const q = cleanQuery(m.name);
+      document.getElementById('view-detail').innerHTML = `
+        <div class="detail-wrap">
+          <div class="breadcrumb">
+            <button onclick="showView('hub')">← กลับหน้ารวมรุ่น</button>
+            <span>›</span><span>${CAT_LABELS[m.category]}</span><span>›</span><span>${m.name}</span>
+          </div>
+
+          <div class="detail-hero">
+            <div class="detail-visual-card">
+              <div class="detail-visual-top vis-${m.category}">
+                <div class="vis-icon">${CAT_ICONS[m.category] || ''}</div>
+              </div>
+              <div class="detail-score-box">
+                <div class="score-big">
+                  <div><div class="lbl">คะแนนภาพรวม</div></div>
+                  <div class="num">${m.score.toFixed(1)}/10</div>
+                </div>
+                ${scoreBars}
+              </div>
+            </div>
+
+            <div>
+              <h1 class="detail-title">สรุปสเปก ${m.name}</h1>
+              <div class="detail-meta">หมวดหมู่: <strong>${CAT_LABELS[m.category]}</strong> · แบรนด์: <strong>${m.brand}</strong> · อัปเดต ธ.ค. 2569</div>
+              <div class="detail-price-box">
+                <strong>${m.priceText}</strong>
+                <span class="muted">ราคาอ้างอิงในไทย (ยังไม่รวมโค้ดส่วนลด)</span>
+              </div>
+              <p style="margin:0 0 12px;color:#334155">${m.summary}</p>
+
+              <div class="shop-now">
+                <h3>เช็กราคาล่าสุด / สั่งซื้อ (SHOP NOW)</h3>
+                <div class="shop-links">
+                  <a class="btn btn-shopee" href="${shopeeSearchUrl(q)}" target="_blank" rel="noopener">เช็กราคาบน Shopee ↗</a>
+                  <a class="btn btn-lazada" href="${lazadaSearchUrl(q)}" target="_blank" rel="noopener">เช็กราคาบน Lazada ↗</a>
+                  <button class="btn" onclick="toggleCompare('${m.id}'); openDetail('${m.id}', '${tab}')">
+                    ${compareIds.has(m.id) ? '✓ อยู่ในตารางเทียบแล้ว' : '+ เพิ่มเข้าตารางเทียบ'}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sub-tabs">
+            <button class="sub-tab ${tab === 'detail' ? 'active' : ''}" onclick="openDetail('${m.id}', 'detail')">รายละเอียด &amp; จุดเด่น</button>
+            <button class="sub-tab ${tab === 'spec' ? 'active' : ''}" onclick="openDetail('${m.id}', 'spec')">ตารางสเปกเต็ม</button>
+            <button class="sub-tab ${tab === 'related' ? 'active' : ''}" onclick="openDetail('${m.id}', 'related')">รุ่นใกล้เคียงในหมวดนี้</button>
+          </div>
+          ${tabBody}
+        </div>
+      `;
+      showView('detail');
+    }
+
+    function updateCompareDock() {
+      const n = compareIds.size;
+      document.getElementById('compare-count').textContent = n;
+      document.getElementById('dock-count').textContent = n;
+      document.getElementById('compare-dock').classList.toggle('hidden', n === 0);
+    }
+
+    function toggleCompare(id) {
+      if (compareIds.has(id)) {
+        compareIds.delete(id);
+      } else {
+        if (compareIds.size >= 4) {
+          alert('เลือกเทียบได้สูงสุด 4 รายการครับ');
+          return;
+        }
+        compareIds.add(id);
+      }
+      updateCompareDock();
+      applyHubFilters();
+    }
+
+    function clearCompare() {
+      compareIds.clear();
+      updateCompareDock();
+      renderCompare();
+      applyHubFilters();
+    }
+
+    function renderCompare() {
+      const box = document.getElementById('compare-content');
+      const items = MODELS.filter(m => compareIds.has(m.id));
+      if (!items.length) {
+        box.innerHTML = `<p class="muted">ยังไม่ได้เลือกรุ่นที่จะเทียบ — กดปุ่ม <strong>"+ เทียบ"</strong> บนการ์ดสินค้าเพื่อเลือกได้สูงสุด 4 รายการครับ</p>`;
+        return;
+      }
+      const rows = [
+        ['หมวดหมู่', m => CAT_LABELS[m.category]],
+        ['แบรนด์', m => m.brand],
+        ['ราคาอ้างอิง', m => `<strong style="color:#ee4d2d">${m.priceText}</strong>`],
+        ['คะแนนตามสเปก', m => `<strong>★ ${m.score.toFixed(1)} / 10</strong>`],
+        ['สเปกสำคัญ 1', m => `<strong>${m.mini[0][0]}:</strong> ${m.mini[0][1]}`],
+        ['สเปกสำคัญ 2', m => `<strong>${m.mini[1][0]}:</strong> ${m.mini[1][1]}`],
+        ['สเปกสำคัญ 3', m => `<strong>${m.mini[2][0]}:</strong> ${m.mini[2][1]}`],
+        ['สเปกสำคัญ 4', m => `<strong>${m.mini[3][0]}:</strong> ${m.mini[3][1]}`],
+        ['เหมาะกับใคร', m => m.bestFor],
+        ['เช็กราคา', m => {
+          const q = cleanQuery(m.name);
+          return `<div style="display:flex;flex-direction:column;gap:6px">
+            <a class="btn btn-shopee" href="${shopeeSearchUrl(q)}" target="_blank" rel="noopener">Shopee ↗</a>
+            <a class="btn btn-lazada" href="${lazadaSearchUrl(q)}" target="_blank" rel="noopener">Lazada ↗</a>
+          </div>`;
+        }]
+      ];
+      box.innerHTML = `
+        <div class="table-wrap">
+          <table class="compare-matrix">
+            <thead>
+              <tr>
+                <th>หัวข้อ</th>
+                ${items.map(m => `<th>${m.name}</th>`).join('')}
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map(([label, fn]) => `<tr><td>${label}</td>${items.map(m => `<td>${fn(m)}</td>`).join('')}</tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    async function loadFeed(page = 1) {
+      feedPage = page;
+      const q = document.getElementById('feed-q').value.trim();
+      const platform = document.getElementById('feed-platform').value;
+      const status = document.getElementById('feed-status');
+      const grid = document.getElementById('feed-grid');
+      const moreBtn = document.getElementById('feed-more');
+
+      if (page === 1) grid.innerHTML = '';
+      status.textContent = 'กำลังโหลดข้อมูลจาก Supabase...';
+      try {
+        const params = new URLSearchParams({ page: String(page), limit: '24' });
+        if (q) params.set('q', q);
+        if (platform) params.set('platform', platform);
+        const res = await fetch(`/api/products?${params.toString()}`);
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.message || 'โหลดข้อมูลไม่สำเร็จ');
+        const list = data.products || [];
+        status.textContent = `พบทั้งหมด ${data.total ?? list.length} รายการ`;
+        grid.insertAdjacentHTML('beforeend', list.map(p => `
+          <div class="feed-card">
+            <img src="${p.image || ''}" alt="" loading="lazy" onerror="this.style.visibility='hidden'" />
+            <div class="feed-body">
+              <span class="cat-pill" style="padding:2px 8px;font-size:0.72rem;width:fit-content">${(p.platform || '').toUpperCase()}</span>
+              <div class="feed-title">${p.title || ''}</div>
+              <div class="feed-price">฿${Number(p.price || 0).toLocaleString('th-TH')}</div>
+              <a class="btn ${p.platform === 'shopee' ? 'btn-shopee' : 'btn-lazada'}" href="${p.url || '#'}" target="_blank" rel="noopener">ไปดูสินค้า ↗</a>
+            </div>
+          </div>
+        `).join(''));
+        moreBtn.classList.toggle('hidden', list.length < 24);
+      } catch (err) {
+        status.textContent = `เกิดข้อผิดพลาด: ${err.message}`;
+        moreBtn.classList.add('hidden');
+      }
+    }
+
+    let articlesLoaded = false;
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatThaiDate(iso) {
+      if (!iso) return '';
+      try {
+        return new Date(iso).toLocaleDateString('th-TH', { year: 'numeric', month: 'short', day: 'numeric' });
+      } catch (e) {
+        return '';
+      }
+    }
+
+    async function loadArticles(force = false) {
+      const status = document.getElementById('articles-status');
+      const grid = document.getElementById('articles-grid');
+      if (articlesLoaded && !force) return;
+      status.textContent = 'กำลังโหลดบทความจาก Supabase...';
+      grid.innerHTML = '';
+      try {
+        const res = await fetch('/api/articles?limit=30');
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || 'โหลดบทความไม่สำเร็จ');
+        const list = data.articles || [];
+        articlesLoaded = true;
+        if (!list.length) {
+          status.textContent = 'ยังไม่มีบทความในช่วงราคาปกติที่แสดงได้';
+          grid.innerHTML = '<div class="empty-state">ระบบจะสร้างบทความใหม่ให้อัตโนมัติวันละ 1 บทความ เวลา 03:15 น. ครับ</div>';
+          return;
+        }
+        status.textContent = `แสดง ${list.length} บทความล่าสุด`;
+        grid.innerHTML = list.map(a => {
+          const platform = String(a.product_platform || '').toUpperCase();
+          const btnClass = a.product_platform === 'shopee' ? 'btn-shopee' : 'btn-lazada';
+          const price = Number(a.product_price || 0);
+          const score = Number(a.score || 0);
+          const highlights = Array.isArray(a.highlights) ? a.highlights : [];
+          const pros = Array.isArray(a.pros) ? a.pros : [];
+          const cons = Array.isArray(a.cons) ? a.cons : [];
+          return `
+            <article class="article-card">
+              <div class="article-media">
+                ${score ? `<div class="score-badge"><span>★</span>${score.toFixed(1)}/10</div>` : ''}
+                ${a.product_image ? `<img src="${escapeHtml(a.product_image)}" alt="${escapeHtml(a.product_title)}" loading="lazy" onerror="this.style.display='none'" />` : ''}
+              </div>
+              <div class="article-body">
+                <div class="article-meta">
+                  <span class="cat-pill" style="padding:2px 8px;font-size:0.72rem">${escapeHtml(platform || 'DEAL')}</span>
+                  <span>${escapeHtml(formatThaiDate(a.created_at))}</span>
+                </div>
+                <h3 class="article-headline">${escapeHtml(a.headline)}</h3>
+                <div class="price-row">
+                  <div class="price-line">${price > 0 ? `฿${price.toLocaleString('th-TH')}` : 'เช็กราคาล่าสุด'}</div>
+                  <span class="price-note">${escapeHtml(a.category || '')}</span>
+                </div>
+                <p class="article-summary">${escapeHtml(a.summary)}</p>
+                ${highlights.length ? `
+                  <ul class="article-list">
+                    ${highlights.slice(0, 3).map(h => `<li>${escapeHtml(h)}</li>`).join('')}
+                  </ul>
+                ` : ''}
+                ${(pros.length || cons.length) ? `
+                  <div class="verdict-grid" style="margin-top:4px;gap:8px;grid-template-columns:1fr">
+                    ${pros.length ? `<div class="verdict-box good" style="padding:9px 11px"><h4 style="font-size:0.82rem;margin-bottom:3px">ข้อดี</h4><p style="font-size:0.8rem">${pros.map(escapeHtml).join(' · ')}</p></div>` : ''}
+                    ${cons.length ? `<div class="verdict-box note" style="padding:9px 11px"><h4 style="font-size:0.82rem;margin-bottom:3px">ข้อควรเช็ก</h4><p style="font-size:0.8rem">${cons.map(escapeHtml).join(' · ')}</p></div>` : ''}
+                  </div>
+                ` : ''}
+                ${a.disclaimer ? `<div class="article-note">${escapeHtml(a.disclaimer)}</div>` : ''}
+                <a class="btn ${btnClass}" style="margin-top:auto" href="${escapeHtml(a.product_url || '#')}" target="_blank" rel="noopener">เช็กราคา / ไปดูสินค้า ↗</a>
+              </div>
+            </article>
+          `;
+        }).join('');
+      } catch (err) {
+        status.textContent = `เกิดข้อผิดพลาด: ${err.message}`;
+      }
+    }
+
+    renderCategoryStrip();
+    applyHubFilters();
+  </script>
+</body>
+</html>
