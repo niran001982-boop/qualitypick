@@ -3,625 +3,1083 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QualityPick — เช็กราคา เทียบสเปก & วัสดุ Shopee & Lazada</title>
-  <meta name="description" content="เปรียบเทียบราคา คะแนนดาว ยอดขาย และวัสดุอุปกรณ์สินค้าจาก Shopee และ Lazada โหลดเร็ว ค้นหาแม่นยำ" />
+  <title>QualityPick — เช็กราคา เทียบสินค้า &amp; บทความสรุปรายวัน Shopee &amp; Lazada</title>
+  <meta name="description" content="เปรียบเทียบราคาสินค้า Shopee และ Lazada พร้อมบทความสรุปสินค้าอัตโนมัติรายวันจากฐานข้อมูล QualityPick" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f4f5f7;
+      --bg: #f3f5f8;
       --surface: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
-      --border: #e5e7eb;
+      --ink: #0f172a;
+      --text: #334155;
+      --muted: #64748b;
+      --line: #e2e8f0;
       --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-soft: #eff6ff;
       --shopee: #ee4d2d;
+      --shopee-dark: #d73211;
       --lazada: #0f146d;
-      --price: #dc2626;
-      --save: #047857;
-      --save-bg: #ecfdf5;
-      --star: #f59e0b;
+      --lazada-dark: #0a0e4f;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.09);
+      --radius: 14px;
     }
+
     * { box-sizing: border-box; }
-    body {
+    html, body {
       margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: hidden;
+      font-family: "Noto Sans Thai", system-ui, -apple-system, sans-serif;
       background: var(--bg);
-      color: var(--text);
-      font-family: 'Noto Sans Thai', system-ui, -apple-system, sans-serif;
-      font-size: 14px;
-      line-height: 1.5;
+      color: var(--ink);
+      line-height: 1.55;
+      scroll-behavior: smooth;
     }
-    .header {
+    body { padding-bottom: 84px; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    /* Header */
+    .topbar {
+      background: #0f172a;
+      color: rgba(255,255,255,0.86);
+      font-size: 0.77rem;
+      padding: 6px 0;
+    }
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
       position: sticky;
       top: 0;
       z-index: 40;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
     }
     .header-inner {
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      text-decoration: none;
-      color: var(--text);
-      font-size: 18px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    .logo-box {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      background: var(--primary);
-      color: #fff;
       display: grid;
-      place-items: center;
-      font-size: 15px;
-      font-weight: 700;
-    }
-    .search-form {
-      flex: 1;
-      display: flex;
-      border: 1px solid #d1d5db;
-      border-radius: 8px;
-      overflow: hidden;
-      background: #fff;
-    }
-    .search-form input {
-      flex: 1;
-      border: none;
-      outline: none;
-      padding: 9px 12px;
-      font-family: inherit;
-      font-size: 14px;
-      min-width: 0;
-    }
-    .search-form button {
-      border: none;
-      background: var(--primary);
-      color: #fff;
-      font-family: inherit;
-      font-weight: 600;
-      padding: 0 18px;
-      cursor: pointer;
-    }
-    .btn-outline {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .btn-compare-bar {
-      border: 1px solid var(--primary);
-      background: #eff6ff;
-      color: var(--primary);
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .container {
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 16px 16px 64px;
-    }
-    .bar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 14px;
-      display: flex;
+      grid-template-columns: auto 1fr auto;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
+      gap: 14px;
+      padding: 10px 0;
+      min-height: 66px;
     }
-    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
-    .tab {
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    .tab.active {
-      background: #eff6ff;
-      color: var(--primary);
-      border-color: #bfdbfe;
-    }
-    .counts {
+    .header-inner > * { min-width: 0; }
+    .brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 13px;
-      color: var(--muted);
-      flex-wrap: wrap;
+      cursor: pointer;
     }
-    .counts b { color: var(--text); }
-    select {
-      font-family: inherit;
-      font-size: 13px;
-      padding: 6px 10px;
-      border: 1px solid #d1d5db;
-      border-radius: 6px;
-      background: #fff;
-      color: var(--text);
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1d4ed8, #0f172a);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      flex-shrink: 0;
     }
+    .brand-text strong { display: block; font-size: 1.12rem; line-height: 1.15; }
+    .brand-text span { display: block; font-size: 0.72rem; color: var(--muted); }
 
-    .quick-tags {
+    .search-shell {
+      display: flex;
+      width: 100%;
+      min-width: 0;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+    .search-shell:focus-within { border-color: var(--primary); background: #fff; }
+    .search-shell input {
+      flex: 1;
+      width: 100%;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      padding: 10px 13px;
+      font-size: 0.92rem;
+      color: var(--ink);
+      outline: none;
+    }
+    .search-shell button {
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      padding: 0 18px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .search-shell button:hover { background: var(--primary-dark); }
+
+    .nav-tabs {
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
     }
-    .qtag {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: #374151;
-      border-radius: 999px;
-      padding: 4px 12px;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 500;
-      cursor: pointer;
-    }
-    .qtag:hover { border-color: var(--primary); color: var(--primary); }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 12px;
-    }
-    .card {
+    .nav-btn {
+      border: 1px solid var(--line);
       background: var(--surface);
-      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 13px;
       border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.15s;
+    }
+    .nav-btn:hover { background: #f1f5f9; }
+    .nav-btn.active {
+      background: var(--primary-soft);
+      border-color: #93c5fd;
+      color: var(--primary-dark);
+    }
+
+    /* Category Strip */
+    .cat-strip {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 0;
+    }
+    .cat-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .cat-scroll::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.15s;
+    }
+    .cat-pill:hover { border-color: #93c5fd; background: var(--primary-soft); }
+    .cat-pill.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+    /* Compact Hero */
+    .hero {
+      margin: 18px 0 16px;
+      background: linear-gradient(125deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-md);
+    }
+    .hero-copy { max-width: 650px; min-width: 0; }
+    .hero h1 { margin: 0 0 6px; font-size: clamp(1.25rem, 2.2vw, 1.65rem); line-height: 1.28; font-weight: 800; }
+    .hero p { margin: 0; color: rgba(255,255,255,0.88); font-size: 0.9rem; }
+    .hero-stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .stat-tile {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 12px;
+      padding: 10px 14px;
+      min-width: 112px;
+    }
+    .stat-tile strong { display: block; font-size: 1.15rem; line-height: 1.2; }
+    .stat-tile span { font-size: 0.74rem; color: rgba(255,255,255,0.84); }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 12px 0 14px;
+    }
+    .toolbar-left h2 { margin: 0; font-size: 1.08rem; font-weight: 800; }
+    .toolbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .select-ctrl {
+      padding: 8px 11px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--surface);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .muted { color: var(--muted); font-size: 0.84rem; }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+      gap: 14px;
+    }
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      min-width: 0;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
     }
-    .card:hover { border-color: #cbd5e1; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06); }
-    .card.selected { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.2); }
-    .img-box {
+    .product-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: #93c5fd;
+    }
+    .p-media {
       position: relative;
-      aspect-ratio: 1 / 1;
-      background: #fff;
-      border-bottom: 1px solid #f3f4f6;
-      padding: 8px;
+      height: 195px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .p-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .badge-platform {
+      position: absolute;
+      top: 9px;
+      left: 9px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .badge-shopee { background: var(--shopee); }
+    .badge-lazada { background: var(--lazada); }
+    .badge-discount {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: #dc2626;
+      color: #fff;
+    }
+    .p-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: 1;
+      min-width: 0;
+    }
+    .p-title {
+      margin: 0;
+      font-size: 0.89rem;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--ink);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 2.8em;
+      cursor: pointer;
+      overflow-wrap: anywhere;
+    }
+    .p-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .p-price { font-size: 1.16rem; font-weight: 800; color: var(--shopee); }
+    .p-orig { font-size: 0.76rem; color: var(--muted); text-decoration: line-through; }
+    .p-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .p-actions {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 7px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.81rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.15s;
+    }
+    .btn:hover { background: #f1f5f9; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-shopee { background: var(--shopee); border-color: var(--shopee); color: #fff; }
+    .btn-shopee:hover { background: var(--shopee-dark); }
+    .btn-lazada { background: var(--lazada); border-color: var(--lazada); color: #fff; }
+    .btn-lazada:hover { background: var(--lazada-dark); }
+    .btn-compare.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    /* Panel */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      margin-top: 16px;
+      overflow: hidden;
+    }
+
+    /* Articles Grid */
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .article-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+    .article-media {
+      position: relative;
+      height: 190px;
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .article-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .score-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #0f172a;
+      color: #fff;
+      font-size: 0.77rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 8px;
+    }
+    .score-badge span { color: #fde047; margin-right: 3px; }
+    .article-body {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      min-width: 0;
+    }
+    .article-headline { margin: 0; font-size: 1.01rem; font-weight: 800; line-height: 1.38; overflow-wrap: anywhere; }
+    .article-summary { margin: 0; font-size: 0.86rem; color: var(--text); }
+    .article-list { margin: 0; padding-left: 18px; font-size: 0.82rem; color: var(--text); }
+    .article-list li { margin-bottom: 3px; }
+    .verdict-box {
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.8rem;
+      border: 1px solid var(--line);
+    }
+    .verdict-good { background: #f0fdf4; border-color: #bbf7d0; }
+    .verdict-note { background: #fffbeb; border-color: #fde68a; }
+    .article-disclaimer {
+      font-size: 0.74rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    /* Compare Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 540px; font-size: 0.88rem; }
+    th, td { padding: 11px 13px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    td:first-child { width: 130px; font-weight: 700; background: #f8fafc; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.56);
+      z-index: 80;
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 16px;
     }
-    .img-box img { width: 100%; height: 100%; object-fit: contain; display: block; }
-    .store-tag {
+    .modal-card {
+      background: var(--surface);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.3);
+      padding: 20px;
+      position: relative;
+    }
+    .modal-close {
       position: absolute;
-      top: 8px;
-      left: 8px;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 4px;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .modal-img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #f8fafc;
+    }
+
+    /* Compare Dock */
+    .compare-dock {
+      position: fixed;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      background: #0f172a;
       color: #fff;
+      padding: 9px 14px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 28px rgba(15,23,42,0.28);
+      z-index: 60;
+      font-size: 0.84rem;
+      font-weight: 600;
+      max-width: calc(100vw - 24px);
+      white-space: nowrap;
     }
-    .store-tag.shopee { background: var(--shopee); }
-    .store-tag.lazada { background: var(--lazada); }
-    .disc-tag {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      font-size: 11px;
+    .compare-dock button {
+      border: none;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
       font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 4px;
-      background: #fee2e2;
-      color: #b91c1c;
+      cursor: pointer;
     }
-    .card-body { padding: 10px 12px 12px; display: flex; flex-direction: column; flex: 1; }
-    .title {
-      margin: 0 0 6px;
-      font-size: 13px;
-      font-weight: 500;
-      line-height: 1.4;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      min-height: 36px;
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1px dashed #cbd5e1;
+      border-radius: 14px;
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
     }
-    .price-row { display: flex; align-items: baseline; gap: 6px; margin-bottom: 4px; }
-    .price { font-size: 17px; font-weight: 700; color: var(--price); }
-    .orig { font-size: 12px; color: #9ca3af; text-decoration: line-through; }
-    .rating-row { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 6px; }
-    .stars { color: var(--star); font-weight: 700; }
-    .spec-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; min-height: 20px; }
-    .spec-chip { font-size: 10px; padding: 1px 6px; border-radius: 4px; background: #f3f4f6; color: #374151; border: 1px solid #e5e7eb; }
-    .actions { margin-top: auto; display: grid; grid-template-columns: 1fr auto; gap: 6px; margin-bottom: 6px; }
-    .btn-buy { text-decoration: none; text-align: center; font-size: 12px; font-weight: 600; padding: 7px 10px; border-radius: 6px; color: #fff; }
-    .btn-buy.shopee { background: var(--shopee); }
-    .btn-buy.lazada { background: var(--lazada); }
-    .btn-pick { border: 1px solid var(--border); background: #fff; color: #374151; border-radius: 6px; padding: 7px 8px; font-family: inherit; font-size: 11px; font-weight: 600; cursor: pointer; }
-    .btn-pick.active { background: #eff6ff; border-color: var(--primary); color: var(--primary); }
-    .review-link { font-size: 11px; color: var(--primary); text-decoration: none; text-align: center; }
-
-    .cmp-list { display: grid; gap: 10px; }
-    .cmp-row { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px; display: grid; grid-template-columns: 88px 1fr 280px; gap: 14px; align-items: center; }
-    .cmp-img { width: 88px; height: 88px; object-fit: contain; border: 1px solid #f3f4f6; border-radius: 8px; padding: 4px; }
-    .cmp-title { margin: 0 0 6px; font-size: 15px; font-weight: 600; }
-    .save-tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; background: var(--save-bg); color: var(--save); }
-    .cmp-offers { display: grid; gap: 6px; }
-    .offer { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 6px; background: #fafafa; }
-    .offer.best { background: var(--save-bg); border-color: #a7f3d0; }
-    .badge-inline { font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 4px; color: #fff; }
-    .badge-inline.shopee { background: var(--shopee); }
-    .badge-inline.lazada { background: var(--lazada); }
-    .offer-price { font-size: 15px; font-weight: 700; }
-    .offer.best .offer-price { color: var(--save); }
-
-    .load-more { text-align: center; margin-top: 22px; }
-    .btn-more { border: 1px solid var(--primary); background: #fff; color: var(--primary); font-family: inherit; font-size: 14px; font-weight: 600; padding: 10px 24px; border-radius: 8px; cursor: pointer; }
-    .btn-more:disabled { opacity: 0.5; }
-    .notice { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 36px 20px; text-align: center; color: var(--muted); }
-
-    .modal-bg { position: fixed; inset: 0; background: rgba(17, 24, 39, 0.55); display: none; place-items: center; z-index: 60; padding: 16px; }
-    .modal-bg.open { display: grid; }
-    .modal { width: 100%; max-width: 960px; max-height: 88vh; overflow: auto; background: #fff; border-radius: 12px; padding: 20px; }
-    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-    .modal-head h3 { margin: 0; font-size: 17px; }
-    table.spec-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    .spec-table th, .spec-table td { border: 1px solid var(--border); padding: 10px; text-align: left; vertical-align: top; }
-    .spec-table th { background: #f9fafb; width: 150px; font-weight: 600; }
-    .spec-table img { width: 84px; height: 84px; object-fit: contain; display: block; margin-bottom: 6px; }
-
-    @media (max-width: 1080px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-    @media (max-width: 820px) {
-      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .cmp-row { grid-template-columns: 76px 1fr; }
-      .cmp-offers { grid-column: 1 / -1; }
+    .load-more-wrap { text-align: center; margin: 20px 0 6px; }
+    .footer {
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      margin-top: 32px;
+      padding: 18px 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
     }
-    @media (max-width: 560px) {
-      .header-inner { flex-wrap: wrap; gap: 10px; }
-      .search-form { order: 3; width: 100%; flex-basis: 100%; }
-      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-      .card-body { padding: 8px; }
-      .price { font-size: 15px; }
+    .hidden { display: none !important; }
+
+    @media (max-width: 900px) {
+      .header-inner { grid-template-columns: 1fr; gap: 10px; }
+      .nav-tabs { width: 100%; }
+      .nav-btn { flex: 1 1 auto; text-align: center; }
+      .modal-grid { grid-template-columns: 1fr; }
+      .modal-img { height: 220px; }
+    }
+    @media (max-width: 520px) {
+      .hero { padding: 16px; }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .p-media { height: 155px; }
+      .p-actions { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <header class="header">
-    <div class="header-inner">
-      <a href="/" class="logo"><span class="logo-box">Q</span><span>QualityPick</span></a>
-      <form class="search-form" id="searchForm">
-        <input id="searchInput" type="search" placeholder="ค้นหา เช่น โทรศัพท์, หูฟัง, พัดลมพกพา, รองเท้า..." />
-        <button type="submit">ค้นหา</button>
-      </form>
-      <button class="btn-compare-bar" id="openCompareBtn" type="button">เทียบสเปก (<span id="pickedCnt">0</span>)</button>
-      <button class="btn-outline" id="refreshBtn" type="button">รีเฟรช</button>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="quick-tags">
-      <button class="qtag" type="button" data-q="">ทั้งหมด</button>
-      <button class="qtag" type="button" data-q="โทรศัพท์">โทรศัพท์</button>
-      <button class="qtag" type="button" data-q="หูฟัง">หูฟัง</button>
-      <button class="qtag" type="button" data-q="พัดลม">พัดลมพกพา</button>
-      <button class="qtag" type="button" data-q="รองเท้า">รองเท้า</button>
-      <button class="qtag" type="button" data-q="กระเป๋า">กระเป๋า</button>
-      <button class="qtag" type="button" data-q="ครีม">ครีม/สกินแคร์</button>
-    </div>
-
-    <div class="bar">
-      <div class="tabs">
-        <button class="tab active" data-view="all" type="button">สินค้าทั้งหมด</button>
-        <button class="tab" data-view="compare" type="button">คู่เทียบราคา (Auto-Match)</button>
-      </div>
-      <div class="counts">
-        <span>พบทั้งหมด: <b id="cntTotal">0</b> รายการ</span>
-        <select id="platformFilter" aria-label="กรองแพลตฟอร์ม">
-          <option value="all">ทุกแพลตฟอร์ม</option>
-          <option value="shopee">เฉพาะ Shopee</option>
-          <option value="lazada">เฉพาะ Lazada</option>
-        </select>
-        <select id="sortSelect" aria-label="เรียงลำดับ">
-          <option value="featured">แนะนำ</option>
-          <option value="sold_desc">ขายดีสุด</option>
-          <option value="price_asc">ราคาต่ำ → สูง</option>
-          <option value="price_desc">ราคาสูง → ต่ำ</option>
-          <option value="discount_desc">ส่วนลดสูงสุด</option>
-        </select>
-      </div>
-    </div>
-
-    <div id="content"><div class="notice">กำลังโหลดสินค้า...</div></div>
-
-    <div class="load-more" id="loadMoreWrap" style="display:none;">
-      <button class="btn-more" id="loadMoreBtn" type="button">โหลดสินค้าหน้าถัดไป</button>
-    </div>
-  </main>
-
-  <div class="modal-bg" id="compareModal">
-    <div class="modal">
-      <div class="modal-head">
-        <h3>ตารางเทียบราคา รีวิว และวัสดุอุปกรณ์</h3>
-        <div style="display:flex; gap:8px;">
-          <button class="btn-outline" id="clearPickedBtn" type="button">ล้างที่เลือก</button>
-          <button class="btn-outline" id="closeCompareBtn" type="button">ปิด</button>
-        </div>
-      </div>
-      <div id="compareTableWrap"></div>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>QualityPick · เชื่อมคลังสินค้าสดจาก Supabase (Shopee &amp; Lazada)</span>
+      <span id="sync-badge">พร้อมใช้งาน</span>
     </div>
   </div>
 
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand" onclick="showView('catalog')">
+        <div class="brand-mark">QP</div>
+        <div class="brand-text">
+          <strong>QualityPick</strong>
+          <span>เช็กราคา · เทียบคุ้ม · บทความรายวัน</span>
+        </div>
+      </div>
+
+      <div class="search-shell">
+        <input type="text" id="search-input" placeholder="ค้นหาสินค้า เช่น โทรศัพท์, ตู้เย็น, พัดลม, วิตามิน, ของใช้ในบ้าน..." onkeydown="if(event.key==='Enter') runSearch()" />
+        <button onclick="runSearch()">ค้นหา</button>
+      </div>
+
+      <nav class="nav-tabs">
+        <button class="nav-btn active" id="nav-catalog" onclick="showView('catalog')">สินค้าทั้งหมด</button>
+        <button class="nav-btn" id="nav-articles" onclick="showView('articles')">บทความรายวัน</button>
+        <button class="nav-btn" id="nav-compare" onclick="showView('compare')">เทียบ (<span id="compare-count">0</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="cat-strip" id="cat-strip">
+    <div class="container">
+      <div class="cat-scroll" id="cat-scroll"></div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- CATALOG VIEW (DEFAULT LIVE SUPABASE VIEW) -->
+    <section id="view-catalog">
+      <div class="hero">
+        <div class="hero-copy">
+          <h1>รวมสินค้า &amp; เช็กราคาจริงจากคลังข้อมูล QualityPick</h1>
+          <p>โหลดรายการสินค้าล่าสุดจากฐานข้อมูล Supabase อัตโนมัติ เปรียบเทียบสูงสุด 4 รายการ และอ่านบทความสรุปสินค้าวันละ 1 เรื่อง</p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-tile"><strong id="stat-total">-</strong><span>สินค้าที่พบตอนนี้</span></div>
+          <div class="stat-tile"><strong id="stat-articles">-</strong><span>บทความสรุปรายวัน</span></div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <h2 id="catalog-heading">รายการสินค้าทั้งหมด</h2>
+          <div class="muted" id="catalog-status">กำลังโหลดข้อมูลจาก Supabase...</div>
+        </div>
+        <div class="toolbar-controls">
+          <select class="select-ctrl" id="platform-select" onchange="loadCatalog(1)">
+            <option value="">ทั้งหมด (Shopee + Lazada)</option>
+            <option value="lazada">เฉพาะ Lazada</option>
+            <option value="shopee">เฉพาะ Shopee</option>
+          </select>
+          <select class="select-ctrl" id="sort-select" onchange="renderCatalogSort()">
+            <option value="default">เรียง: แนะนำ / ยอดนิยม</option>
+            <option value="price_asc">ราคา: ต่ำ → สูง</option>
+            <option value="price_desc">ราคา: สูง → ต่ำ</option>
+            <option value="rating_desc">คะแนนรีวิวสูงสุด</option>
+          </select>
+          <button class="btn" onclick="loadCatalog(1)">รีเฟรช</button>
+        </div>
+      </div>
+
+      <div class="product-grid" id="product-grid"></div>
+      <div class="load-more-wrap">
+        <button class="btn btn-primary hidden" id="btn-more" onclick="loadCatalog(currentPage + 1)">โหลดสินค้าเพิ่มเติม</button>
+      </div>
+    </section>
+
+    <!-- ARTICLES VIEW (DAILY GEMINI ARTICLES FROM SUPABASE) -->
+    <section id="view-articles" class="hidden">
+      <div class="panel">
+        <div class="toolbar" style="margin-top:0">
+          <div class="toolbar-left">
+            <h2>บทความสรุปสินค้ารายวัน</h2>
+            <div class="muted" id="articles-status">ระบบสร้างให้อัตโนมัติวันละ 1 บทความ เวลา 03:15 น. (คัดช่วงราคาไม่เกิน ฿50,000)</div>
+          </div>
+          <button class="btn" onclick="loadArticles(true)">รีเฟรชบทความ</button>
+        </div>
+        <div class="articles-grid" id="articles-grid"></div>
+      </div>
+    </section>
+
+    <!-- COMPARE VIEW -->
+    <section id="view-compare" class="hidden">
+      <div class="panel">
+        <div class="toolbar" style="margin-top:0">
+          <h2 style="margin:0">ตารางเปรียบเทียบสินค้าข้างกัน (สูงสุด 4 รายการ)</h2>
+          <button class="btn" onclick="clearCompare()">ล้างรายการทั้งหมด</button>
+        </div>
+        <div id="compare-content"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PRODUCT DETAIL MODAL -->
+  <div class="modal-backdrop hidden" id="detail-modal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal()" aria-label="ปิด">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- FLOATING COMPARE DOCK -->
+  <div class="compare-dock hidden" id="compare-dock">
+    <span>เลือกเทียบไว้ <strong id="dock-count">0</strong> / 4</span>
+    <button style="background:#1d4ed8;color:#fff" onclick="showView('compare')">ดูตารางเทียบ</button>
+    <button style="background:rgba(255,255,255,0.16);color:#fff" onclick="clearCompare()">ล้าง</button>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <strong>QualityPick</strong> · เชื่อมระบบอัตโนมัติ Vercel + Supabase (`/api/products`, `/api/articles`, `/api/sync`, `/api/generate-article`)<br />
+      * ราคาและส่วนลดดึงจากรายการสินค้าของแพลตฟอร์มจำหน่าย โปรดตรวจสอบราคาล่าสุดที่หน้าร้านก่อนสั่งซื้อ
+    </div>
+  </footer>
+
   <script>
-    const NO_IMG = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">' +
-      '<rect width="240" height="240" fill="#f3f4f6"/>' +
-      '<text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="14">ไม่มีรูปภาพ</text>' +
-      '</svg>'
-    );
-
-    const MATERIAL_RULES = [
-      { key: 'สแตนเลส', regex: /สแตนเลส|stainless|304|316/i },
-      { key: 'ซิลิโคน', regex: /ซิลิโคน|silicone/i },
-      { key: 'อลูมิเนียม/อัลลอย', regex: /อลูมิเนียม|อะลูมิเนียม|aluminum|alloy/i },
-      { key: 'ABS/พลาสติกแข็ง', regex: /\babs\b|โพลีคาร์บอเนต|polycarbonate|พลาสติก/i },
-      { key: 'ผ้าฝ้าย/คอตตอน', regex: /ผ้าฝ้าย|คอตตอน|cotton/i },
-      { key: 'หนัง/PU', regex: /หนังแท้|หนัง\s*pu|leather/i },
-      { key: 'ไม้/ไม้ไผ่', regex: /ไม้สัก|ไม้ไผ่|wood|bamboo/i },
-      { key: 'แก้ว/เซรามิก', regex: /แก้ว|เซรามิก|ceramic|glass/i }
+    const CATEGORIES = [
+      { key: 'all', label: 'ทั้งหมด', query: '' },
+      { key: 'mobile', label: 'มือถือ & แกดเจ็ต', query: 'โทรศัพท์' },
+      { key: 'appliance', label: 'เครื่องใช้ไฟฟ้าในบ้าน', query: 'เครื่องใช้ไฟฟ้า' },
+      { key: 'health', label: 'สุขภาพ & วิตามิน', query: 'วิตามิน' },
+      { key: 'home', label: 'ของใช้ในบ้าน', query: 'ของใช้ในบ้าน' },
+      { key: 'fashion', label: 'แฟชั่น & เครื่องประดับ', query: 'แฟชั่น' },
+      { key: 'beauty', label: 'ความงาม & ของใช้ส่วนตัว', query: 'ความงาม' }
     ];
 
-    const FEATURE_RULES = [
-      { key: 'กันน้ำ', regex: /กันน้ำ|ipx\d|ip6\d|waterproof/i },
-      { key: 'Bluetooth', regex: /bluetooth|บลูทูธ|\bbt\s*5/i },
-      { key: 'Type-C/ชาร์จเร็ว', regex: /type-?c|usb-?c|\bpd\b|fast charge|ชาร์จเร็ว/i },
-      { key: 'รับประกัน', regex: /รับประกัน|ประกันศูนย์|warranty/i },
-      { key: 'ตัดเสียง ANC', regex: /\banc\b|ตัดเสียงรบกวน/i },
-      { key: 'ไร้สาย', regex: /ไร้สาย|wireless/i }
-    ];
+    let activeCat = 'all';
+    let currentPage = 1;
+    let totalItems = 0;
+    let allLoaded = [];
+    let articlesLoaded = false;
+    let compareMap = new Map();
 
-    const state = {
-      items: [],
-      matches: [],
-      picked: new Map(),
-      total: 0,
-      offset: 0,
-      limit: 40,
-      hasMore: false,
-      loading: false,
-      view: 'all',
-      platform: 'all',
-      sort: 'featured',
-      query: ''
-    };
-
-    const $ = (id) => document.getElementById(id);
-    const fmt = (n) => '฿' + Number(n || 0).toLocaleString('th-TH', { maximumFractionDigits: 0 });
-    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-
-    function extractSpecs(p) {
-      const text = `${p.title || ''} ${p.description || ''}`;
-      const materials = MATERIAL_RULES.filter((r) => r.regex.test(text)).map((r) => r.key);
-      const features = FEATURE_RULES.filter((r) => r.regex.test(text)).map((r) => r.key);
-      const cap = text.match(/(\d+(?:\.\d+)?\s*(?:ml|มล\.?|ลิตร|l|mah|gb|tb|w|วัตต์|นิ้ว|ซม\.?|cm))/i);
-      return { materials, features, size: cap ? cap[1].replace(/\s+/g, '') : '' };
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
-    function tokenize(t) {
-      const stop = new Set(['ของแท้', 'ส่งฟรี', 'พร้อมส่ง', 'ลดราคา', 'แท้', 'ใหม่', 'ล่าสุด', 'สำหรับ', 'รุ่น', 'สี', 'ขนาด', 'ชิ้น', 'แพ็ค']);
-      return String(t || '').toLowerCase().replace(/[^\u0E00-\u0E7Fa-z0-9\s]/g, ' ').split(/\s+/).filter((w) => w.length >= 2 && !stop.has(w));
+    function itemKey(p) {
+      return `${p.platform || 'item'}:${p.id || p.title}`;
     }
 
-    function computeMatches(items) {
-      const shp = items.filter((p) => p.platform === 'shopee');
-      const lzd = items.filter((p) => p.platform === 'lazada');
-      const lzdIdx = lzd.map((item) => ({ item, set: new Set(tokenize(item.title)) }));
-      const used = new Set();
-      const pairs = [];
-      for (const s of shp) {
-        const st = tokenize(s.title);
-        let best = null, bestScore = 0;
-        for (const e of lzdIdx) {
-          if (used.has(e.item.id)) continue;
-          let hit = 0;
-          for (const w of st) if (e.set.has(w)) hit++;
-          if (hit < 2) continue;
-          const score = hit / Math.max(st.length, e.set.size);
-          if (score > bestScore && score >= 0.28) { bestScore = score; best = e.item; }
-        }
-        if (best) {
-          used.add(best.id);
-          pairs.push({
-            title: s.title.length >= best.title.length ? s.title : best.title,
-            image: s.image || best.image || NO_IMG,
-            shopee: s,
-            lazada: best,
-            cheapest: s.price <= best.price ? 'shopee' : 'lazada',
-            diff: Math.abs(s.price - best.price)
-          });
-        }
+    function formatPrice(v) {
+      const n = Number(v);
+      return Number.isFinite(n) && n > 0 ? `฿${n.toLocaleString('th-TH', { maximumFractionDigits: 0 })}` : 'เช็กราคาล่าสุด';
+    }
+
+    function formatThaiDate(iso) {
+      if (!iso) return '';
+      try {
+        return new Date(iso).toLocaleDateString('th-TH', { year: 'numeric', month: 'short', day: 'numeric' });
+      } catch (e) {
+        return '';
       }
-      return pairs.sort((a, b) => b.diff - a.diff);
     }
 
-    function renderCompareModal() {
-      const items = [...state.picked.values()];
-      if (!items.length) {
-        $('compareTableWrap').innerHTML = `<div class="notice">กดปุ่ม <b>"เลือกเทียบ"</b> บนการ์ดสินค้าอย่างน้อย 2 ชิ้น เพื่อเทียบราคา รีวิว และวัสดุอุปกรณ์ครับ</div>`;
-        return;
-      }
-      const cols = items.map((p) => ({ p, specs: extractSpecs(p) }));
-      const minPrice = Math.min(...cols.map((c) => c.p.price));
-      $('compareTableWrap').innerHTML = `
-        <table class="spec-table">
-          <thead><tr><th>หัวข้อเทียบ</th>${cols.map(({ p }) => `<td><img src="${esc(p.image || NO_IMG)}" onerror="this.src='${NO_IMG}'" /><span class="badge-inline ${p.platform}">${p.platform === 'shopee' ? 'Shopee' : 'Lazada'}</span><div style="margin-top:4px;font-weight:600;">${esc(p.title)}</div></td>`).join('')}</tr></thead>
-          <tbody>
-            <tr><th>ราคาปัจจุบัน</th>${cols.map(({ p }) => `<td style="font-size:17px;font-weight:700;color:${p.price === minPrice ? '#047857' : '#111827'};">${fmt(p.price)} ${p.price === minPrice && cols.length > 1 ? '<br><small>ถูกที่สุด</small>' : ''}</td>`).join('')}</tr>
-            <tr><th>ดาว & ยอดขาย</th>${cols.map(({ p }) => `<td>${p.rating > 0 ? `★ ${p.rating.toFixed(1)} / 5` : 'ดูคะแนนดาวจริงที่หน้าร้าน'}<br>${p.sold > 0 ? `ขายแล้ว ${p.sold.toLocaleString('th-TH')} ชิ้น` : ''}</td>`).join('')}</tr>
-            <tr><th>วัสดุที่ระบุ</th>${cols.map(({ specs }) => `<td>${specs.materials.length ? specs.materials.join(', ') : 'ไม่ได้ระบุในข้อมูล'}</td>`).join('')}</tr>
-            <tr><th>ขนาด/ความจุ/กำลังไฟ</th>${cols.map(({ specs }) => `<td>${specs.size || 'ไม่ได้ระบุ'}</td>`).join('')}</tr>
-            <tr><th>จุดเด่น & อุปกรณ์</th>${cols.map(({ specs }) => `<td>${specs.features.length ? specs.features.join(', ') : 'ดูรายละเอียดเต็มที่หน้าร้าน'}</td>`).join('')}</tr>
-            <tr><th>รีวิวผู้ซื้อจริง</th>${cols.map(({ p }) => `<td><a class="btn-buy ${p.platform}" style="display:inline-block;" href="${esc(p.url)}" target="_blank" rel="noopener sponsored">ไปที่ร้าน & อ่านรีวิว</a></td>`).join('')}</tr>
-          </tbody>
-        </table>`;
+    function renderCategories() {
+      document.getElementById('cat-scroll').innerHTML = CATEGORIES.map(c =>
+        `<button class="cat-pill ${activeCat === c.key ? 'active' : ''}" onclick="selectCategory('${c.key}')">${c.label}</button>`
+      ).join('');
     }
 
-    function togglePick(uid) {
-      const item = state.items.find((p) => `${p.platform}:${p.id}` === uid);
-      if (!item) return;
-      if (state.picked.has(uid)) state.picked.delete(uid);
-      else if (state.picked.size < 4) state.picked.set(uid, item);
-      else alert('เลือกเทียบพร้อมกันได้สูงสุด 4 ชิ้นครับ');
-      render();
+    function selectCategory(key) {
+      activeCat = key;
+      const cat = CATEGORIES.find(c => c.key === key);
+      document.getElementById('search-input').value = cat ? cat.query : '';
+      renderCategories();
+      showView('catalog');
+      loadCatalog(1);
     }
 
-    function render() {
-      $('cntTotal').textContent = state.total.toLocaleString('th-TH');
-      $('pickedCnt').textContent = state.picked.size;
-
-      if (state.view === 'compare') {
-        $('loadMoreWrap').style.display = 'none';
-        if (!state.matches.length) {
-          $('content').innerHTML = `<div class="notice">ยังไม่พบคู่สินค้าชื่อตรงกันในชุดที่โหลดมา ลองกดปุ่ม <b>"เลือกเทียบ"</b> บนการ์ดสินค้าเพื่อเทียบสเปกเองได้เลยครับ</div>`;
-          return;
-        }
-        $('content').innerHTML = `<div class="cmp-list">${state.matches.map((m) => `
-          <article class="cmp-row">
-            <img class="cmp-img" src="${esc(m.image)}" onerror="this.src='${NO_IMG}'" />
-            <div><h3 class="cmp-title">${esc(m.title)}</h3><span class="save-tag">${m.diff > 0 ? `ประหยัด ${fmt(m.diff)} ที่ ${m.cheapest === 'shopee' ? 'Shopee' : 'Lazada'}` : 'ราคาเท่ากัน'}</span></div>
-            <div class="cmp-offers">
-              <div class="offer ${m.cheapest === 'shopee' ? 'best' : ''}"><div><span class="badge-inline shopee">Shopee</span> <span class="offer-price">${fmt(m.shopee.price)}</span></div><a class="btn-buy shopee" href="${esc(m.shopee.url)}" target="_blank" rel="noopener sponsored">ซื้อ/รีวิว</a></div>
-              <div class="offer ${m.cheapest === 'lazada' ? 'best' : ''}"><div><span class="badge-inline lazada">Lazada</span> <span class="offer-price">${fmt(m.lazada.price)}</span></div><a class="btn-buy lazada" href="${esc(m.lazada.url)}" target="_blank" rel="noopener sponsored">ซื้อ/รีวิว</a></div>
-            </div>
-          </article>`).join('')}</div>`;
-        return;
-      }
-
-      if (!state.items.length) {
-        $('content').innerHTML = `<div class="notice">ไม่พบรายการสินค้า ลองเปลี่ยนคำค้นหา หรือรัน <code>/api/sync</code> เพื่อดึงสินค้าเข้า Supabase ครับ</div>`;
-      } else {
-        $('content').innerHTML = `<div class="grid">${state.items.map((p) => {
-          const uid = `${p.platform}:${p.id}`;
-          const picked = state.picked.has(uid);
-          const specs = extractSpecs(p);
-          const tags = [...specs.materials, ...specs.features].slice(0, 3);
-          return `
-            <article class="card ${picked ? 'selected' : ''}">
-              <div class="img-box">
-                <img src="${esc(p.image || NO_IMG)}" alt="${esc(p.title)}" loading="lazy" onerror="this.src='${NO_IMG}'" />
-                <span class="store-tag ${p.platform}">${p.platform === 'shopee' ? 'Shopee' : 'Lazada'}</span>
-                ${p.discount > 0 ? `<span class="disc-tag">-${p.discount}%</span>` : ''}
-              </div>
-              <div class="card-body">
-                <h3 class="title">${esc(p.title)}</h3>
-                <div class="price-row"><span class="price">${fmt(p.price)}</span>${p.originalPrice > p.price ? `<span class="orig">${fmt(p.originalPrice)}</span>` : ''}</div>
-                <div class="rating-row">${p.rating > 0 ? `<span class="stars">★ ${p.rating.toFixed(1)}</span>` : '<span>ดูดาวที่หน้าร้าน</span>'}${p.sold > 0 ? `<span>ขาย ${p.sold.toLocaleString('th-TH')}</span>` : ''}</div>
-                <div class="spec-chips">${tags.map((t) => `<span class="spec-chip">${esc(t)}</span>`).join('')}</div>
-                <div class="actions">
-                  <a class="btn-buy ${p.platform}" href="${esc(p.url)}" target="_blank" rel="noopener sponsored">ดูสินค้า</a>
-                  <button class="btn-pick ${picked ? 'active' : ''}" type="button" onclick="togglePick('${esc(uid)}')">${picked ? 'เลือกแล้ว' : 'เลือกเทียบ'}</button>
-                </div>
-                <a class="review-link" href="${esc(p.url)}" target="_blank" rel="noopener sponsored">อ่านรีวิวผู้ซื้อจริง ↗</a>
-              </div>
-            </article>`;
-        }).join('')}</div>`;
-      }
-
-      $('loadMoreWrap').style.display = state.hasMore ? 'flex' : 'none';
-      $('loadMoreBtn').disabled = state.loading;
-      $('loadMoreBtn').textContent = state.loading ? 'กำลังโหลด...' : `โหลดสินค้าหน้าถัดไป (เหลือ ${(state.total - state.items.length).toLocaleString('th-TH')} รายการ)`;
+    function runSearch() {
+      activeCat = document.getElementById('search-input').value.trim() ? '' : 'all';
+      renderCategories();
+      showView('catalog');
+      loadCatalog(1);
     }
 
-    async function loadProducts(reset = true) {
-      if (reset) {
-        state.offset = 0;
-        state.items = [];
-        $('content').innerHTML = `<div class="notice">กำลังค้นหาสินค้า...</div>`;
-      }
-      state.loading = true;
-      if (!reset) render();
-
-      const params = new URLSearchParams({
-        limit: String(state.limit),
-        offset: String(state.offset),
-        platform: state.platform,
-        sort: state.sort
+    function showView(view) {
+      ['catalog', 'articles', 'compare'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view);
+        document.getElementById(`nav-${v}`).classList.toggle('active', v === view);
       });
-      if (state.query) params.set('q', state.query);
+      document.getElementById('cat-strip').classList.toggle('hidden', view !== 'catalog');
+      if (view === 'articles' && !articlesLoaded) loadArticles(false);
+      if (view === 'compare') renderCompare();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function loadCatalog(page = 1) {
+      currentPage = page;
+      const q = document.getElementById('search-input').value.trim();
+      const platform = document.getElementById('platform-select').value;
+      const statusEl = document.getElementById('catalog-status');
+      const headingEl = document.getElementById('catalog-heading');
+      const moreBtn = document.getElementById('btn-more');
+      const grid = document.getElementById('product-grid');
+
+      headingEl.textContent = q ? `ผลการค้นหา: "${q}"` : 'รายการสินค้าทั้งหมด';
+      statusEl.textContent = 'กำลังโหลดข้อมูลจาก Supabase...';
+      if (page === 1) {
+        allLoaded = [];
+        grid.innerHTML = '';
+      }
 
       try {
-        const res = await fetch(`/api/products?${params.toString()}`).then((r) => r.json());
-        if (res.ok) {
-          state.items = reset ? (res.products || []) : [...state.items, ...(res.products || [])];
-          state.total = res.total || state.items.length;
-          state.offset += (res.products || []).length;
-          state.hasMore = Boolean(res.hasMore);
-          state.matches = computeMatches(state.items);
-        } else {
-          $('content').innerHTML = `<div class="notice">${esc(res.message || 'โหลดข้อมูลไม่สำเร็จ')}</div>`;
-          state.loading = false;
-          return;
+        const params = new URLSearchParams({ page: String(page), limit: '24' });
+        if (q) params.set('q', q);
+        if (platform) params.set('platform', platform);
+
+        const res = await fetch(`/api/products?${params.toString()}`);
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || data.message || `HTTP ${res.status}`);
         }
-      } catch {
-        $('content').innerHTML = `<div class="notice">เชื่อมต่อ /api/products ไม่สำเร็จ</div>`;
-        state.loading = false;
+
+        const items = Array.isArray(data.products) ? data.products : [];
+        totalItems = Number(data.total ?? items.length);
+        allLoaded = page === 1 ? items : allLoaded.concat(items);
+
+        document.getElementById('stat-total').textContent = totalItems.toLocaleString('th-TH');
+        statusEl.textContent = `พบทั้งหมด ${totalItems.toLocaleString('th-TH')} รายการ (แสดงแล้ว ${allLoaded.length} รายการ)`;
+        moreBtn.classList.toggle('hidden', items.length < 24);
+        renderCatalogSort();
+      } catch (err) {
+        statusEl.textContent = `โหลดสินค้าไม่สำเร็จ: ${err.message}`;
+        grid.innerHTML = `<div class="empty-state">ไม่สามารถดึงข้อมูลจาก <code>/api/products</code> ได้ชั่วคราว ลองกดปุ่ม <strong>รีเฟรช</strong> อีกครั้งครับ</div>`;
+        moreBtn.classList.add('hidden');
+      }
+    }
+
+    function renderCatalogSort() {
+      const sort = document.getElementById('sort-select').value;
+      const list = [...allLoaded];
+      if (sort === 'price_asc') list.sort((a, b) => (Number(a.price) || 9e9) - (Number(b.price) || 9e9));
+      else if (sort === 'price_desc') list.sort((a, b) => (Number(b.price) || 0) - (Number(a.price) || 0));
+      else if (sort === 'rating_desc') list.sort((a, b) => (Number(b.rating) || 0) - (Number(a.rating) || 0));
+
+      const grid = document.getElementById('product-grid');
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty-state">ไม่พบสินค้าที่ตรงกับคำค้นหา — ลองเปลี่ยนคำค้น หรือเลือกแพลตฟอร์ม <strong>ทั้งหมด</strong> ครับ</div>`;
         return;
       }
 
-      state.loading = false;
-      render();
+      grid.innerHTML = list.map((p) => {
+        const key = itemKey(p);
+        const isSelected = compareMap.has(key);
+        const plat = String(p.platform || '').toLowerCase();
+        const badgeCls = plat === 'shopee' ? 'badge-shopee' : 'badge-lazada';
+        const btnCls = plat === 'shopee' ? 'btn-shopee' : 'btn-lazada';
+        const disc = Number(p.discount || 0);
+        const orig = Number(p.original_price || 0);
+        const price = Number(p.price || 0);
+        const rating = Number(p.rating || 0);
+        const sold = Number(p.sold || 0);
+        const encodedKey = encodeURIComponent(key);
+
+        return `
+          <article class="product-card">
+            <div class="p-media" onclick="openDetail('${encodedKey}')">
+              <span class="badge-platform ${badgeCls}">${escapeHtml((plat || 'deal').toUpperCase())}</span>
+              ${disc > 0 ? `<span class="badge-discount">-${Math.round(disc)}%</span>` : ''}
+              <img src="${escapeHtml(p.image || '')}" alt="${escapeHtml(p.title || '')}" loading="lazy" onerror="this.style.opacity='0.15'" />
+            </div>
+            <div class="p-body">
+              <h3 class="p-title" onclick="openDetail('${encodedKey}')">${escapeHtml(p.title || 'สินค้า')}</h3>
+              <div class="p-price-row">
+                <span class="p-price">${formatPrice(price)}</span>
+                ${orig > price ? `<span class="p-orig">${formatPrice(orig)}</span>` : ''}
+              </div>
+              <div class="p-meta">
+                <span>${rating > 0 ? `★ ${rating.toFixed(1)}` : escapeHtml(p.category || 'สินค้าทั่วไป')}</span>
+                <span>${sold > 0 ? `ขายแล้ว ${sold.toLocaleString('th-TH')}` : ''}</span>
+              </div>
+              <div class="p-actions">
+                <a class="btn ${btnCls}" href="${escapeHtml(p.url || '#')}" target="_blank" rel="noopener">ไปดูสินค้า ↗</a>
+                <button class="btn btn-compare ${isSelected ? 'selected' : ''}" onclick="toggleCompare('${encodedKey}')">
+                  ${isSelected ? '✓ เทียบแล้ว' : '+ เทียบ'}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
     }
 
-    $('searchForm').addEventListener('submit', (e) => { e.preventDefault(); state.query = $('searchInput').value.trim(); loadProducts(true); });
-    $('refreshBtn').addEventListener('click', () => loadProducts(true));
-    $('loadMoreBtn').addEventListener('click', () => loadProducts(false));
-    $('platformFilter').addEventListener('change', (e) => { state.platform = e.target.value; loadProducts(true); });
-    $('sortSelect').addEventListener('change', (e) => { state.sort = e.target.value; loadProducts(true); });
-    $('openCompareBtn').addEventListener('click', () => { renderCompareModal(); $('compareModal').classList.add('open'); });
-    $('closeCompareBtn').addEventListener('click', () => $('compareModal').classList.remove('open'));
-    $('clearPickedBtn').addEventListener('click', () => { state.picked.clear(); renderCompareModal(); render(); });
-    document.querySelectorAll('.qtag').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.query = btn.dataset.q;
-        $('searchInput').value = state.query;
-        loadProducts(true);
-      });
-    });
-    document.querySelectorAll('.tab').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.view = btn.dataset.view;
-        document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('active', b === btn));
-        render();
-      });
-    });
+    function openDetail(encodedKey) {
+      const key = decodeURIComponent(encodedKey);
+      const p = allLoaded.find(x => itemKey(x) === key) || compareMap.get(key);
+      if (!p) return;
+      const plat = String(p.platform || '').toLowerCase();
+      const btnCls = plat === 'shopee' ? 'btn-shopee' : 'btn-lazada';
+      const orig = Number(p.original_price || 0);
+      const price = Number(p.price || 0);
+      const desc = String(p.description || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 
-    loadProducts(true);
+      document.getElementById('modal-body').innerHTML = `
+        <div class="modal-grid">
+          <img class="modal-img" src="${escapeHtml(p.image || '')}" alt="${escapeHtml(p.title || '')}" onerror="this.style.opacity='0.2'" />
+          <div>
+            <span class="cat-pill" style="padding:3px 10px;font-size:0.74rem;display:inline-block;margin-bottom:8px">${escapeHtml((plat || 'DEAL').toUpperCase())} · ${escapeHtml(p.category || 'ทั่วไป')}</span>
+            <h2 style="margin:0 0 8px;font-size:1.18rem;line-height:1.35">${escapeHtml(p.title || '')}</h2>
+            <div class="p-price-row" style="margin-bottom:10px">
+              <span class="p-price" style="font-size:1.5rem">${formatPrice(price)}</span>
+              ${orig > price ? `<span class="p-orig" style="font-size:0.95rem">${formatPrice(orig)}</span>` : ''}
+            </div>
+            <div class="muted" style="margin-bottom:10px">
+              ${p.shop_name ? `ร้าน: <strong>${escapeHtml(p.shop_name)}</strong> · ` : ''}
+              ${Number(p.rating) > 0 ? `คะแนน ★ ${Number(p.rating).toFixed(1)} · ` : ''}
+              ${Number(p.sold) > 0 ? `ขายแล้ว ${Number(p.sold).toLocaleString('th-TH')} ชิ้น` : ''}
+            </div>
+            <p style="font-size:0.88rem;color:#334155;margin:0 0 14px">${escapeHtml(desc || 'กดปุ่มด้านล่างเพื่อดูรายละเอียดสเปกและโปรโมชันล่าสุดจากหน้าร้านโดยตรง')}</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <a class="btn ${btnCls}" href="${escapeHtml(p.url || '#')}" target="_blank" rel="noopener">เช็กราคาล่าสุด / สั่งซื้อ ↗</a>
+              <button class="btn" onclick="toggleCompare('${encodeURIComponent(key)}'); openDetail('${encodeURIComponent(key)}')">
+                ${compareMap.has(key) ? '✓ อยู่ในตารางเทียบแล้ว' : '+ เพิ่มเข้าตารางเทียบ'}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById('detail-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('detail-modal').classList.add('hidden');
+    }
+
+    function toggleCompare(encodedKey) {
+      const key = decodeURIComponent(encodedKey);
+      if (compareMap.has(key)) {
+        compareMap.delete(key);
+      } else {
+        if (compareMap.size >= 4) {
+          alert('เลือกเทียบได้สูงสุด 4 รายการครับ');
+          return;
+        }
+        const p = allLoaded.find(x => itemKey(x) === key);
+        if (p) compareMap.set(key, p);
+      }
+      const n = compareMap.size;
+      document.getElementById('compare-count').textContent = n;
+      document.getElementById('dock-count').textContent = n;
+      document.getElementById('compare-dock').classList.toggle('hidden', n === 0);
+      renderCatalogSort();
+    }
+
+    function clearCompare() {
+      compareMap.clear();
+      document.getElementById('compare-count').textContent = '0';
+      document.getElementById('dock-count').textContent = '0';
+      document.getElementById('compare-dock').classList.add('hidden');
+      renderCompare();
+      renderCatalogSort();
+    }
+
+    function renderCompare() {
+      const box = document.getElementById('compare-content');
+      const items = Array.from(compareMap.values());
+      if (!items.length) {
+        box.innerHTML = `<p class="muted">ยังไม่ได้เลือกสินค้า — กดปุ่ม <strong>"+ เทียบ"</strong> บนการ์ดสินค้าเพื่อเทียบข้างกันได้สูงสุด 4 รายการครับ</p>`;
+        return;
+      }
+      box.innerHTML = `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>หัวข้อ</th>
+                ${items.map(p => `<th>${escapeHtml(String(p.title || '').slice(0, 60))}</th>`).join('')}
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>รูปสินค้า</td>
+                ${items.map(p => `<td><img src="${escapeHtml(p.image || '')}" style="width:90px;height:90px;object-fit:cover;border-radius:8px;border:1px solid #e2e8f0" /></td>`).join('')}
+              </tr>
+              <tr>
+                <td>แพลตฟอร์ม</td>
+                ${items.map(p => `<td>${escapeHtml(String(p.platform || '').toUpperCase())}</td>`).join('')}
+              </tr>
+              <tr>
+                <td>ราคา</td>
+                ${items.map(p => `<td><strong style="color:#ee4d2d">${formatPrice(p.price)}</strong></td>`).join('')}
+              </tr>
+              <tr>
+                <td>ส่วนลด</td>
+                ${items.map(p => `<td>${Number(p.discount) > 0 ? `-${Math.round(p.discount)}%` : '-'}</td>`).join('')}
+              </tr>
+              <tr>
+                <td>คะแนน / ยอดขาย</td>
+                ${items.map(p => `<td>${Number(p.rating) > 0 ? `★ ${Number(p.rating).toFixed(1)}` : '-'} ${Number(p.sold) > 0 ? `(${Number(p.sold).toLocaleString('th-TH')} ชิ้น)` : ''}</td>`).join('')}
+              </tr>
+              <tr>
+                <td>ร้านค้า</td>
+                ${items.map(p => `<td>${escapeHtml(p.shop_name || '-')}</td>`).join('')}
+              </tr>
+              <tr>
+                <td>ลิงก์สั่งซื้อ</td>
+                ${items.map(p => `<td><a class="btn ${p.platform === 'shopee' ? 'btn-shopee' : 'btn-lazada'}" href="${escapeHtml(p.url || '#')}" target="_blank" rel="noopener">ไปดูสินค้า ↗</a></td>`).join('')}
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    async function loadArticles(force = false) {
+      const status = document.getElementById('articles-status');
+      const grid = document.getElementById('articles-grid');
+      if (articlesLoaded && !force) return;
+      status.textContent = 'กำลังโหลดบทความจาก Supabase...';
+      grid.innerHTML = '';
+      try {
+        const res = await fetch('/api/articles?limit=30');
+        const text = await res.text();
+        let data;
+        try { data = JSON.parse(text); } catch { throw new Error('ยังไม่ได้วางไฟล์ api/articles.js ที่โฟลเดอร์ api/ ชั้นนอก'); }
+        if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
+
+        const list = Array.isArray(data.articles) ? data.articles : [];
+        articlesLoaded = true;
+        document.getElementById('stat-articles').textContent = list.length.toLocaleString('th-TH');
+        if (!list.length) {
+          status.textContent = 'ยังไม่มีบทความในช่วงราคาที่กำหนด';
+          grid.innerHTML = `<div class="empty-state">ระบบจะสร้างบทความใหม่อัตโนมัติวันละ 1 เรื่อง เวลา 03:15 น. ครับ</div>`;
+          return;
+        }
+        status.textContent = `แสดง ${list.length} บทความล่าสุด`;
+        grid.innerHTML = list.map(a => {
+          const plat = String(a.product_platform || '').toLowerCase();
+          const btnCls = plat === 'shopee' ? 'btn-shopee' : 'btn-lazada';
+          const score = Number(a.score || 0);
+          const highlights = Array.isArray(a.highlights) ? a.highlights : [];
+          const pros = Array.isArray(a.pros) ? a.pros : [];
+          const cons = Array.isArray(a.cons) ? a.cons : [];
+          return `
+            <article class="article-card">
+              <div class="article-media">
+                ${score ? `<span class="score-badge"><span>★</span>${score.toFixed(1)}/10</span>` : ''}
+                ${a.product_image ? `<img src="${escapeHtml(a.product_image)}" alt="${escapeHtml(a.product_title)}" loading="lazy" onerror="this.style.opacity='0.2'" />` : ''}
+              </div>
+              <div class="article-body">
+                <div class="p-meta">
+                  <span class="cat-pill" style="padding:2px 8px;font-size:0.72rem">${escapeHtml((plat || 'DEAL').toUpperCase())}</span>
+                  <span>${escapeHtml(formatThaiDate(a.created_at))}</span>
+                </div>
+                <h3 class="article-headline">${escapeHtml(a.headline)}</h3>
+                <div class="p-price-row">
+                  <span class="p-price">${formatPrice(a.product_price)}</span>
+                  <span class="muted">${escapeHtml(a.category || '')}</span>
+                </div>
+                <p class="article-summary">${escapeHtml(a.summary)}</p>
+                ${highlights.length ? `<ul class="article-list">${highlights.slice(0, 3).map(h => `<li>${escapeHtml(h)}</li>`).join('')}</ul>` : ''}
+                ${pros.length ? `<div class="verdict-box verdict-good"><strong>ข้อดี:</strong> ${pros.map(escapeHtml).join(' · ')}</div>` : ''}
+                ${cons.length ? `<div class="verdict-box verdict-note"><strong>ข้อควรเช็ก:</strong> ${cons.map(escapeHtml).join(' · ')}</div>` : ''}
+                ${a.disclaimer ? `<div class="article-disclaimer">${escapeHtml(a.disclaimer)}</div>` : ''}
+                <a class="btn ${btnCls}" style="margin-top:auto" href="${escapeHtml(a.product_url || '#')}" target="_blank" rel="noopener">เช็กราคา / ไปดูสินค้า ↗</a>
+              </div>
+            </article>
+          `;
+        }).join('');
+      } catch (err) {
+        status.textContent = `ยังไม่สามารถโหลดบทความได้: ${err.message}`;
+        grid.innerHTML = `<div class="empty-state">${escapeHtml(err.message)}<br/><span style="font-size:0.8rem">เมื่อวาง <code>api/articles.js</code> ในโฟลเดอร์ <code>api/</code> ชั้นนอกแล้วกดรีเฟรช บทความจะขึ้นทันทีครับ</span></div>`;
+      }
+    }
+
+    // Boot live data right on load
+    renderCategories();
+    loadCatalog(1);
+    loadArticles(false);
   </script>
 </body>
 </html>
