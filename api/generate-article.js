@@ -181,9 +181,10 @@ ${JSON.stringify(productContext, null, 2)}
 }
 - score ให้เป็นตัวเลขระหว่าง 6.5 ถึง 9.5 ตามความคุ้มค่าเบื้องต้นจากข้อมูลที่มี`;
 
-    const geminiEndpoint = `[https://generativelanguage.googleapis.com/v1beta/models/$](https://generativelanguage.googleapis.com/v1beta/models/$){encodeURIComponent(
-      model
-    )}:generateContent`;
+    const geminiEndpoint =
+      '[https://generativelanguage.googleapis.com/v1beta/models/](https://generativelanguage.googleapis.com/v1beta/models/)' +
+      encodeURIComponent(model) +
+      ':generateContent';
 
     const geminiRes = await fetchJson(geminiEndpoint, {
       method: 'POST',
